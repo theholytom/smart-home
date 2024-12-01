@@ -1,10 +1,14 @@
 package cz.cvut.fel.omo.models.creatures;
 
+import cz.cvut.fel.omo.models.enums.PersonType;
+import cz.cvut.fel.omo.models.events.Event;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
+@AllArgsConstructor
 public class Person extends Creature {
 
     private String firstName;
@@ -12,10 +16,4 @@ public class Person extends Creature {
     private String lastName;
 
     private PersonType type;
-
-    public Person(String firstName, String lastName, int age) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.setAge(age);
-    }
 }

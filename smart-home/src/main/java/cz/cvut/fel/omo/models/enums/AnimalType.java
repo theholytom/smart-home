@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.models.creatures;
+package cz.cvut.fel.omo.models.enums;
 
 public enum AnimalType {
     DOG,

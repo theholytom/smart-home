@@ -2,29 +2,27 @@ package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.equipment.appliance.Appliance;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
+@AllArgsConstructor
+@Getter
+@Setter
 public class Room {
-    @Getter
     private final String name;
 
     private int temperature;
 
-    private int wantedTemperature;
+    private int lightIntensity;
 
-    private int deltaOfTemperature;
-
-    @Getter
     private final List<Creature> creatures;
 
-    @Getter
     private final List<Door> doors;
 
-    @Getter
     private final List<Window> windows;
 
-    @Getter
     private final List<Appliance> appliances;
 }

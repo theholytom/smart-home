@@ -1,0 +1,6 @@
+package cz.cvut.fel.omo.models.interfaces;
+
+public interface DeviceControlAPI {
+    void turnOn();
+    void turnOff();
+}

@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.models.creatures;
 
+import cz.cvut.fel.omo.models.enums.Sex;
+import cz.cvut.fel.omo.models.events.Event;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,4 +16,6 @@ public abstract class Creature {
     private boolean sleeping = false;
 
     private Sex sex;
+
+    private Event currentEvent;
 }

@@ -5,5 +5,4 @@ import java.util.Date;
 public abstract class Equipment {
 
     private Date purchaseDate;
-    private String warrantyPeriod;
 }
