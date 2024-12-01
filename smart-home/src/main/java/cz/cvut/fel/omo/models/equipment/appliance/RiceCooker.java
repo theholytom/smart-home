@@ -1,8 +1,6 @@
-package cz.cvut.fel.omo.models.devices;
+package cz.cvut.fel.omo.models.equipment.appliance;
 
-import cz.cvut.fel.omo.models.Device;
-
-public class RiceCooker extends Device
+public class RiceCooker extends Appliance
 {
     public RiceCooker()
     {
