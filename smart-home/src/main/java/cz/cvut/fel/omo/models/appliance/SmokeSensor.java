@@ -1,13 +1,10 @@
-package cz.cvut.fel.omo.models.equipment.appliance;
+package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
-import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
-import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 
 import java.util.List;
 
-public class SmokeSensor extends Appliance implements DeviceControlAPI, EventGenerator, DeviceDataCollectionAPI {
+public class SmokeSensor extends Appliance {
 
     @Override
     public void turnOn() {

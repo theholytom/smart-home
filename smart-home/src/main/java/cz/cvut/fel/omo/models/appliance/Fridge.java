@@ -1,10 +1,7 @@
-package cz.cvut.fel.omo.models.equipment.appliance;
+package cz.cvut.fel.omo.models.appliance;
 
-import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.others.Food;
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
-import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,7 +11,7 @@ import java.util.List;
 @Getter
 @Setter
 @AllArgsConstructor
-public class Fridge extends Appliance implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
+public class Fridge extends Appliance {
 
     private List<Food> foodList;
     @Override

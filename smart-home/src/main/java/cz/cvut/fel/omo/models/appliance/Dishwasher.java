@@ -1,13 +1,10 @@
-package cz.cvut.fel.omo.models.equipment.appliance;
+package cz.cvut.fel.omo.models.appliance;
 
-import cz.cvut.fel.omo.models.equipment.appliance.Appliance;
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
-import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 
 import java.util.List;
 
-public class Dishwasher extends Appliance implements EventGenerator, DeviceControlAPI {
+public class Dishwasher extends Appliance {
 
     // asi by se dalo nastavit z jsonu
     private final int capacity = 10;
@@ -41,5 +38,25 @@ public class Dishwasher extends Appliance implements EventGenerator, DeviceContr
 
     public void unloadAllDishes() {
         currentLoad = 0;
+    }
+
+    @Override
+    public double getElectricityConsumption() {
+        return 0;
+    }
+
+    @Override
+    public double getGasConsumption() {
+        return 0;
+    }
+
+    @Override
+    public double getWaterConsumption() {
+        return 0;
+    }
+
+    @Override
+    public double getFunctionality() {
+        return 0;
     }
 }
