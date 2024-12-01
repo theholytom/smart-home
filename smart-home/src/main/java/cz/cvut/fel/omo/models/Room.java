@@ -1,7 +1,8 @@
 package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.creatures.Creature;
-import cz.cvut.fel.omo.models.equipment.appliance.Appliance;
+import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.vehicles.Vehicle;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,4 +26,6 @@ public class Room {
     private final List<Window> windows;
 
     private final List<Appliance> appliances;
+
+    private final List<Vehicle> vehicles;
 }
