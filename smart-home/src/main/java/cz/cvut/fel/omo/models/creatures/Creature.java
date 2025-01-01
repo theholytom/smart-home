@@ -28,13 +28,5 @@ public abstract class Creature {
         }
     }
 
-    public void handleEvent(Event event) {
-        switch (event.getType()) {
-            case FRIDGE_LOW_FOOD:
-                System.out.println("Creature is handling FRIDGE_LOW_FOOD event");
-                break;
-            default:
-                System.out.println("Creature is handling unknown event");
-        }
-    }
+    public abstract void handleEvent(Event event);
 }

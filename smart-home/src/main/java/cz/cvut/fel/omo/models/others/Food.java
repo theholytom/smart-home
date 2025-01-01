@@ -9,7 +9,5 @@ import lombok.Setter;
 @Setter
 public class Food {
     private String name;
-    int quantity;
-    private int expirationDate;
-    private double state = 100;
+    private int quantity;
 }

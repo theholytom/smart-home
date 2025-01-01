@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.models.equipment.appliance;
 
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.creatures.Creature;
-import cz.cvut.fel.omo.models.equipment.Equipment;
 import cz.cvut.fel.omo.models.others.Documentation;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +12,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public abstract class Appliance extends Equipment {
+public abstract class Appliance {
     private Room room;
     private Documentation documentation;
 
