@@ -44,8 +44,8 @@ public class Oven extends Appliance implements DeviceControlAPI, EventGenerator,
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 
     public void bake() {

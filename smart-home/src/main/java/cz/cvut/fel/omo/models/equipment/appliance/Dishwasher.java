@@ -13,8 +13,8 @@ public class Dishwasher extends Appliance implements EventGenerator, DeviceContr
     private final int capacity = 10;
     private int currentLoad;
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 
     @Override

@@ -42,7 +42,7 @@ public class Light extends Appliance implements DeviceDataCollectionAPI, EventGe
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 }

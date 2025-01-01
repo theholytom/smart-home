@@ -16,7 +16,6 @@ public class SmellSensor extends Appliance implements DeviceControlAPI, DeviceDa
 
     @Override
     public void turnOff() {
-
     }
 
     @Override
@@ -40,7 +39,7 @@ public class SmellSensor extends Appliance implements DeviceControlAPI, DeviceDa
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 }

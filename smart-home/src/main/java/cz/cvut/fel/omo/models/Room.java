@@ -6,9 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@AllArgsConstructor
 @Getter
 @Setter
 public class Room {
@@ -18,11 +18,16 @@ public class Room {
 
     private int lightIntensity;
 
-    private final List<Creature> creatures;
-
     private final List<Door> doors;
 
     private final List<Window> windows;
 
     private final List<Appliance> appliances;
+
+    public Room(String name, List<Door> doors, List<Window> windows, List<Appliance> appliances) {
+        this.name = name;
+        this.doors = doors;
+        this.windows = windows;
+        this.appliances = new ArrayList<>();
+    }
 }

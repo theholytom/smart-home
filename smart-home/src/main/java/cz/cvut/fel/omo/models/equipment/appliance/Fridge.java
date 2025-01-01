@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.models.equipment.appliance;
 
+import cz.cvut.fel.omo.models.House;
+import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.others.Food;
 import cz.cvut.fel.omo.models.events.Event;
@@ -9,6 +11,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -26,8 +29,17 @@ public class Fridge extends Appliance implements DeviceControlAPI, DeviceDataCol
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        List<Event> events = new ArrayList<>();
+
+        if (foodList.size() < 5) {
+            events.add(new Event(Event.EventType.FRIDGE_LOW_FOOD, this, null, null, Event.Priority.CRITICAL));
+            System.out.println("Fridge is generating FRIDGE_LOW_FOOD event");
+        }
+
+        for(Creature creature : subscribedCreatures) {
+            creature.update(events);
+        }
     }
 
     public void addFood(Food food) {

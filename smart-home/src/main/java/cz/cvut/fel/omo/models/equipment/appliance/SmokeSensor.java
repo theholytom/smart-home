@@ -40,7 +40,7 @@ public class SmokeSensor extends Appliance implements DeviceControlAPI, EventGen
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 }

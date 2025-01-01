@@ -1,8 +1,15 @@
 package cz.cvut.fel.omo.models.events;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 import java.util.Date;
 
+@AllArgsConstructor
+@Getter
+@Setter
 public class Event {
     private EventType type;
     private Object source;

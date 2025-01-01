@@ -42,7 +42,7 @@ public class TemperatureSensor extends Appliance implements DeviceDataCollection
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 }

@@ -28,8 +28,8 @@ public class Heater extends Appliance implements DeviceControlAPI, EventGenerato
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 
     @Override

@@ -54,8 +54,8 @@ public class Toilet extends Appliance implements DeviceControlAPI, DeviceDataCol
     }
 
     @Override
-    public List<Event> generateEvents() {
-        return null;
+    public void generateEvents() {
+        return;
     }
 
     public void flush() {
