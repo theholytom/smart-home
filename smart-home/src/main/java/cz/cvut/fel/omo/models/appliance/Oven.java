@@ -1,16 +1,13 @@
-package cz.cvut.fel.omo.models.equipment.appliance;
+package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
-import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
-import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 
 import java.util.List;
 
 /* idealne asi plynova trouba nebo elektricka trouba - mozna by se dalo nejak rozdelit
 mohl by se taky po spaleni, prepeceni zmenit stav jidla na 0 a clovek by to nemusel snist
 potom by mohl byt nejaky event, ze jidlo je spatne a vyvolat event koure - coz by si odchytil smoke sensor a napr. by dospely musel otevrit okno */
-public class Oven extends Appliance implements DeviceControlAPI, EventGenerator, DeviceDataCollectionAPI
+public class Oven extends Appliance
 {
 
     @Override

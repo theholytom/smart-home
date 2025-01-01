@@ -1,12 +1,23 @@
-## Vybrané patterny
+## Vybrané design patterny
 
-- State - spotřebiče
-- Proxy - 
-- Singleton - dům
-- Factory - při vytváření
-- Builder - pro vytváření domu
-- Iterator
-- Template
+- Singleton
+  
+- Factory
+
 - Observer
-- Decorator - pračka, nabalovat procesy
+
+- Strategy
+
+- State
+
 - Chain of Responsibility
+
+- Iterator
+
+- Builder
+
+- Proxy
+
+- Template Method
+
+- Decorator

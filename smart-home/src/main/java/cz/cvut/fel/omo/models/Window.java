@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Window {
 
+    private Blinders blinders;
+
     private boolean isOpen;
     public void open() {
         isOpen = true;

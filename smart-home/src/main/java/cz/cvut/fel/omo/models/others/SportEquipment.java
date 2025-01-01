@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.models.equipment.sport;
+package cz.cvut.fel.omo.models.others;
 
 import cz.cvut.fel.omo.models.enums.SportEquipmentType;
 import lombok.AllArgsConstructor;

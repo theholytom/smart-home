@@ -1,21 +1,21 @@
-package cz.cvut.fel.omo.models.equipment.appliance;
+package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
-import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
-import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 
 import java.util.List;
 
-public class SmellSensor extends Appliance implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
-    private int smellLevel;
+public class Light extends Appliance {
+
+    // zvysit inteznitu svetla v mistnosti procentualne
     @Override
     public void turnOn() {
-
+        getRoom().setLightIntensity(getRoom().getLightIntensity() + 10);
     }
 
+    // snizim procentualne intenzitu svetla v mistnosti, muzu se pak orientovat podle otevrenych oken atd
     @Override
     public void turnOff() {
+        getRoom().setLightIntensity(getRoom().getLightIntensity() - 10);
     }
 
     @Override

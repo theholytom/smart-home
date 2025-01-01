@@ -1,10 +1,7 @@
-package cz.cvut.fel.omo.models.equipment.appliance;
+package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
-import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
-import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +12,7 @@ import java.util.List;
 @Getter
 @Setter
 @AllArgsConstructor
-public class Heater extends Appliance implements DeviceControlAPI, EventGenerator, DeviceDataCollectionAPI {
+public class Heater extends Appliance {
     private int wantedTemperature = 20;
     @Override
     public void turnOn() {
