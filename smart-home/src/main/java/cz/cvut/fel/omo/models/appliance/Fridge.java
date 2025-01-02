@@ -1,13 +1,8 @@
 package cz.cvut.fel.omo.models.appliance;
 
-import cz.cvut.fel.omo.models.House;
-import cz.cvut.fel.omo.models.appliance.Appliance;
-import cz.cvut.fel.omo.models.creatures.Creature;
-import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
+
 import cz.cvut.fel.omo.models.others.Food;
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
-import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;

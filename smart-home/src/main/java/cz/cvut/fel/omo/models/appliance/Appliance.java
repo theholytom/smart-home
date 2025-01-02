@@ -38,7 +38,12 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
     }
 
     @Override
-    public void repair() {
-        this.state = new OffState();
+    public boolean repair() {
+        if (this.maxWearing > 0) {
+            this.state = new OffState();
+            return true;
+        }
+        System.out.println("He's done");
+        return false;
     }
 }

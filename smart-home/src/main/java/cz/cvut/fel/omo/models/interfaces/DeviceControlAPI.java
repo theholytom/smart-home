@@ -4,6 +4,6 @@ public interface DeviceControlAPI {
     void turnOn();
     void turnOff();
     void turnIdle();
-    void repair();
+    boolean repair();
     void turnBroken();
 }
