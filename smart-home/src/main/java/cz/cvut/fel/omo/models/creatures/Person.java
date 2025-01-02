@@ -8,9 +8,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Getter
 @Setter
 @AllArgsConstructor
@@ -23,6 +20,11 @@ public class Person extends Creature {
     private PersonType type;
 
     public void handleEvent(Event event) {
+
+        // pokud osoba nesplnuje minimalni vek pro event -> nemuze event odbavit
+        if (this.getAge() < event.getRequiredAge()) return;
+
+
         switch (event.getType()) {
             case FRIDGE_LOW_FOOD:
                 System.out.println("Person is handling event: " + event.getType());

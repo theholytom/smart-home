@@ -16,6 +16,7 @@ public class Event {
     private Object target;
     private Date time;
     private Priority priority;
+    private int requiredAge;
 
     public enum EventType {
         FRIDGE_LOW_FOOD
