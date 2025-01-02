@@ -20,7 +20,7 @@ public class Simulation {
     public void run() {
         House house = House.getInstance();
         Floor floor = new Floor(0);
-        Room room = new Room("Kitchen", null, null, null);
+        Room room = new Room("Kitchen", null, null);
         Fridge fridge = new Fridge(new ArrayList<>());
 
         house.addFloor(floor);

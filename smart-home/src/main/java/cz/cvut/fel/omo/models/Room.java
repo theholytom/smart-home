@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.creatures.Creature;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,12 +21,15 @@ public class Room {
 
     private final List<Window> windows;
 
-    private final List<Appliance> appliances;
+    private List<Appliance> appliances;
 
-    public Room(String name, List<Door> doors, List<Window> windows, List<Appliance> appliances) {
+    private List<Creature> creatures;
+
+    public Room(String name, List<Door> doors, List<Window> windows) {
         this.name = name;
         this.doors = doors;
         this.windows = windows;
         this.appliances = new ArrayList<>();
+        this.creatures = new ArrayList<>();
     }
 }

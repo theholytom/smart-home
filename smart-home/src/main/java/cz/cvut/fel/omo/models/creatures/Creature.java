@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models.creatures;
 
+import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.events.Event;
 import lombok.Getter;
 import lombok.Setter;
@@ -11,6 +12,7 @@ import java.util.List;
 @Setter
 public abstract class Creature {
     private int age = 0;
+    private Room room;
 
     private List<Event> events = new ArrayList<>();
     public void update(List<Event> events) {
