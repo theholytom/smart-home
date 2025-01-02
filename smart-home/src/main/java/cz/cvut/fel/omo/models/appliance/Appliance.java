@@ -39,11 +39,47 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
 
     @Override
     public boolean repair() {
+
+        // if the max wearing is not 0 or lower -> repair the appliance and return true
         if (this.maxWearing > 0) {
             this.state = new OffState();
             return true;
         }
+
+        // return false id the appliance cannot be saved
         System.out.println("He's done");
         return false;
+    }
+
+
+    public void wearDown() {
+
+        // decrease the max wearing according to state
+        this.maxWearing -= state.getWearing();
+
+        // turn the appliance broken when worn down
+        if (this.maxWearing <= 0) {
+            this.state = new BrokenState();
+        }
+    }
+
+    @Override
+    public double getElectricityConsumption() {
+        return 0;
+    }
+
+    @Override
+    public double getGasConsumption() {
+        return 0;
+    }
+
+    @Override
+    public double getWaterConsumption() {
+        return 0;
+    }
+
+    @Override
+    public double getFunctionality() {
+        return 0;
     }
 }
