@@ -1,8 +1,6 @@
 package cz.cvut.fel.omo.models;
 
-import cz.cvut.fel.omo.models.creatures.Creature;
-import cz.cvut.fel.omo.models.equipment.appliance.Appliance;
-import lombok.AllArgsConstructor;
+import cz.cvut.fel.omo.models.appliance.Appliance;
 import lombok.Getter;
 import lombok.Setter;
 

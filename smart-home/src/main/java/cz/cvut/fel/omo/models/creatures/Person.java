@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.models.creatures;
 
 import cz.cvut.fel.omo.models.enums.PersonType;
-import cz.cvut.fel.omo.models.equipment.appliance.Fridge;
+import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.Food;
 import lombok.AllArgsConstructor;

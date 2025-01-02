@@ -5,7 +5,7 @@ import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.enums.PersonType;
-import cz.cvut.fel.omo.models.equipment.appliance.Fridge;
+import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.Food;
 import lombok.AllArgsConstructor;
@@ -28,7 +28,6 @@ public class Simulation {
         room.getAppliances().add(fridge);
 
         Person daddy = new Person("John", "Doe", PersonType.ADULT);
-        fridge.subscribe(daddy);
 
         fridge.generateEvents();
         daddy.tick();

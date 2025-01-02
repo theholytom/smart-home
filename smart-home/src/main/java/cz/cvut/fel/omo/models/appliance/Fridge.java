@@ -1,6 +1,7 @@
-package cz.cvut.fel.omo.models.equipment.appliance;
+package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.House;
+import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.others.Food;
@@ -35,10 +36,6 @@ public class Fridge extends Appliance implements DeviceControlAPI, DeviceDataCol
         if (foodList.size() < 5) {
             events.add(new Event(Event.EventType.FRIDGE_LOW_FOOD, this, null, null, Event.Priority.CRITICAL));
             System.out.println("Fridge is generating FRIDGE_LOW_FOOD event");
-        }
-
-        for(Creature creature : subscribedCreatures) {
-            creature.update(events);
         }
     }
 
