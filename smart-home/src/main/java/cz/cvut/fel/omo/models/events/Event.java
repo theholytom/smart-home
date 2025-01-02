@@ -19,7 +19,8 @@ public class Event {
     private int requiredAge;
 
     public enum EventType {
-        FRIDGE_LOW_FOOD
+        FRIDGE_LOW_FOOD,
+        FRIDGE_FOOD_EXPIRED
     }
 
     public enum Priority {

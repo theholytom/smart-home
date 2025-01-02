@@ -6,12 +6,9 @@ import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.enums.PersonType;
 import cz.cvut.fel.omo.models.appliance.Fridge;
-import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.others.Food;
+import cz.cvut.fel.omo.models.others.FridgeItem;
 import lombok.AllArgsConstructor;
 
-import java.util.ArrayList;
-import java.util.List;
 
 @AllArgsConstructor
 public class Simulation {
@@ -21,7 +18,7 @@ public class Simulation {
         House house = House.getInstance();
         Floor floor = new Floor(0);
         Room room = new Room("Kitchen", null, null);
-        Fridge fridge = new Fridge(new ArrayList<>());
+        Fridge fridge = new Fridge();
 
         house.addFloor(floor);
         floor.addRoom(room);
@@ -32,7 +29,7 @@ public class Simulation {
         fridge.generateEvents();
         daddy.tick();
 
-        for (Food food : fridge.getFoodList()) {
+        for (FridgeItem food : fridge.getFridgeContents()) {
             System.out.println(food.getName() + " " + food.getQuantity());
         }
     }
