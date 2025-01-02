@@ -18,16 +18,9 @@ import java.util.List;
 @Getter
 @Setter
 @AllArgsConstructor
-public class Fridge extends Appliance implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
+public class Fridge extends Appliance {
 
     private List<Food> foodList;
-    @Override
-    public void turnOn() {
-    }
-
-    @Override
-    public void turnOff() {
-    }
 
     @Override
     public void generateEvents() {
