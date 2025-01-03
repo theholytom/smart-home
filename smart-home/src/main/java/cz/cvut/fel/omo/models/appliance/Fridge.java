@@ -28,7 +28,7 @@ public class Fridge extends Appliance {
     // TEORETICKY BY SLO TOHLE DAT DO takeOutFood()
     @Override
     public void generateEvents() {
-        if (fridgeContents.size() < 5 || !this.lowFoodReported) {
+        if (fridgeContents.size() < 5 && !this.lowFoodReported) {
             House.addEvent(new Event(Event.EventType.FRIDGE_LOW_FOOD, this, null, null, Event.Priority.CRITICAL, 0));
             this.lowFoodReported = true;
             System.out.println("Fridge is generating FRIDGE_LOW_FOOD event");

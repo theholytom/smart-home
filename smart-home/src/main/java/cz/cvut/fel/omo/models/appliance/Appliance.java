@@ -46,7 +46,7 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
             return true;
         }
 
-        // return false id the appliance cannot be saved
+        // return false if the appliance cannot be saved
         System.out.println("He's done");
         return false;
     }
