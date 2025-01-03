@@ -82,4 +82,9 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
     public double getFunctionality() {
         return 0;
     }
+
+    @Override
+    public void generateEvents() {
+
+    }
 }

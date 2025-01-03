@@ -15,7 +15,10 @@ public class Room {
 
     private int temperature;
 
+    // let's say 0 is the lowest and 10 the highest
     private int lightIntensity;
+    private int smokeLevel;
+    private int smellLevel;
 
     private final List<Door> doors;
 

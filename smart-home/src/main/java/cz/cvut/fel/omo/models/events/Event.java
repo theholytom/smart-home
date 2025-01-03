@@ -20,7 +20,11 @@ public class Event {
 
     public enum EventType {
         FRIDGE_LOW_FOOD,
-        FRIDGE_FOOD_EXPIRED
+        FRIDGE_FOOD_EXPIRED,
+        SMOKE_DETECTED,
+        BAD_SMELL_DETECTED,
+        HIGH_ROOM_TEMPERATURE,
+        LOW_ROOM_TEMPERATURE
     }
 
     public enum Priority {
