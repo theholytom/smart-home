@@ -1,7 +1,6 @@
 package cz.cvut.fel.omo.models.creatures;
 
 import cz.cvut.fel.omo.models.enums.AnimalType;
-import cz.cvut.fel.omo.models.events.Event;
 import lombok.Getter;
 import lombok.Setter;
 

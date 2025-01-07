@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.events.Event;
 
-import java.util.List;
 
 /* idealne asi plynova trouba nebo elektricka trouba - mozna by se dalo nejak rozdelit
 mohl by se taky po spaleni, prepeceni zmenit stav jidla na 0 a clovek by to nemusel snist

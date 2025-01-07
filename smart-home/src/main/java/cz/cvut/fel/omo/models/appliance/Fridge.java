@@ -8,8 +8,7 @@ import cz.cvut.fel.omo.models.others.FridgeItem;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.swing.text.html.Option;
-import java.time.LocalDate;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.models.activity;
 import cz.cvut.fel.omo.models.enums.ActivityType;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.SportEquipment;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 

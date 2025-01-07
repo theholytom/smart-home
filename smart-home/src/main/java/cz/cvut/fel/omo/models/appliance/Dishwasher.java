@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.events.Event;
 
-import java.util.List;
 
 public class Dishwasher extends Appliance {
 

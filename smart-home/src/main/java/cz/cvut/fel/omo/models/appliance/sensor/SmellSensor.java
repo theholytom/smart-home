@@ -5,7 +5,6 @@ import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.events.Event;
 
-import java.awt.desktop.SystemSleepEvent;
 
 public class SmellSensor extends Sensor {
 
