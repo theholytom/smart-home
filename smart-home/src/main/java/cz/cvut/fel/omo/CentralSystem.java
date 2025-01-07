@@ -25,7 +25,7 @@ public class CentralSystem {
     @Getter
     private List<TransportEquipment> availableTransportEquipment = new ArrayList<>();
 
-    public CentralSystem() {
+    private CentralSystem() {
         this.eventPool = new EventCollection();
     }
 

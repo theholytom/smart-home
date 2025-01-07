@@ -13,15 +13,13 @@ public class Event {
     private EventType type;
     private Object source;
     private Object target;
-    private Date time;
+    private int tick;
     private Priority priority;
-    private int requiredAge;
 
     public enum EventType {
         FRIDGE_LOW_FOOD,
         FRIDGE_FOOD_EXPIRED,
         SMOKE_DETECTED,
-        BAD_SMELL_DETECTED,
         HIGH_ROOM_TEMPERATURE,
         LOW_ROOM_TEMPERATURE,
         PERSON_HUNGRY,
