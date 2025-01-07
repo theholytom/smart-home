@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
 import cz.cvut.fel.omo.patterns.iterator.EventCollection;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +14,10 @@ public class CentralSystem {
     private EventCollection eventPool;
 
     private static CentralSystem instance;
+
+    @Setter
+    @Getter
+    private int currentTick;
 
     @Getter
     private List<SportEquipment> availableSportEquipment = new ArrayList<>();
