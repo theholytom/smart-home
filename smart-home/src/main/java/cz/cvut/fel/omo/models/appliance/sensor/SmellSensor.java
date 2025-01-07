@@ -1,27 +1,58 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
-import cz.cvut.fel.omo.models.House;
+import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.Room;
+import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.events.Event;
+
+import java.awt.desktop.SystemSleepEvent;
 
 public class SmellSensor extends Sensor {
 
     public SmellSensor() {
-        this.setMaxLevel(8);
+        this.setMaxLevel(2);
         this.setMinLevel(0);
     }
 
     @Override
-    public void checkRoomLevel() {
+    public void generateEvents() {
 
-        // if the room smell level exceeds the maximum level of the sensor and no smell violation was reported before -> generate new event
-        if (this.getRoom().getSmellLevel() > this.getMaxLevel() && !this.isViolationReported()) {
-            House.addEvent(new Event(Event.EventType.BAD_SMELL_DETECTED, this.getRoom(), null, null, Event.Priority.MEDIUM, 10));
-            this.setViolationReported(true);
+    }
+
+    @Override
+    public void handleEvent(Event event) {
+
+    }
+
+    @Override
+    public void notifySensor(Room room) {
+
+    }
+
+    @Override
+    public void notifySensor() {
+        int currentSmellLevel = this.room.getSmellLevel();
+        if (currentSmellLevel < getMaxLevel()) {
+            return;
         }
 
-        // if there is no bad smell anymore after violation was reported, reset violationReported to false
-        if (this.getRoom().getSmellLevel() <= this.getMaxLevel() && this.isViolationReported()) {
-            this.setViolationReported(false);
-        }
+        System.out.println("Smell sensor in " + room.getName() + " is generating events");
+
+        // Target is each not flushed toilet in the room
+        room.getAppliances().stream()
+                .filter(appliance -> appliance instanceof Toilet)
+                .filter(appliance -> ((Toilet) appliance).isHasContent())
+                .forEach(appliance -> {
+                    Event event = new Event(
+                            Event.EventType.SMELL_DETECTED,
+                            this,
+                            appliance,
+                            null,
+                            Event.Priority.LOW,
+                            currentSmellLevel
+                    );
+                    CentralSystem.getInstance().getEventPool().addEvent(event);
+                    System.out.println("Generating event for toilet in " + room.getName() + " with smell level: " + currentSmellLevel);
+                });
     }
 }

@@ -15,4 +15,17 @@ public class Animal extends Creature {
 
     public void handleEvent(cz.cvut.fel.omo.models.events.Event event) {
     }
+
+    public void findAnActivity() {
+    }
+
+    @Override
+    public boolean isAvailable() {
+        return false;
+    }
+
+    @Override
+    public void generateEvents() {
+
+    }
 }

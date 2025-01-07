@@ -15,6 +15,11 @@ public class Dishwasher extends Appliance {
     }
 
     @Override
+    public void handleEvent(Event event) {
+
+    }
+
+    @Override
     public void turnOn() {
 
     }

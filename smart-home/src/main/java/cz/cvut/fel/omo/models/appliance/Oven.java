@@ -45,19 +45,12 @@ public class Oven extends Appliance
         return;
     }
 
+    @Override
+    public void handleEvent(Event event) {
+
+    }
+
     public void bake() {
-        // TODO
-    }
-
-    public void broil() {
-        // TODO
-    }
-
-    public void roast() {
-        // TODO
-    }
-
-    public void warmUp() {
         // TODO
     }
 }

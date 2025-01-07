@@ -1,12 +1,17 @@
 package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.appliance.Toilet;
+import cz.cvut.fel.omo.models.appliance.sensor.Sensor;
+import cz.cvut.fel.omo.models.appliance.sensor.SmellSensor;
 import cz.cvut.fel.omo.models.creatures.Creature;
+import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Getter
 @Setter
@@ -14,25 +19,62 @@ public class Room {
     private final String name;
 
     private int temperature;
-
-    // let's say 0 is the lowest and 10 the highest
-    private int lightIntensity;
     private int smokeLevel;
     private int smellLevel;
 
-    private final List<Door> doors;
-
     private final List<Window> windows;
+    private final List<Appliance> appliances;
+    private final List<Creature> creatures;
+    private final List<Sensor> sensors;
 
-    private List<Appliance> appliances;
-
-    private List<Creature> creatures;
-
-    public Room(String name, List<Door> doors, List<Window> windows) {
+    public Room(String name, List<Window> windows) {
         this.name = name;
-        this.doors = doors;
         this.windows = windows;
         this.appliances = new ArrayList<>();
         this.creatures = new ArrayList<>();
+        this.sensors = new ArrayList<>();
+        this.smellLevel = 0;
+    }
+
+    public List<Creature> getPeople() {
+        return creatures.stream()
+                .filter(c -> c instanceof Person)
+                .collect(Collectors.toList());
+    }
+
+    public void tick() {
+        int previousSmellLevel = smellLevel;
+
+        // Check for unflushed toilets
+        boolean hasUnflushedToilet = appliances.stream()
+                .filter(a -> a instanceof Toilet)
+                .map(a -> (Toilet) a)
+                .anyMatch(Toilet::isHasContent);
+
+        // Update smell level
+        if (hasUnflushedToilet) {
+            smellLevel++;
+        } else {
+            smellLevel = 0;
+        }
+
+        // Only notify if smell level changed
+        if (previousSmellLevel != smellLevel) {
+            System.out.println("Smell level in " + name + " is " + smellLevel);
+            notifySensors();
+        }
+    }
+
+    public void addSensor(Sensor sensor) {
+        if (sensor instanceof SmellSensor) {
+            ((SmellSensor) sensor).setRoom(this);
+        }
+        sensors.add(sensor);
+    }
+
+    private void notifySensors() {
+        if (!sensors.isEmpty()) {
+            sensors.forEach(Sensor::notifySensor);
+        }
     }
 }

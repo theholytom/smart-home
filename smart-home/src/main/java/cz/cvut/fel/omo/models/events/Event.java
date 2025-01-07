@@ -24,7 +24,10 @@ public class Event {
         SMOKE_DETECTED,
         BAD_SMELL_DETECTED,
         HIGH_ROOM_TEMPERATURE,
-        LOW_ROOM_TEMPERATURE
+        LOW_ROOM_TEMPERATURE,
+        PERSON_HUNGRY,
+        PERSON_TOILET,
+        SMELL_DETECTED,
     }
 
     public enum Priority {

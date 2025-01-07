@@ -20,39 +20,22 @@ public class Toilet extends Appliance {
     // po spláchnutí se smellLevel bude lineárně snižovat
     // pokud je smellLevel 0, tak je toaleta čistá a člověk může jít na toaletu
     private int smellLevel;
-    @Override
-    public void turnOn() {
-        setHeatedSeat(true);
-    }
-
-    @Override
-    public void turnOff() {
-        setHeatedSeat(false);
-    }
-
-    @Override
-    public double getElectricityConsumption() {
-        return 0;
-    }
-
-    @Override
-    public double getGasConsumption() {
-        return 0;
-    }
-
-    @Override
-    public double getWaterConsumption() {
-        return 0;
-    }
-
-    @Override
-    public double getFunctionality() {
-        return 0;
-    }
 
     @Override
     public void generateEvents() {
         return;
+    }
+
+    @Override
+    public void handleEvent(Event event) {
+        if (event.getType() == Event.EventType.SMELL_DETECTED && hasContent) {
+            flush();
+            System.out.println("Toilet automatically flushed due to smell detection");
+        }
+    }
+
+    public void use() {
+        setHasContent(true);
     }
 
     public void flush() {

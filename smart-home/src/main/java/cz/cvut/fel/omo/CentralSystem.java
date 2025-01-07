@@ -1,0 +1,34 @@
+package cz.cvut.fel.omo;
+
+import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.others.SportEquipment;
+import cz.cvut.fel.omo.models.others.TransportEquipment;
+import cz.cvut.fel.omo.patterns.iterator.EventCollection;
+import lombok.Getter;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class CentralSystem {
+    @Getter
+    private EventCollection eventPool;
+
+    private static CentralSystem instance;
+
+    @Getter
+    private List<SportEquipment> availableSportEquipment = new ArrayList<>();
+
+    @Getter
+    private List<TransportEquipment> availableTransportEquipment = new ArrayList<>();
+
+    public CentralSystem() {
+        this.eventPool = new EventCollection();
+    }
+
+    public static CentralSystem getInstance() {
+       if (instance == null) {
+           instance = new CentralSystem();
+       }
+       return instance;
+    }
+}

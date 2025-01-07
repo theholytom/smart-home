@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.state.*;
+import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
 import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
@@ -12,10 +13,12 @@ import lombok.Setter;
 @Getter
 @Setter
 public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
-    private Room room;
+    protected Room room;
     private Documentation documentation;
     private ApplianceState state;
     private int maxWearing;
+
+    private double electricityConsumption;
 
     @Override
     public void turnBroken() {
@@ -65,7 +68,8 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
 
     @Override
     public double getElectricityConsumption() {
-        return 0;
+        System.out.println("Electricity consumption: " + electricityConsumption);
+        return electricityConsumption * state.getConsumptionRatio();
     }
 
     @Override
@@ -85,6 +89,7 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
 
     @Override
     public void generateEvents() {
-
     }
+
+    public abstract void handleEvent(Event event);
 }
