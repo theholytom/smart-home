@@ -12,8 +12,5 @@ import java.util.Date;
 @Setter
 public class FridgeItem {
     private String name;
-    private int quantity;
-    private LocalDate expiry;
-
-
+    private int toiletValue;
 }

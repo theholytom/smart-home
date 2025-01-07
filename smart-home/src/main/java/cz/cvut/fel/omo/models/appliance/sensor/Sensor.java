@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
+import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.Appliance;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -14,5 +15,9 @@ public abstract class Sensor extends Appliance {
 
     private boolean violationReported;
 
-    public abstract void checkRoomLevel();
+    public abstract void generateEvents();
+
+    public abstract void notifySensor(Room room);
+
+    public abstract void notifySensor();
 }

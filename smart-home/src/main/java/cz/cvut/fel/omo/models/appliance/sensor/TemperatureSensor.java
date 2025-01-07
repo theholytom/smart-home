@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
+import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.House;
+import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.events.Event;
 
 // ten by mohl byt nastaven aby sam generoval eventy, kdyz se zmeni teplota - na to by automaticky mel byt nastaveny
@@ -21,12 +23,12 @@ public class TemperatureSensor extends Sensor {
      * If not and there was no event created before, it creates new event.
      */
     @Override
-    public void checkRoomLevel() {
+    public void generateEvents() {
         int roomTemp = this.getRoom().getTemperature();
 
-        // if the room temperature exceeds the maximum level of the sensor and no violation was reported before -> generate new event
+        /*// if the room temperature exceeds the maximum level of the sensor and no violation was reported before -> generate new event
         if (roomTemp > this.getMaxLevel() && !this.isViolationReported()) {
-            House.addEvent(new Event(Event.EventType.HIGH_ROOM_TEMPERATURE, this.getRoom(), null, null, Event.Priority.MEDIUM, 10));
+            CentralSystem.addEvent(new Event(Event.EventType.HIGH_ROOM_TEMPERATURE, this.getRoom(), null, null, Event.Priority.MEDIUM, 10));
             this.setViolationReported(true);
         }
 
@@ -39,7 +41,22 @@ public class TemperatureSensor extends Sensor {
         // reset the boolean if there is no problem
         if (roomTemp <= this.getMaxLevel() && roomTemp >= this.getMinLevel() && this.isViolationReported()) {
             this.setViolationReported(false);
-        }
+        }*/
+
+    }
+
+    @Override
+    public void handleEvent(Event event) {
+
+    }
+
+    @Override
+    public void notifySensor(Room room) {
+
+    }
+
+    @Override
+    public void notifySensor() {
 
     }
 }

@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.models.creatures;
 
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,7 +11,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public abstract class Creature {
+public abstract class Creature implements EventGenerator {
     private int age = 0;
     private Room room;
 
@@ -19,16 +20,9 @@ public abstract class Creature {
         this.events.addAll(events);
     }
 
-    public void tick() {
-        // Sort events by priority
-        events.sort((e1, e2) -> e2.getPriority().compareTo(e1.getPriority()));
-
-        // Process first event
-        if (!events.isEmpty()) {
-            handleEvent(events.getFirst());
-            events.removeFirst();
-        }
-    }
-
     public abstract void handleEvent(Event event);
+
+    public abstract void findAnActivity();
+
+    public abstract boolean isAvailable();
 }

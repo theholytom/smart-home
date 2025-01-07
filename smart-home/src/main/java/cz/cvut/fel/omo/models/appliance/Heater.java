@@ -30,6 +30,11 @@ public class Heater extends Appliance {
     }
 
     @Override
+    public void handleEvent(Event event) {
+
+    }
+
+    @Override
     public double getElectricityConsumption() {
         return 0;
     }

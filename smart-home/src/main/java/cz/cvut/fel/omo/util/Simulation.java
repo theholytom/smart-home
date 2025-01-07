@@ -1,36 +1,125 @@
 package cz.cvut.fel.omo.util;
 
+import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.generators.StatisticsGenerator;
 import cz.cvut.fel.omo.models.Floor;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Room;
+import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.appliance.Toilet;
+import cz.cvut.fel.omo.models.appliance.sensor.SmellSensor;
+import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.enums.PersonType;
 import cz.cvut.fel.omo.models.appliance.Fridge;
-import cz.cvut.fel.omo.models.others.FridgeItem;
-import lombok.AllArgsConstructor;
+import cz.cvut.fel.omo.models.enums.SportEquipmentType;
+import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
+import cz.cvut.fel.omo.models.interfaces.EventGenerator;
+import cz.cvut.fel.omo.models.others.SportEquipment;
+import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.others.TransportEquipment;
+import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
 
-@AllArgsConstructor
+@NoArgsConstructor
 public class Simulation {
-    private int ticks;
+    private int ticks = 100;
+    private House house = House.getInstance();
+    private CentralSystem centralSystem;
 
     public void run() {
-        House house = House.getInstance();
-        Floor floor = new Floor(0);
-        Room room = new Room("Kitchen", null, null);
-        Fridge fridge = new Fridge();
+        StatisticsGenerator statisticsGenerator = new StatisticsGenerator();
 
-        house.addFloor(floor);
+        Floor floor = new Floor(0);
+        Room room = new Room("Kitchen", null);
+
+        Fridge fridge = new Fridge();
+        fridge.setElectricityConsumption(1);
+        fridge.turnOn();
+
+        Toilet toilet = new Toilet();
+        toilet.setElectricityConsumption(2);
+        toilet.turnOn();
+
+        SmellSensor smellSensor = new SmellSensor();
+
+        CentralSystem.getInstance().getAvailableSportEquipment().add(
+                new SportEquipment(SportEquipmentType.SKATES));
+        CentralSystem.getInstance().getAvailableSportEquipment().add(
+                new SportEquipment(SportEquipmentType.SKIES));
+
+        CentralSystem.getInstance().getAvailableTransportEquipment().add(new TransportEquipment(TransportEquipmentType.BIKE));
+        CentralSystem.getInstance().getAvailableTransportEquipment().add(new TransportEquipment(TransportEquipmentType.CAR));
+
+        house.getFloors().add(floor);
         floor.addRoom(room);
+        room.getAppliances().add(toilet);
         room.getAppliances().add(fridge);
+        room.addSensor(smellSensor);
 
         Person daddy = new Person("John", "Doe", PersonType.ADULT);
+        Person mommy = new Person("Casey", "Smith", PersonType.ADULT);
+        room.getCreatures().add(daddy);
+        room.getCreatures().add(mommy);
 
-        fridge.generateEvents();
-        daddy.tick();
-
-        for (FridgeItem food : fridge.getFridgeContents()) {
-            System.out.println(food.getName() + " " + food.getQuantity());
+        for (int i = 0; i < ticks; i++) {
+            System.out.println("Tick: " + i);
+            System.out.println("--------------------");
+            tick();
+            statisticsGenerator.statisticPerTick(house);
         }
+
+        statisticsGenerator.generateStatistics(house);
+    }
+
+    private void tick() {
+        // Generate events
+        house.getEveryAppliance().forEach(Appliance::generateEvents);
+        house.getRooms().forEach(Room::tick);
+        List<Creature> availablePeople = new ArrayList<>(house.getAllAvailablePeople());
+        List<Creature> allPeople = new ArrayList<>(house.getEveryPerson());
+        allPeople.forEach(EventGenerator::generateEvents);
+
+        // Process events
+        List<Event> handledEvents = new ArrayList<>();
+
+        // Process events that are targeted for appliances
+        CentralSystem.getInstance().getEventPool().forEach(event -> {
+            if (event.getTarget() != null && event.getTarget() instanceof Appliance appliance) {
+                appliance.handleEvent(event);
+                System.out.println("Event " + event.getType() + " handled by " + appliance.getClass().getSimpleName());
+                handledEvents.add(event);
+            }
+        });
+
+        CentralSystem.getInstance().getEventPool().forEach(event -> {
+            if (!availablePeople.isEmpty()) {
+                if (event.getTarget() instanceof Person person) {
+                    if (availablePeople.contains(person)) {
+                        person.handleEvent(event);
+                        availablePeople.remove(person);
+                        handledEvents.add(event);
+                    }
+                } else {
+                    Person handler = (Person) availablePeople.getFirst();
+                    handler.handleEvent(event);
+                    availablePeople.removeFirst();
+                    handledEvents.add(event);
+                }
+            }
+        });
+
+        // Remove handled events
+        handledEvents.forEach(event ->
+                CentralSystem.getInstance().getEventPool().removeEvent(event));
+
+        // Let remaining people find activities
+        availablePeople.forEach(Creature::findAnActivity);
+
+        // We'll write out available sport equipment
+        System.out.println("Available sport equipment:");
+        CentralSystem.getInstance().getAvailableSportEquipment().forEach(equipment -> System.out.println(equipment.getType()));
     }
 }
