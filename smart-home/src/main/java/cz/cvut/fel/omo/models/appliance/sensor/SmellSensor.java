@@ -46,7 +46,7 @@ public class SmellSensor extends Sensor {
                             Event.EventType.SMELL_DETECTED,
                             this,
                             appliance,
-                            null,
+                            CentralSystem.getInstance().getCurrentTick(),
                             Event.Priority.LOW
                     );
                     CentralSystem.getInstance().getEventPool().addEvent(event);

@@ -193,13 +193,13 @@ public class Person extends Creature {
 
         if (hunger >= 50) {
             Event.Priority priority = (hunger > 100) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-            Event event = new Event(Event.EventType.PERSON_HUNGRY, this, this, , priority);
+            Event event = new Event(Event.EventType.PERSON_HUNGRY, this, this, CentralSystem.getInstance().getCurrentTick(), priority);
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }
 
         if (toilet >= 30) {
             Event.Priority priority = (toilet > 80) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-            Event event = new Event(Event.EventType.PERSON_TOILET, this, this, null, priority);
+            Event event = new Event(Event.EventType.PERSON_TOILET, this, this, CentralSystem.getInstance().getCurrentTick(), priority);
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }
     }
