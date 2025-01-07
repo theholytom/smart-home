@@ -31,12 +31,14 @@ public class Person extends Creature {
     private int hunger;
     private int toilet;
     private Activity currentActivity;
+    Random rand;
 
     public Person(String firstName, String lastName, PersonType type) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.type = type;
         this.hunger = 50;
+        this.rand = new Random();
     }
 
     public void handleEvent(Event event) {
@@ -99,7 +101,6 @@ public class Person extends Creature {
                     toilet1.use();
 
                     // 50/50 chance to flush the toilet
-                    Random rand = new Random();
                     double random = rand.nextDouble();
 
                     if (random < 0.5) {
@@ -121,7 +122,6 @@ public class Person extends Creature {
     public void findAnActivity() {
         System.out.println(firstName + " is finding an activity");
 
-        Random rand = new Random();
         double random = rand.nextDouble();
 
         if (random < 0.5) {
@@ -139,7 +139,6 @@ public class Person extends Creature {
             return;
         }
 
-        Random rand = new Random();
         int randomIndex = rand.nextInt(sportEquipment.size());
         SportEquipment equipment = sportEquipment.get(randomIndex);
         System.out.println(firstName + " is doing sport with " + equipment.getType());
@@ -183,7 +182,6 @@ public class Person extends Creature {
         }
 
         if (hunger <= 100) {
-            Random rand = new Random();
             int random = rand.nextInt(10);
             hunger += random;
         }
