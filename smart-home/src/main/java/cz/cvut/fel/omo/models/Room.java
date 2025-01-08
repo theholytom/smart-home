@@ -1,9 +1,11 @@
 package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.appliance.Heater;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.appliance.sensor.Sensor;
 import cz.cvut.fel.omo.models.appliance.sensor.SmellSensor;
+import cz.cvut.fel.omo.models.appliance.state.OnState;
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
@@ -43,6 +45,29 @@ public class Room {
     }
 
     public void tick() {
+        tickSmellLevel();
+        tickTemperature();
+        notifySensors();
+    }
+
+    public void tickTemperature() {
+
+        // check if all heaters in the room are on
+        boolean heaterOn = appliances.stream()
+                .filter(a -> a instanceof Heater)
+                .map(a -> (Heater) a)
+                .allMatch(heater -> heater.getState() instanceof OnState);
+
+        if (heaterOn) {
+            temperature++;
+        } else {
+            temperature--;
+        }
+
+        System.out.println("Temperature in " + name + " is " + temperature);
+    }
+
+    public void tickSmellLevel() {
         int previousSmellLevel = smellLevel;
 
         // Check for unflushed toilets
@@ -58,17 +83,14 @@ public class Room {
             smellLevel = 0;
         }
 
-        // Only notify if smell level changed
+        // Only print if smell level changed
         if (previousSmellLevel != smellLevel) {
             System.out.println("Smell level in " + name + " is " + smellLevel);
-            notifySensors();
         }
     }
 
     public void addSensor(Sensor sensor) {
-        if (sensor instanceof SmellSensor) {
-            ((SmellSensor) sensor).setRoom(this);
-        }
+        sensor.setRoom(this);
         sensors.add(sensor);
     }
 

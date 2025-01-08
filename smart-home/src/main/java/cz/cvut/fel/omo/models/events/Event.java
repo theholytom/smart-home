@@ -13,20 +13,29 @@ public class Event {
     private EventType type;
     private Object source;
     private Object target;
-    private Date time;
+    private int tick;
     private Priority priority;
-    private int requiredAge;
 
     public enum EventType {
-        FRIDGE_LOW_FOOD,
-        FRIDGE_FOOD_EXPIRED,
-        SMOKE_DETECTED,
-        BAD_SMELL_DETECTED,
-        HIGH_ROOM_TEMPERATURE,
-        LOW_ROOM_TEMPERATURE,
-        PERSON_HUNGRY,
-        PERSON_TOILET,
-        SMELL_DETECTED,
+        FRIDGE_LOW_FOOD("Fridge Low Food"),
+        FRIDGE_FOOD_EXPIRED("Fridge Food Expired"),
+        SMOKE_DETECTED("Smoke Detected"),
+        HIGH_ROOM_TEMPERATURE("High Room Temperature"),
+        LOW_ROOM_TEMPERATURE("Low Room Temperature"),
+        PERSON_HUNGRY("Person Hungry"),
+        PERSON_TOILET("Person Toilet"),
+        SMELL_DETECTED("Smell Detected");
+
+        private final String displayName;
+
+        EventType(String displayName) {
+            this.displayName = displayName;
+        }
+
+        @Override
+        public String toString() {
+            return this.displayName;
+        }
     }
 
     public enum Priority {

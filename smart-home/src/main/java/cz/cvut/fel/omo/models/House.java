@@ -14,9 +14,13 @@ import java.util.stream.Collectors;
 @Getter
 public class House {
     private static House INSTANCE;
-    private List<Floor> floors = new ArrayList<>();
+    private List<Floor> floors;
+    private List<Appliance> appliances;
 
-    private House() {}
+    private House() {
+        floors = new ArrayList<>();
+        appliances = new ArrayList<>();
+    }
 
     public static House getInstance() {
         if (INSTANCE == null) {

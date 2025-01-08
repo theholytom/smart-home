@@ -3,6 +3,8 @@ package cz.cvut.fel.omo.models.appliance.sensor;
 import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Room;
+import cz.cvut.fel.omo.models.appliance.Heater;
+import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.events.Event;
 
 // ten by mohl byt nastaven aby sam generoval eventy, kdyz se zmeni teplota - na to by automaticky mel byt nastaveny
@@ -57,6 +59,37 @@ public class TemperatureSensor extends Sensor {
 
     @Override
     public void notifySensor() {
+        int roomTemp = this.getRoom().getTemperature();
 
+        if (roomTemp <= getMaxLevel() && roomTemp >= getMinLevel()) {
+            return;
+        }
+
+        System.out.println("Temperature sensor in " + room.getName() + " is generating events");
+
+        // choose correct eventType according to the temperature
+        Event.EventType eventType;
+        if (roomTemp < getMinLevel()) {
+            eventType = Event.EventType.LOW_ROOM_TEMPERATURE;
+
+        } else {
+            eventType = Event.EventType.HIGH_ROOM_TEMPERATURE;
+        }
+
+        // create event on each heater in the room
+        room.getAppliances().stream()
+                .filter(appliance -> appliance instanceof Heater)
+                .forEach(appliance -> {
+                    Event event = new Event(
+                            eventType,
+                            this,
+                            appliance,
+                            CentralSystem.getInstance().getCurrentTick(),
+                            Event.Priority.LOW
+                    );
+                    CentralSystem.getInstance().getEventPool().addEvent(event);
+                });
+
+        System.out.println("Generating " + eventType + " event in " + room.getName() + " with temperature: " + roomTemp);
     }
 }

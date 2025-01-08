@@ -12,51 +12,20 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class Heater extends Appliance {
-    private int wantedTemperature = 20;
-    @Override
-    public void turnOn() {
-
-    }
-
-    @Override
-    public void turnOff() {
-
-    }
-
-    @Override
-    public void generateEvents() {
-        return;
-    }
 
     @Override
     public void handleEvent(Event event) {
-
-    }
-
-    @Override
-    public double getElectricityConsumption() {
-        return 0;
-    }
-
-    @Override
-    public double getGasConsumption() {
-        return 0;
-    }
-
-    @Override
-    public double getWaterConsumption() {
-        return 0;
-    }
-
-    @Override
-    public double getFunctionality() {
-        return 0;
-    }
-
-    // TODO zjistim si teplotu v mistnosti a podle toho troski porostu
-    public void increaseTemperature(Room room) {
-        if (room.getTemperature() < wantedTemperature) {
-            room.setTemperature(room.getTemperature() + 1);
+        switch (event.getType()) {
+            case HIGH_ROOM_TEMPERATURE -> {
+                turnOff();
+                System.out.println("Heater automatically turned OFF");
+            }
+            case LOW_ROOM_TEMPERATURE -> {
+                turnOn();
+                System.out.println("Heater automatically turned ON");
+            }
         }
     }
+
+
 }
