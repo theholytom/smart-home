@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
 import cz.cvut.fel.omo.CentralSystem;
-import cz.cvut.fel.omo.models.Blinders;
+import cz.cvut.fel.omo.models.appliance.Blinders;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Outside;
 import cz.cvut.fel.omo.models.Room;

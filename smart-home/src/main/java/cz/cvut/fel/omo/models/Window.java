@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models;
 
+import cz.cvut.fel.omo.models.appliance.Blinders;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 

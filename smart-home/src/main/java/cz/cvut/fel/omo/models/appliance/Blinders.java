@@ -1,7 +1,5 @@
-package cz.cvut.fel.omo.models;
+package cz.cvut.fel.omo.models.appliance;
 
-import cz.cvut.fel.omo.models.appliance.Appliance;
-import cz.cvut.fel.omo.models.appliance.state.IdleState;
 import cz.cvut.fel.omo.models.enums.BlinderState;
 import cz.cvut.fel.omo.models.events.Event;
 import lombok.Getter;
