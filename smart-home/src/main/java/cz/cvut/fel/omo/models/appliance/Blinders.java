@@ -9,10 +9,10 @@ import lombok.Setter;
 @Setter
 public class Blinders extends Appliance {
 
-    private BlinderState state;
+    private BlinderState blinderState;
 
     public Blinders() {
-        this.state = BlinderState.OPENED;
+        this.blinderState = BlinderState.OPENED;
         turnIdle();
     }
 
@@ -20,11 +20,11 @@ public class Blinders extends Appliance {
     public void handleEvent(Event event) {
         switch (event.getType()) {
             case LIGHT_OUTSIDE -> {
-                this.state = BlinderState.OPENED;
+                this.blinderState = BlinderState.OPENED;
                 System.out.println("Light automatically turned OFF");
             }
             case DARK_OUTSIDE -> {
-                this.state = BlinderState.CLOSED;
+                this.blinderState = BlinderState.CLOSED;
                 System.out.println("Light automatically turned ON");
             }
         }
