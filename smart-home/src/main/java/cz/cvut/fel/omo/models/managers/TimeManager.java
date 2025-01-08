@@ -1,16 +1,25 @@
 package cz.cvut.fel.omo.models.managers;
 
+import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.appliance.Blinders;
 import cz.cvut.fel.omo.patterns.strategy.DayStrategy;
 import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
 import cz.cvut.fel.omo.patterns.strategy.TimeStrategy;
+import lombok.Getter;
+
+import java.util.List;
 
 public class TimeManager {
     private static TimeManager instance;
     private TimeStrategy currentStrategy;
     private int currentTick = 0;
-    private static final int DAY_LENGTH = 24; // Number of ticks in a full day
+    private static final int DAY_LENGTH = 24; //// Number of ticks in a full day
+    @Getter
     private static final int NIGHT_START = 20; // Night starts at tick 20
-    private static final int DAY_START = 6;   // Day starts at tick 6
+    @Getter
+    private static final int DAY_START = 6;// Day starts at tick 6
+    private List<Blinders> strategyChangeSubscribers;
+//    private List<Appliance> strategyChangeSubscribers;
 
     private TimeManager() {
         currentStrategy = new DayStrategy();
@@ -32,11 +41,13 @@ public class TimeManager {
         if (currentTick >= NIGHT_START || currentTick < DAY_START) {
             if (!(currentStrategy instanceof NightStrategy)) {
                 currentStrategy = new NightStrategy();
+                strategyChangeSubscribers.forEach(blinders -> blinders.update(NIGHT_START));
                 System.out.println("Switching to night time");
             }
         } else {
             if (!(currentStrategy instanceof DayStrategy)) {
                 currentStrategy = new DayStrategy();
+                strategyChangeSubscribers.forEach(blinders -> blinders.update(DAY_START));
                 System.out.println("Switching to day time");
             }
         }
@@ -59,5 +70,9 @@ public class TimeManager {
         hours = (hours % 12 == 0) ? 12 : hours % 12; // 0 and 12 are both 12 in 12-hour format
 
         return String.format("%d:%02d %s", hours, minutes, period);
+    }
+
+    public void subscribeToStrategyChange(Blinders blinders) {
+        strategyChangeSubscribers.add(blinders);
     }
 }
