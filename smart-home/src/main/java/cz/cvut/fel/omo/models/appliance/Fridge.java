@@ -5,6 +5,7 @@ import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.FridgeItem;
+import cz.cvut.fel.omo.patterns.factory.EventFactory;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -32,7 +33,8 @@ public class Fridge extends Appliance {
     @Override
     public void generateEvents() {
         if (fridgeContents.size() < 5 && !beingFilled) {
-            CentralSystem.getInstance().getEventPool().addEvent(new Event(Event.EventType.FRIDGE_LOW_FOOD, this, null, null, Event.Priority.CRITICAL, 0));
+            Event event = EventFactory.getInstance().createFridgeLowFoodEvent(this);
+            CentralSystem.getInstance().getEventPool().addEvent(event);
             System.out.println("Fridge is generating FRIDGE_LOW_FOOD event");
         }
     }

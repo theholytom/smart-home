@@ -1,0 +1,63 @@
+package cz.cvut.fel.omo.models.managers;
+
+import cz.cvut.fel.omo.patterns.strategy.DayStrategy;
+import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
+import cz.cvut.fel.omo.patterns.strategy.TimeStrategy;
+
+public class TimeManager {
+    private static TimeManager instance;
+    private TimeStrategy currentStrategy;
+    private int currentTick = 0;
+    private static final int DAY_LENGTH = 24; // Number of ticks in a full day
+    private static final int NIGHT_START = 20; // Night starts at tick 20
+    private static final int DAY_START = 6;   // Day starts at tick 6
+
+    private TimeManager() {
+        currentStrategy = new DayStrategy();
+    }
+
+    public static TimeManager getInstance() {
+        if (instance == null) {
+            instance = new TimeManager();
+        }
+        return instance;
+    }
+
+    public void updateTime() {
+        currentTick = (currentTick + 1) % DAY_LENGTH;
+        updateStrategy();
+    }
+
+    private void updateStrategy() {
+        if (currentTick >= NIGHT_START || currentTick < DAY_START) {
+            if (!(currentStrategy instanceof NightStrategy)) {
+                currentStrategy = new NightStrategy();
+                System.out.println("Switching to night time");
+            }
+        } else {
+            if (!(currentStrategy instanceof DayStrategy)) {
+                currentStrategy = new DayStrategy();
+                System.out.println("Switching to day time");
+            }
+        }
+    }
+
+    public TimeStrategy getCurrentStrategy() {
+        return currentStrategy;
+    }
+
+    public int getCurrentTick() {
+        return currentTick;
+    }
+
+    public String getCurrentTime() {
+        int hours = currentTick; // Each tick represents an hour
+        int minutes = 0; // For now, each tick is a full hour, so minutes are 0
+
+        // Ensure hours wrap around to match a 24-hour format
+        String period = (hours >= 12) ? "PM" : "AM";
+        hours = (hours % 12 == 0) ? 12 : hours % 12; // 0 and 12 are both 12 in 12-hour format
+
+        return String.format("%d:%02d %s", hours, minutes, period);
+    }
+}
