@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.managers.TimeManager;
 
 
 public class SmellSensor extends Sensor {
@@ -46,7 +47,7 @@ public class SmellSensor extends Sensor {
                             Event.EventType.SMELL_DETECTED,
                             this,
                             appliance,
-                            CentralSystem.getInstance().getCurrentTick(),
+                            TimeManager.getInstance().getCurrentTick(),
                             Event.Priority.LOW
                     );
                     CentralSystem.getInstance().getEventPool().addEvent(event);

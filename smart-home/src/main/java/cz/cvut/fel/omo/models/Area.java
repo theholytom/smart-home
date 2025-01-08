@@ -15,24 +15,14 @@ import java.util.stream.Collectors;
 @Setter
 public abstract class Area {
 
-    private final String name;
-    private int temperature;
-    private int smokeLevel;
-    private int smellLevel;
+    protected final String name;
+    protected int temperature;
+    protected int smokeLevel;
+    protected int smellLevel;
 
-    private final List<Appliance> appliances;
-    private final List<Creature> creatures;
-    private final List<Sensor> sensors;
-
-    public Area() {
-        this.name = "Outside";
-        this.appliances = new ArrayList<>();
-        this.creatures = new ArrayList<>();
-        this.sensors = new ArrayList<>();
-        this.smellLevel = 0;
-        this.temperature = 21;
-        this.smokeLevel = 0;
-    }
+    protected final List<Appliance> appliances;
+    protected final List<Creature> creatures;
+    protected final List<Sensor> sensors;
 
     public Area(String name) {
         this.name = name;
@@ -73,5 +63,15 @@ public abstract class Area {
 
     public void incrementSmellLevel() {
         smellLevel++;
+    }
+
+    public void putAppliance(Appliance appliance) {
+        appliances.add(appliance);
+        appliance.setArea(this);
+    }
+
+    public void putCreature(Creature creature) {
+        creatures.add(creature);
+        creature.setArea(this);
     }
 }

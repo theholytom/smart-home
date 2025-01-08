@@ -12,6 +12,11 @@ public class Animal extends Creature {
 
     private AnimalType type;
 
+    public Animal(String name, AnimalType type) {
+        super(name);
+        this.type = type;
+    }
+
     public void handleEvent(cz.cvut.fel.omo.models.events.Event event) {
     }
 

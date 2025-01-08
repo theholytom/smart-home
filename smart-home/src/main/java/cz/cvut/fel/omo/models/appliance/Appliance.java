@@ -14,13 +14,18 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
+public abstract class Appliance extends Equipment implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
     protected Area area;
     private Documentation documentation;
     private ApplianceState state;
     private int maxWearing;
 
     private double electricityConsumption;
+
+    public Appliance() {
+        this.state = new OffState();
+        maxWearing = 100;
+    }
 
     @Override
     public void turnBroken() {
@@ -44,25 +49,18 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
 
     @Override
     public boolean repair() {
-
-        // if the max wearing is not 0 or lower -> repair the appliance and return true
         if (this.maxWearing > 0) {
             this.state = new OffState();
             return true;
         }
 
-        // return false if the appliance cannot be saved
-        System.out.println("He's done");
+        System.out.println(getName() + " is done");
         return false;
     }
 
-
     public void wearDown() {
-
-        // decrease the max wearing according to state
         this.maxWearing -= state.getWearing();
 
-        // turn the appliance broken when worn down
         if (this.maxWearing <= 0) {
             this.state = new BrokenState();
         }

@@ -16,10 +16,6 @@ public class CentralSystem {
 
     private static CentralSystem instance;
 
-    @Setter
-    @Getter
-    private int currentTick;
-
     @Getter
     private List<SportEquipment> availableSportEquipment = new ArrayList<>();
 

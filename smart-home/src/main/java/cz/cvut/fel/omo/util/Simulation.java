@@ -17,6 +17,7 @@ import cz.cvut.fel.omo.models.enums.SportEquipmentType;
 import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import cz.cvut.fel.omo.models.managers.TimeManager;
+import cz.cvut.fel.omo.models.others.FridgeItem;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
@@ -36,11 +37,19 @@ public class Simulation {
         StatisticsGenerator statisticsGenerator = new StatisticsGenerator();
 
         Floor floor = new Floor(0);
-        Room room = new Room("Kitchen", null);
+        Room kitchen = new Room("Kitchen", null);
+
+        Room kitchen2 = new Room("Kitchen", null);
+
+        Room bathroom = new Room("Bathroom", null);
 
         Fridge fridge = new Fridge();
         fridge.setElectricityConsumption(1);
         fridge.turnOn();
+
+        Fridge fridge2 = new Fridge();
+        fridge2.setElectricityConsumption(1);
+        fridge2.turnOn();
 
         Toilet toilet = new Toilet();
         toilet.setElectricityConsumption(2);
@@ -63,20 +72,31 @@ public class Simulation {
         CentralSystem.getInstance().getAvailableTransportEquipment().add(new TransportEquipment(TransportEquipmentType.CAR));
 
         house.getFloors().add(floor);
-        floor.addRoom(room);
-        room.getAppliances().add(toilet);
-        room.getAppliances().add(fridge);
-        room.addSensor(smellSensor);
-        room.getAppliances().add(gamingStation);
 
-        Person daddy = new Person("John", "Doe", PersonType.ADULT);
-        Person mommy = new Person("Casey", "Smith", PersonType.ADULT);
-        Person son = new Person("Tom", "Doe", PersonType.CHILD);
+        floor.addRoom(kitchen);
+        floor.addRoom(kitchen2);
+        floor.addRoom(bathroom);
 
-        room.getCreatures().add(daddy);
-        room.getCreatures().add(mommy);
-        room.getCreatures().add(son);
+        kitchen.putAppliance(toilet);
+        kitchen.putAppliance(fridge);
+        kitchen.addSensor(smellSensor);
+        kitchen.putAppliance(gamingStation);
 
+        kitchen2.putAppliance(fridge2);
+        List<FridgeItem> fridgeItems = new ArrayList<>();
+        fridgeItems.add(new FridgeItem("Milk", 1));
+        fridgeItems.add(new FridgeItem("Eggs", 2));
+        fridgeItems.add(new FridgeItem("Cheese", 3));
+
+        fridge2.addFoods(fridgeItems);
+
+        Person daddy = new Person("John", PersonType.ADULT);
+        Person mommy = new Person("Casey", PersonType.ADULT);
+        Person son = new Person("Tom", PersonType.CHILD);
+
+        kitchen.putCreature(daddy);
+        kitchen.putCreature(mommy);
+        kitchen.putCreature(son);
 
         int ticks = 50;
         for (int i = 0; i < ticks; i++) {
@@ -109,8 +129,14 @@ public class Simulation {
         System.out.println("----------------------------");
 
         house.getRooms().forEach(room -> {
+            System.out.println(room.getName().toUpperCase());
             System.out.println(room.getName() + " temperature: " + room.getTemperature());
             System.out.println(room.getSmellLevelString());
+            System.out.println("Creatures in this room: ");
+            room.getCreatures().forEach(creature -> {
+                System.out.println(creature.getName());
+            });
+
         });
 
         System.out.println("----------------------------");
@@ -153,13 +179,16 @@ public class Simulation {
 
         // Remove handled events
         handledEvents.forEach((event -> {
-            CentralSystem.getInstance().getEventPool().deleteAllEventsByTypeAndTarget(event.getType(), event.getTarget());
+            CentralSystem.getInstance().getEventPool().removeEvent(event);
         }));
 
         // Let remaining people find activities (only during day)
         if (!(timeManager.getCurrentStrategy() instanceof NightStrategy)) {
             availablePeople.forEach(Creature::findAnActivity);
         }
+
+        // Take wear down of appliances
+        house.getEveryAppliance().forEach(Appliance::wearDown);
 
         System.out.println("----------------------------");
 
@@ -177,6 +206,13 @@ public class Simulation {
         System.out.println("Available to use appliances:");
         CentralSystem.getInstance().getUsableAppliances().forEach(appliance ->
                 System.out.println(appliance.getClass().getSimpleName()));
+
+        System.out.println("----------------------------");
+        System.out.println("Appliance states:");
+        house.getEveryAppliance().forEach(appliance -> {
+            System.out.println(appliance.getClass().getSimpleName() + " state: " + appliance.getMaxWearing());
+            System.out.println(appliance.getClass().getSimpleName() + " electricity consumption: " + appliance.getElectricityConsumption());
+        });
 
         System.out.println("----------------------------");
     }

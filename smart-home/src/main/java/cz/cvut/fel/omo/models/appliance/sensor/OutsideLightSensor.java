@@ -31,7 +31,9 @@ public class OutsideLightSensor extends Sensor {
 
     @Override
     public void notifySensor() {
-        boolean lightOutside = Outside.getInstance().isSunUp();
+        // TODO misto toho aby si svetla odchytavaly eventy, tak je rozsvit pres observer patern
+
+        /*boolean lightOutside = Outside.getInstance().isSunUp();
         List<Appliance> lights = House.getInstance().getAllAppliancesByType(Light.class);
         List<Appliance> blinders = House.getInstance().getAllAppliancesByType(Blinders.class);
         boolean lightsOn = lights.stream()
@@ -70,6 +72,6 @@ public class OutsideLightSensor extends Sensor {
             CentralSystem.getInstance().getEventPool().addEvent(event);
         });
 
-        System.out.println("Generating " + eventType + " event");
+        System.out.println("Generating " + eventType + " event");*/
     }
 }
