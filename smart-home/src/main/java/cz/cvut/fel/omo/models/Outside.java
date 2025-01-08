@@ -4,9 +4,6 @@ import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.appliance.sensor.Sensor;
 import lombok.Getter;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Getter
 public class Outside extends Room {
 
@@ -39,6 +36,13 @@ public class Outside extends Room {
 
         // the sun is up if the time is between 6 and 21
         this.sunUp = reducedTickNumber > 5 && reducedTickNumber < 22;
+
+        if (reducedTickNumber == 5) {
+            System.out.println("The sun is up now");
+        }
+        if (reducedTickNumber == 22) {
+            System.out.println("It is dark outside now");
+        }
     }
 
     private void tickRain() {

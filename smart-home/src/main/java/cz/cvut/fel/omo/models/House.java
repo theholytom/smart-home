@@ -85,6 +85,14 @@ public class House {
         return nearbyAppliances;
     }
 
+    public List<Appliance> getAllAppliancesByType(Class<? extends Appliance> applianceType) {
+        return floors.stream()
+                .flatMap(floor -> floor.getRooms().stream())
+                .flatMap(room -> room.getAppliances().stream())
+                .filter(applianceType::isInstance)
+                .collect(Collectors.toList());
+    }
+
     private int getCreatureFloor(Creature creature) {
         for (int i = 0; i < floors.size(); i++) {
             if (floors.get(i).getRooms().stream()
