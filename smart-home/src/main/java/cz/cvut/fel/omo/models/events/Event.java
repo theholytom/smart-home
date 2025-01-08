@@ -13,8 +13,17 @@ public class Event {
     private EventType type;
     private Object source;
     private Object target;
-    private int tick;
+    private int startTick;
+    private int endTick;
     private Priority priority;
+
+    public Event(EventType type, Object source, Object target, int startTick, Priority priority) {
+        this.type = type;
+        this.source = source;
+        this.target = target;
+        this.startTick = startTick;
+        this.priority = priority;
+    }
 
     public enum EventType {
         FRIDGE_LOW_FOOD("Fridge Low Food"),

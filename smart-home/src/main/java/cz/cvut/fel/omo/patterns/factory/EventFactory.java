@@ -1,0 +1,58 @@
+package cz.cvut.fel.omo.patterns.factory;
+
+import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.appliance.Fridge;
+import cz.cvut.fel.omo.models.creatures.Person;
+import cz.cvut.fel.omo.models.events.Event;
+
+public class EventFactory {
+    private static EventFactory instance;
+    private final CentralSystem centralSystem;
+
+    private EventFactory() {
+        this.centralSystem = CentralSystem.getInstance();
+    }
+
+    public static EventFactory getInstance() {
+        if (instance == null) {
+            synchronized (EventFactory.class) {
+                if (instance == null) {
+                    instance = new EventFactory();
+                }
+            }
+        }
+        return instance;
+    }
+
+    public Event createHungerEvent(Person person, int hungerLevel) {
+        Event.Priority priority = (hungerLevel > 100) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
+        return new Event(
+                Event.EventType.PERSON_HUNGRY,
+                person,
+                person,
+                centralSystem.getCurrentTick(),
+                priority
+        );
+    }
+
+    public Event createToiletEvent(Person person, int toiletNeed) {
+        Event.Priority priority = (toiletNeed > 80) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
+        return new Event(
+                Event.EventType.PERSON_TOILET,
+                person,
+                person,
+                centralSystem.getCurrentTick(),
+                priority
+        );
+    }
+
+    public Event createFridgeLowFoodEvent(Fridge fridge) {
+        return new Event(
+                Event.EventType.FRIDGE_LOW_FOOD,
+                fridge,
+                null,
+                centralSystem.getCurrentTick(),
+                Event.Priority.HIGH
+        );
+    }
+}

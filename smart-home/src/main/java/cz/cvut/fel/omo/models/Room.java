@@ -66,10 +66,25 @@ public class Room extends Area {
         } else {
             setSmellLevel(0);
         }
+    }
 
-        // Only print if smell level changed
-        if (previousSmellLevel != getSmellLevel()) {
-            System.out.println("Smell level in " + getName() + " is " + getSmellLevel());
+    public String getSmellLevelString() {
+        return switch (smellLevel) {
+            case 0 -> name + ": No smell";
+            case 1 -> name + ": Mild smell";
+            case 2 -> name + ": Strong smell";
+            default -> name + ": Unbearable smell";
+        };
+    }
+
+    public void addSensor(Sensor sensor) {
+        sensor.setRoom(this);
+        sensors.add(sensor);
+    }
+
+    private void notifySensors() {
+        if (!sensors.isEmpty()) {
+            sensors.forEach(Sensor::notifySensor);
         }
     }
 }

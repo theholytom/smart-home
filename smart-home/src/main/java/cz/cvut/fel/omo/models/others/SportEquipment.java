@@ -9,6 +9,12 @@ import lombok.Setter;
 @Getter
 @Setter
 @AllArgsConstructor
-public class SportEquipment {
+public class SportEquipment extends Equipment {
     private SportEquipmentType type;
+
+
+    @Override
+    public String getName() {
+        return type.name();
+    }
 }

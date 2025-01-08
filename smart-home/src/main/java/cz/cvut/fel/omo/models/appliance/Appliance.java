@@ -8,6 +8,7 @@ import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
 import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import cz.cvut.fel.omo.models.others.Documentation;
+import cz.cvut.fel.omo.models.others.Equipment;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -69,7 +70,6 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
 
     @Override
     public double getElectricityConsumption() {
-        System.out.println("Electricity consumption: " + electricityConsumption);
         return electricityConsumption * state.getConsumptionRatio();
     }
 
@@ -93,4 +93,10 @@ public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectio
     }
 
     public abstract void handleEvent(Event event);
+
+    @Override
+    public String getName() {
+        return "some appliance";
+    }
+
 }

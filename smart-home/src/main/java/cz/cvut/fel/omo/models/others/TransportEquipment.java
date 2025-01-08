@@ -8,6 +8,11 @@ import lombok.Setter;
 @Setter
 @Getter
 @AllArgsConstructor
-public class TransportEquipment {
+public class TransportEquipment extends Equipment {
     private TransportEquipmentType type;
+
+    @Override
+    public String getName() {
+        return type.name();
+    }
 }
