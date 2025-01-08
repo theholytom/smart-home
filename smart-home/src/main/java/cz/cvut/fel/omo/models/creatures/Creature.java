@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models.creatures;
 
+import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
@@ -13,7 +14,7 @@ import java.util.List;
 @Setter
 public abstract class Creature implements EventGenerator {
     private int age = 0;
-    private Room room;
+    private Area area;
 
     private List<Event> events = new ArrayList<>();
     public void update(List<Event> events) {

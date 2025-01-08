@@ -32,7 +32,12 @@ public class Fridge extends Appliance {
     @Override
     public void generateEvents() {
         if (fridgeContents.size() < 5 && !beingFilled) {
-            CentralSystem.getInstance().getEventPool().addEvent(new Event(Event.EventType.FRIDGE_LOW_FOOD, this, null, null, Event.Priority.CRITICAL, 0));
+            CentralSystem.getInstance().getEventPool().addEvent(new Event(
+                    Event.EventType.FRIDGE_LOW_FOOD,
+                    this,
+                    null,
+                    CentralSystem.getInstance().getCurrentTick(),
+                    Event.Priority.CRITICAL));
             System.out.println("Fridge is generating FRIDGE_LOW_FOOD event");
         }
     }

@@ -26,7 +26,7 @@ public class TemperatureSensor extends Sensor {
      */
     @Override
     public void generateEvents() {
-        int roomTemp = this.getRoom().getTemperature();
+        int roomTemp = this.getArea().getTemperature();
 
         /*// if the room temperature exceeds the maximum level of the sensor and no violation was reported before -> generate new event
         if (roomTemp > this.getMaxLevel() && !this.isViolationReported()) {
@@ -59,13 +59,13 @@ public class TemperatureSensor extends Sensor {
 
     @Override
     public void notifySensor() {
-        int roomTemp = this.getRoom().getTemperature();
+        int roomTemp = this.getArea().getTemperature();
 
         if (roomTemp <= getMaxLevel() && roomTemp >= getMinLevel()) {
             return;
         }
 
-        System.out.println("Temperature sensor in " + room.getName() + " is generating events");
+        System.out.println("Temperature sensor in " + area.getName() + " is generating events");
 
         // choose correct eventType according to the temperature
         Event.EventType eventType;
@@ -79,7 +79,7 @@ public class TemperatureSensor extends Sensor {
         }
 
         // create event on each heater in the room
-        room.getAppliances().stream()
+        area.getAppliances().stream()
                 .filter(appliance -> appliance instanceof Heater)
                 .forEach(appliance -> {
                     Event event = new Event(
@@ -92,6 +92,6 @@ public class TemperatureSensor extends Sensor {
                     CentralSystem.getInstance().getEventPool().addEvent(event);
                 });
 
-        System.out.println("Generating " + eventType + " event in " + room.getName() + " with temperature: " + roomTemp);
+        System.out.println("Generating " + eventType + " event in " + area.getName() + " with temperature: " + roomTemp);
     }
 }

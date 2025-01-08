@@ -5,7 +5,7 @@ import cz.cvut.fel.omo.models.appliance.sensor.Sensor;
 import lombok.Getter;
 
 @Getter
-public class Outside extends Room {
+public class Outside extends Area {
 
     private boolean sunUp;
     private boolean rain;
