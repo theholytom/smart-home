@@ -1,5 +1,8 @@
 package cz.cvut.fel.omo.patterns.strategy;
 
+import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.others.Equipment;
+
 // Concrete strategies
 public class CarTransportStrategy implements ShoppingTransportStrategy {
     @Override
@@ -8,7 +11,12 @@ public class CarTransportStrategy implements ShoppingTransportStrategy {
     }
 
     @Override
-    public void transport() {
-        System.out.println("Driving to store by car");
+    public Equipment getVehicle() {
+        return CentralSystem.getInstance()
+                .getAvailableTransportEquipment()
+                .stream()
+                .filter(equipment -> equipment.getName().equals("CAR"))
+                .findFirst()
+                .orElse(null);
     }
 }

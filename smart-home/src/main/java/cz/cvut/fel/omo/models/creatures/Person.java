@@ -3,12 +3,14 @@ package cz.cvut.fel.omo.models.creatures;
 import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.activity.Activity;
+import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.enums.ActivityType;
 import cz.cvut.fel.omo.models.enums.PersonType;
 import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.others.Equipment;
 import cz.cvut.fel.omo.models.others.FridgeItem;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
@@ -58,20 +60,28 @@ public class Person extends Creature {
                 boolean carAvailable = getAvailableTransportEquipment.stream().anyMatch(transportEquipment -> transportEquipment.getType().equals(TransportEquipmentType.CAR));
                 boolean bikeAvailable = getAvailableTransportEquipment.stream().anyMatch(transportEquipment -> transportEquipment.getType().equals(TransportEquipmentType.BIKE));
 
+                Equipment vehicle = null;
                 if (carAvailable) {
                     shoppingTransportStrategy = new CarTransportStrategy();
                     System.out.println("Car is available");
+                    vehicle = shoppingTransportStrategy.getVehicle();
                 }
                 else if (bikeAvailable) {
                     shoppingTransportStrategy = new BikeTransportStrategy();
                     System.out.println("Bike is available");
+                    vehicle = shoppingTransportStrategy.getVehicle();
                 }
                 else {
                     shoppingTransportStrategy = new FootTransportStrategy();
                     System.out.println("No transport equipment available");
                 }
 
-                currentActivity = new Activity(shoppingTransportStrategy.getTicks(), null, ActivityType.SHOPPING);
+                if (vehicle != null) {
+                    System.out.println(firstName + " is going shopping with " + vehicle.getName());
+                    CentralSystem.getInstance().getAvailableTransportEquipment().remove(vehicle);
+                }
+
+                currentActivity = new Activity(shoppingTransportStrategy.getTicks(), vehicle, ActivityType.SHOPPING);
                 currentActivity.setParentEvent(event);
                 break;
 
@@ -120,14 +130,28 @@ public class Person extends Creature {
     }
 
     public void findAnActivity() {
-        System.out.println(firstName + " is finding an activity");
+        List<SportEquipment> availableSportEquipment = CentralSystem.getInstance().getAvailableSportEquipment();
+        List<Appliance> usableAppliances = CentralSystem.getInstance().getUsableAppliances();
 
-        double random = rand.nextDouble();
-
-        if (random < 0.5) {
+        // If both are available, 50/50 chance
+        if (!availableSportEquipment.isEmpty() && !usableAppliances.isEmpty()) {
+            Random rand = new Random();
+            if (rand.nextDouble() < 0.5) {
+                doSport();
+            } else {
+                useAppliance();
+            }
+        }
+        // If only sports equipment is available
+        else if (!availableSportEquipment.isEmpty()) {
             doSport();
-        } else {
+        }
+        // If only appliances are available
+        else if (!usableAppliances.isEmpty()) {
             useAppliance();
+        }
+        else {
+            System.out.println(firstName + ": No activity available");
         }
     }
 
@@ -141,14 +165,19 @@ public class Person extends Creature {
 
         int randomIndex = rand.nextInt(sportEquipment.size());
         SportEquipment equipment = sportEquipment.get(randomIndex);
-        System.out.println(firstName + " is doing sport with " + equipment.getType());
+        System.out.println(firstName + " is doing sport with " + equipment.getName());
 
         CentralSystem.getInstance().getAvailableSportEquipment().remove(equipment);
         currentActivity = new Activity(3, equipment, ActivityType.SPORT);
     }
 
     private void useAppliance() {
-        System.out.println(firstName + " is using an appliance");
+        // Get first available appliance
+        Appliance appliance = CentralSystem.getInstance().getUsableAppliances().getFirst();
+        CentralSystem.getInstance().getUsableAppliances().remove(appliance);
+
+        currentActivity = new Activity(2, appliance, ActivityType.APPLIANCE_USE);
+        System.out.println(firstName + " is using an " + appliance.getName());
     }
 
     @Override
@@ -156,14 +185,27 @@ public class Person extends Creature {
         if (currentActivity != null) {
             if (currentActivity.getLeftTicks() > 0) {
                 currentActivity.setLeftTicks(currentActivity.getLeftTicks() - 1);
-                System.out.println(firstName + " is still doing with some activity ");
+
+                currentActivity.getEquipment().ifPresent(equipment -> {
+                    if (currentActivity.getType() == ActivityType.SPORT) {
+                        System.out.println(firstName + " is doing sport with " + equipment.getName());
+                    }
+                    else if (currentActivity.getType() == ActivityType.SHOPPING) {
+                        System.out.println(firstName + " is shopping");
+                    }
+                    else if (currentActivity.getType() == ActivityType.APPLIANCE_USE) {
+                        System.out.println(firstName + " is using an " + equipment.getName());
+                    }
+                });
+
             } else {
                 if (currentActivity.getType() == ActivityType.SPORT) {
-                    System.out.println(firstName + " finished doing sport with " + currentActivity.getEquipment().getType());
+                    System.out.println(firstName + " finished doing sport with " + currentActivity.getEquipment().getClass());
 
                     // Return the equipment
-                    CentralSystem.getInstance().getAvailableSportEquipment().add(currentActivity.getEquipment());
-                } else if (currentActivity.getType() == ActivityType.SHOPPING) {
+                    CentralSystem.getInstance().getAvailableSportEquipment().add((SportEquipment) currentActivity.getEquipment().orElseThrow());
+                }
+                else if (currentActivity.getType() == ActivityType.SHOPPING) {
                     if (Objects.requireNonNull(currentActivity.getParentEvent().getType()) == Event.EventType.FRIDGE_LOW_FOOD) {
                         System.out.println(firstName + " finished shopping for food");
                         Fridge fridge = (Fridge) currentActivity.getParentEvent().getSource();
@@ -173,10 +215,19 @@ public class Person extends Creature {
                         fridge.addFood(new FridgeItem("Milk", 19));
                         fridge.addFood(new FridgeItem("Cheese", 30));
                         fridge.setBeingFilled(false);
+
+                        if (currentActivity.getEquipment().isPresent()) {
+                            CentralSystem.getInstance().getAvailableTransportEquipment().add((TransportEquipment) currentActivity.getEquipment().orElseThrow());
+                        }
+
                     } else {
                         System.out.println("Person finished shopping");
                     }
                 }
+                else if (currentActivity.getType() == ActivityType.APPLIANCE_USE) {
+                    CentralSystem.getInstance().getUsableAppliances().add((Appliance) currentActivity.getEquipment().orElseThrow());
+                }
+
                 currentActivity = null;
             }
         }

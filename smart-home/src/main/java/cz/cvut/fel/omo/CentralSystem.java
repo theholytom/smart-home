@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo;
 
+import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
 import cz.cvut.fel.omo.patterns.iterator.EventCollection;
@@ -25,7 +26,10 @@ public class CentralSystem {
     @Getter
     private List<TransportEquipment> availableTransportEquipment = new ArrayList<>();
 
-    private CentralSystem() {
+    @Getter
+    private List<Appliance> usableAppliances = new ArrayList<>();
+
+    public CentralSystem() {
         this.eventPool = new EventCollection();
     }
 
