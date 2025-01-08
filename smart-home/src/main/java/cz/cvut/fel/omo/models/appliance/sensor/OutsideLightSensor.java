@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.Blinders;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Outside;
 import cz.cvut.fel.omo.models.Room;
@@ -32,6 +33,7 @@ public class OutsideLightSensor extends Sensor {
     public void notifySensor() {
         boolean lightOutside = Outside.getInstance().isSunUp();
         List<Appliance> lights = House.getInstance().getAllAppliancesByType(Light.class);
+        List<Appliance> blinders = House.getInstance().getAllAppliancesByType(Blinders.class);
         boolean lightsOn = lights.stream()
                 .allMatch(light -> light.getState() instanceof OnState);
 
@@ -55,6 +57,18 @@ public class OutsideLightSensor extends Sensor {
                     );
                     CentralSystem.getInstance().getEventPool().addEvent(event);
                 });
+
+        // create event on every blinder in the house
+        blinders.forEach(appliance -> {
+            Event event = new Event(
+                    eventType,
+                    this,
+                    appliance,
+                    CentralSystem.getInstance().getCurrentTick(),
+                    Event.Priority.LOW
+            );
+            CentralSystem.getInstance().getEventPool().addEvent(event);
+        });
 
         System.out.println("Generating " + eventType + " event");
     }
