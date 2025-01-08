@@ -9,6 +9,7 @@ import cz.cvut.fel.omo.models.appliance.state.OnState;
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
@@ -17,67 +18,53 @@ import java.util.stream.Collectors;
 
 @Getter
 @Setter
-public class Room {
-    private final String name;
-
-    private int temperature;
-    private int smokeLevel;
-    private int smellLevel;
+public class Room extends Area {
 
     private final List<Window> windows;
-    private final List<Appliance> appliances;
-    private final List<Creature> creatures;
-    private final List<Sensor> sensors;
 
     public Room(String name, List<Window> windows) {
-        this.name = name;
+        super(name);
         this.windows = windows;
-        this.appliances = new ArrayList<>();
-        this.creatures = new ArrayList<>();
-        this.sensors = new ArrayList<>();
-        this.smellLevel = 0;
     }
 
-    public List<Creature> getPeople() {
-        return creatures.stream()
-                .filter(c -> c instanceof Person)
-                .collect(Collectors.toList());
-    }
-
+    @Override
     public void tick() {
         tickSmellLevel();
         tickTemperature();
         notifySensors();
     }
 
-    public void tickTemperature() {
+    private void tickTemperature() {
+
         // check if all heaters in the room are on
-        boolean heaterOn = appliances.stream()
+        boolean heaterOn = getAppliances().stream()
                 .filter(a -> a instanceof Heater)
                 .map(a -> (Heater) a)
                 .allMatch(heater -> heater.getState() instanceof OnState);
 
         if (heaterOn) {
-            temperature++;
+            incrementTemperature();
         } else {
-            temperature--;
+            decrementTemperature();
         }
+
+        System.out.println("Temperature in " + getName() + " is " + getTemperature());
     }
 
-    public void tickSmellLevel() {
-        int previousSmellLevel = smellLevel;
+    private void tickSmellLevel() {
+        int previousSmellLevel = getSmellLevel();
 
         // Check for unflushed toilets
-        boolean hasUnflushedToilet = appliances.stream()
+        boolean hasUnflushedToilet = getAppliances().stream()
                 .filter(a -> a instanceof Toilet)
                 .map(a -> (Toilet) a)
                 .anyMatch(Toilet::isHasContent);
 
         // Update smell level
         if (hasUnflushedToilet) {
-            smellLevel++;
+            incrementSmellLevel();
         } else {
-            smellLevel = 0;
+            setSmellLevel(0);
         }
     }
 

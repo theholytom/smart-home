@@ -15,11 +15,10 @@ import java.util.stream.Collectors;
 public class House {
     private static House INSTANCE;
     private List<Floor> floors;
-    private List<Appliance> appliances;
+    private Outside outside;
 
     private House() {
         floors = new ArrayList<>();
-        appliances = new ArrayList<>();
     }
 
     public static House getInstance() {
@@ -84,6 +83,14 @@ public class House {
                 ));
 
         return nearbyAppliances;
+    }
+
+    public List<Appliance> getAllAppliancesByType(Class<? extends Appliance> applianceType) {
+        return floors.stream()
+                .flatMap(floor -> floor.getRooms().stream())
+                .flatMap(room -> room.getAppliances().stream())
+                .filter(applianceType::isInstance)
+                .collect(Collectors.toList());
     }
 
     private int getCreatureFloor(Creature creature) {

@@ -30,15 +30,15 @@ public class SmellSensor extends Sensor {
 
     @Override
     public void notifySensor() {
-        int currentSmellLevel = this.room.getSmellLevel();
+        int currentSmellLevel = this.area.getSmellLevel();
         if (currentSmellLevel < getMaxLevel()) {
             return;
         }
 
-        System.out.println("Smell sensor in " + room.getName() + " is generating events");
+        System.out.println("Smell sensor in " + area.getName() + " is generating events");
 
         // Target is each not flushed toilet in the room
-        room.getAppliances().stream()
+        area.getAppliances().stream()
                 .filter(appliance -> appliance instanceof Toilet)
                 .filter(appliance -> ((Toilet) appliance).isHasContent())
                 .forEach(appliance -> {
@@ -50,7 +50,7 @@ public class SmellSensor extends Sensor {
                             Event.Priority.LOW
                     );
                     CentralSystem.getInstance().getEventPool().addEvent(event);
-                    System.out.println("Generating event for toilet in " + room.getName() + " with smell level: " + currentSmellLevel);
+                    System.out.println("Generating event for toilet in " + area.getName() + " with smell level: " + currentSmellLevel);
                 });
     }
 }

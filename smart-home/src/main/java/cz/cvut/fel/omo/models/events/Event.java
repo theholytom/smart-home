@@ -33,7 +33,13 @@ public class Event {
         LOW_ROOM_TEMPERATURE("Low Room Temperature"),
         PERSON_HUNGRY("Person Hungry"),
         PERSON_TOILET("Person Toilet"),
-        SMELL_DETECTED("Smell Detected");
+        SMELL_DETECTED("Smell Detected"),
+        DARK_OUTSIDE("Dark Outside"),
+        LIGHT_OUTSIDE("Light Outside"),
+        RAIN_STARTED("Rain Started"),
+        RAIN_ENDED("Rain Ended"),
+        LOW_AIR_QUALITY("Low Air Quality"),
+        AIR_QUALITY_OK("Air Quality OK");
 
         private final String displayName;
 

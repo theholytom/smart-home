@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models.appliance;
 
+import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.state.*;
 import cz.cvut.fel.omo.models.events.Event;
@@ -13,8 +14,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public abstract class Appliance extends Equipment implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
-    protected Room room;
+public abstract class Appliance implements DeviceControlAPI, DeviceDataCollectionAPI, EventGenerator {
+    protected Area area;
     private Documentation documentation;
     private ApplianceState state;
     private int maxWearing;
