@@ -72,8 +72,10 @@ public class TemperatureSensor extends Sensor {
         if (roomTemp < getMinLevel()) {
             eventType = Event.EventType.LOW_ROOM_TEMPERATURE;
 
-        } else {
+        } else if (roomTemp > getMaxLevel()) {
             eventType = Event.EventType.HIGH_ROOM_TEMPERATURE;
+        } else {
+            return;
         }
 
         // create event on each heater in the room
