@@ -6,6 +6,7 @@ import cz.cvut.fel.omo.models.Floor;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.appliance.GamingStation;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.appliance.sensor.SmellSensor;
 import cz.cvut.fel.omo.models.creatures.Creature;
@@ -43,6 +44,12 @@ public class Simulation {
         toilet.setElectricityConsumption(2);
         toilet.turnOn();
 
+        GamingStation gamingStation = new GamingStation();
+        gamingStation.setElectricityConsumption(3);
+        gamingStation.turnIdle();
+
+        CentralSystem.getInstance().getUsableAppliances().add(gamingStation);
+
         SmellSensor smellSensor = new SmellSensor();
 
         CentralSystem.getInstance().getAvailableSportEquipment().add(
@@ -58,15 +65,19 @@ public class Simulation {
         room.getAppliances().add(toilet);
         room.getAppliances().add(fridge);
         room.addSensor(smellSensor);
+        room.getAppliances().add(gamingStation);
 
         Person daddy = new Person("John", "Doe", PersonType.ADULT);
         Person mommy = new Person("Casey", "Smith", PersonType.ADULT);
+        Person son = new Person("Tom", "Doe", PersonType.CHILD);
+
         room.getCreatures().add(daddy);
         room.getCreatures().add(mommy);
+        room.getCreatures().add(son);
 
         for (int i = 0; i < ticks; i++) {
             System.out.println("Tick: " + i);
-            System.out.println("--------------------");
+            System.out.println("----------------------------");
             tick();
             statisticsGenerator.statisticPerTick(house);
         }
@@ -76,10 +87,16 @@ public class Simulation {
 
     private void tick() {
         // Generate events
+        System.out.println("Generating by devices:");
         house.getEveryAppliance().forEach(Appliance::generateEvents);
+        System.out.println("----------------------------");
+
         house.getRooms().forEach(Room::tick);
+
+
         List<Creature> availablePeople = new ArrayList<>(house.getAllAvailablePeople());
         List<Creature> allPeople = new ArrayList<>(house.getEveryPerson());
+
         allPeople.forEach(EventGenerator::generateEvents);
 
         // Process events
@@ -94,6 +111,7 @@ public class Simulation {
             }
         });
 
+        // People process events
         CentralSystem.getInstance().getEventPool().forEach(event -> {
             if (!availablePeople.isEmpty()) {
                 if (event.getTarget() instanceof Person person) {
@@ -111,15 +129,28 @@ public class Simulation {
             }
         });
 
-        // Remove handled events
-        handledEvents.forEach(event ->
-                CentralSystem.getInstance().getEventPool().removeEvent(event));
+        // Remove all events that have the same type, target and source
+        handledEvents.forEach((event -> {
+            CentralSystem.getInstance().getEventPool().deleteAllEventsByTypeAndTarget(event.getType(), event.getTarget());
+        }));
 
         // Let remaining people find activities
         availablePeople.forEach(Creature::findAnActivity);
 
         // We'll write out available sport equipment
+        System.out.println("----------------------------");
         System.out.println("Available sport equipment:");
         CentralSystem.getInstance().getAvailableSportEquipment().forEach(equipment -> System.out.println(equipment.getType()));
+
+        System.out.println("----------------------------");
+        System.out.println("Available transport equipment:");
+        CentralSystem.getInstance().getAvailableTransportEquipment().forEach(equipment -> System.out.println(equipment.getType()));
+
+        System.out.println("----------------------------");
+        System.out.println("Available to use appliances:");
+        CentralSystem.getInstance().getUsableAppliances().forEach(appliance -> System.out.println(appliance.getClass().getSimpleName()));
+
+        System.out.println("----------------------------");
+
     }
 }
