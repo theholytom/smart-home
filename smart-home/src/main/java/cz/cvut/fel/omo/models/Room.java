@@ -51,7 +51,6 @@ public class Room {
     }
 
     public void tickTemperature() {
-
         // check if all heaters in the room are on
         boolean heaterOn = appliances.stream()
                 .filter(a -> a instanceof Heater)
@@ -63,8 +62,6 @@ public class Room {
         } else {
             temperature--;
         }
-
-        System.out.println("Temperature in " + name + " is " + temperature);
     }
 
     public void tickSmellLevel() {
@@ -82,11 +79,15 @@ public class Room {
         } else {
             smellLevel = 0;
         }
+    }
 
-        // Only print if smell level changed
-        if (previousSmellLevel != smellLevel) {
-            System.out.println("Smell level in " + name + " is " + smellLevel);
-        }
+    public String getSmellLevelString() {
+        return switch (smellLevel) {
+            case 0 -> name + ": No smell";
+            case 1 -> name + ": Mild smell";
+            case 2 -> name + ": Strong smell";
+            default -> name + ": Unbearable smell";
+        };
     }
 
     public void addSensor(Sensor sensor) {

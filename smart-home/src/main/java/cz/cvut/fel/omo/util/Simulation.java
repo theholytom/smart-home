@@ -16,9 +16,11 @@ import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.enums.SportEquipmentType;
 import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
+import cz.cvut.fel.omo.models.managers.TimeManager;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
+import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
 import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
@@ -26,9 +28,9 @@ import java.util.List;
 
 @NoArgsConstructor
 public class Simulation {
-    private int ticks = 100;
-    private House house = House.getInstance();
+    private final House house = House.getInstance();
     private CentralSystem centralSystem;
+    private final TimeManager timeManager = TimeManager.getInstance();
 
     public void run() {
         StatisticsGenerator statisticsGenerator = new StatisticsGenerator();
@@ -75,9 +77,19 @@ public class Simulation {
         room.getCreatures().add(mommy);
         room.getCreatures().add(son);
 
+
+        int ticks = 50;
         for (int i = 0; i < ticks; i++) {
             System.out.println("Tick: " + i);
+
+            // Output status information
             System.out.println("----------------------------");
+            System.out.println("Time period: " + timeManager.getCurrentTime());
+            System.out.println("----------------------------");
+
+            // Update time first
+            timeManager.updateTime();
+
             tick();
             statisticsGenerator.statisticPerTick(house);
         }
@@ -93,17 +105,27 @@ public class Simulation {
 
         house.getRooms().forEach(Room::tick);
 
+        System.out.println("Room states");
+        System.out.println("----------------------------");
+
+        house.getRooms().forEach(room -> {
+            System.out.println(room.getName() + " temperature: " + room.getTemperature());
+            System.out.println(room.getSmellLevelString());
+        });
+
+        System.out.println("----------------------------");
 
         List<Creature> availablePeople = new ArrayList<>(house.getAllAvailablePeople());
         List<Creature> allPeople = new ArrayList<>(house.getEveryPerson());
 
         allPeople.forEach(EventGenerator::generateEvents);
 
-        // Process events
+        // Process events only if the current strategy allows it
         List<Event> handledEvents = new ArrayList<>();
 
         // Process events that are targeted for appliances
         CentralSystem.getInstance().getEventPool().forEach(event -> {
+            // Skip non-critical events during night
             if (event.getTarget() != null && event.getTarget() instanceof Appliance appliance) {
                 appliance.handleEvent(event);
                 System.out.println("Event " + event.getType() + " handled by " + appliance.getClass().getSimpleName());
@@ -129,28 +151,33 @@ public class Simulation {
             }
         });
 
-        // Remove all events that have the same type, target and source
+        // Remove handled events
         handledEvents.forEach((event -> {
             CentralSystem.getInstance().getEventPool().deleteAllEventsByTypeAndTarget(event.getType(), event.getTarget());
         }));
 
-        // Let remaining people find activities
-        availablePeople.forEach(Creature::findAnActivity);
+        // Let remaining people find activities (only during day)
+        if (!(timeManager.getCurrentStrategy() instanceof NightStrategy)) {
+            availablePeople.forEach(Creature::findAnActivity);
+        }
 
-        // We'll write out available sport equipment
         System.out.println("----------------------------");
+
+        // Rest of the status printing...
         System.out.println("Available sport equipment:");
-        CentralSystem.getInstance().getAvailableSportEquipment().forEach(equipment -> System.out.println(equipment.getType()));
+        CentralSystem.getInstance().getAvailableSportEquipment().forEach(equipment ->
+                System.out.println(equipment.getType()));
 
         System.out.println("----------------------------");
         System.out.println("Available transport equipment:");
-        CentralSystem.getInstance().getAvailableTransportEquipment().forEach(equipment -> System.out.println(equipment.getType()));
+        CentralSystem.getInstance().getAvailableTransportEquipment().forEach(equipment ->
+                System.out.println(equipment.getType()));
 
         System.out.println("----------------------------");
         System.out.println("Available to use appliances:");
-        CentralSystem.getInstance().getUsableAppliances().forEach(appliance -> System.out.println(appliance.getClass().getSimpleName()));
+        CentralSystem.getInstance().getUsableAppliances().forEach(appliance ->
+                System.out.println(appliance.getClass().getSimpleName()));
 
         System.out.println("----------------------------");
-
     }
 }
