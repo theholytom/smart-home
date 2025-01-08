@@ -8,11 +8,9 @@ import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.appliance.Light;
 import cz.cvut.fel.omo.models.appliance.state.OnState;
 import cz.cvut.fel.omo.models.events.Event;
-import lombok.Setter;
 
 import java.util.List;
 
-@Setter
 public class OutsideLightSensor extends Sensor {
 
     @Override
