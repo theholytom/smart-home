@@ -9,6 +9,7 @@ import cz.cvut.fel.omo.models.appliance.state.OnState;
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.ArrayList;
@@ -36,7 +37,19 @@ public class Room {
         this.creatures = new ArrayList<>();
         this.sensors = new ArrayList<>();
         this.smellLevel = 0;
+        this.temperature = 21;
     }
+
+    public Room() {
+        this.name = "Outside";
+        this.windows = null;
+        this.appliances = new ArrayList<>();
+        this.creatures = new ArrayList<>();
+        this.sensors = new ArrayList<>();
+        this.smellLevel = 0;
+        this.temperature = 20;
+        this.smokeLevel = 0;
+    };
 
     public List<Creature> getPeople() {
         return creatures.stream()
@@ -50,7 +63,7 @@ public class Room {
         notifySensors();
     }
 
-    public void tickTemperature() {
+    private void tickTemperature() {
 
         // check if all heaters in the room are on
         boolean heaterOn = appliances.stream()
@@ -67,7 +80,7 @@ public class Room {
         System.out.println("Temperature in " + name + " is " + temperature);
     }
 
-    public void tickSmellLevel() {
+    private void tickSmellLevel() {
         int previousSmellLevel = smellLevel;
 
         // Check for unflushed toilets
@@ -94,7 +107,7 @@ public class Room {
         sensors.add(sensor);
     }
 
-    private void notifySensors() {
+    protected void notifySensors() {
         if (!sensors.isEmpty()) {
             sensors.forEach(Sensor::notifySensor);
         }

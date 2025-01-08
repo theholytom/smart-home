@@ -15,11 +15,10 @@ import java.util.stream.Collectors;
 public class House {
     private static House INSTANCE;
     private List<Floor> floors;
-    private List<Appliance> appliances;
+    private Outside outside;
 
     private House() {
         floors = new ArrayList<>();
-        appliances = new ArrayList<>();
     }
 
     public static House getInstance() {
