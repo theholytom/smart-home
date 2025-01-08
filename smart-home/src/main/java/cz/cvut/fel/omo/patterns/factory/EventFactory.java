@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.managers.TimeManager;
 
 public class EventFactory {
     private static EventFactory instance;
@@ -30,7 +31,7 @@ public class EventFactory {
                 Event.EventType.PERSON_HUNGRY,
                 person,
                 person,
-                centralSystem.getCurrentTick(),
+                TimeManager.getInstance().getCurrentTick(),
                 priority
         );
     }
@@ -41,7 +42,7 @@ public class EventFactory {
                 Event.EventType.PERSON_TOILET,
                 person,
                 person,
-                centralSystem.getCurrentTick(),
+                TimeManager.getInstance().getCurrentTick(),
                 priority
         );
     }
@@ -51,7 +52,7 @@ public class EventFactory {
                 Event.EventType.FRIDGE_LOW_FOOD,
                 fridge,
                 null,
-                centralSystem.getCurrentTick(),
+                TimeManager.getInstance().getCurrentTick(),
                 Event.Priority.HIGH
         );
     }

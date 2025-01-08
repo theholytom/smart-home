@@ -10,6 +10,7 @@ import cz.cvut.fel.omo.models.enums.PersonType;
 import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.managers.TimeManager;
 import cz.cvut.fel.omo.models.others.Equipment;
 import cz.cvut.fel.omo.models.others.FridgeItem;
 import cz.cvut.fel.omo.models.others.SportEquipment;
@@ -26,25 +27,20 @@ import java.util.*;
 @Setter
 @ToString
 public class Person extends Creature {
-
-    private String firstName;
-    private String lastName;
     private PersonType type;
     private int hunger;
     private int toilet;
     private Activity currentActivity;
-    Random rand;
+    Random rand = new Random();
 
-    public Person(String firstName, String lastName, PersonType type) {
-        this.firstName = firstName;
-        this.lastName = lastName;
+    public Person(String name, PersonType type) {
+        super(name);
         this.type = type;
         this.hunger = 50;
-        this.rand = new Random();
     }
 
     public void handleEvent(Event event) {
-        System.out.println(firstName + " is handling event: " + event.getType());
+        System.out.println(name + " is handling event: " + event.getType());
 
         House house = House.getInstance();
         switch (event.getType()) {
@@ -77,7 +73,7 @@ public class Person extends Creature {
                 }
 
                 if (vehicle != null) {
-                    System.out.println(firstName + " is going shopping with " + vehicle.getName());
+                    System.out.println(name + " is going shopping with " + vehicle.getName());
                     CentralSystem.getInstance().getAvailableTransportEquipment().remove(vehicle);
                 }
 
@@ -87,19 +83,28 @@ public class Person extends Creature {
 
             case PERSON_HUNGRY:
                 house = House.getInstance();
-                house.getAllAppliancesOfTypeCloseToPersonSortedByDistance(Fridge.class, this).forEach(appliance -> {
+                House finalHouse = house;
+
+                for (Appliance appliance : house.getAllAppliancesOfTypeCloseToPersonSortedByDistance(Fridge.class, this)) {
                     Fridge fridge1 = (Fridge) appliance;
                     Optional<FridgeItem> foodOptional = fridge1.takeOutFood();
-                    foodOptional.ifPresent(fridgeItem -> System.out.println(firstName + " is eating " + fridgeItem.getName()));
-                    foodOptional.ifPresent(fridgeItem -> toilet += fridgeItem.getToiletValue());
+
+                    // We move the creature to the fridge
+                    house.movePersonToAppliance(this, fridge1);
+
                     if (foodOptional.isPresent()) {
+                        FridgeItem fridgeItem = foodOptional.get();
+                        System.out.println(name + " is eating " + fridgeItem.getName());
+                        toilet += fridgeItem.getToiletValue();
                         hunger = 0;
-                        return;
+                        break; // Ukončí cyklus po nalezení jídla
                     }
+
                     if (fridge1.getFridgeContents().isEmpty()) {
                         System.out.println("Fridge is empty");
                     }
-                });
+                }
+
                 break;
 
             case PERSON_TOILET:
@@ -115,10 +120,10 @@ public class Person extends Creature {
 
                     if (random < 0.5) {
                         toilet1.flush();
-                        System.out.println(firstName + " flushed the toilet");
+                        System.out.println(name + " flushed the toilet");
                     }
                     else {
-                        System.out.println(firstName + " did not flush the toilet. OH NO");
+                        System.out.println(name + " did not flush the toilet. OH NO");
                     }
                 });
 
@@ -151,7 +156,7 @@ public class Person extends Creature {
             useAppliance();
         }
         else {
-            System.out.println(firstName + ": No activity available");
+            System.out.println(name + ": No activity available");
         }
     }
 
@@ -165,7 +170,7 @@ public class Person extends Creature {
 
         int randomIndex = rand.nextInt(sportEquipment.size());
         SportEquipment equipment = sportEquipment.get(randomIndex);
-        System.out.println(firstName + " is doing sport with " + equipment.getName());
+        System.out.println(name + " is doing sport with " + equipment.getName());
 
         CentralSystem.getInstance().getAvailableSportEquipment().remove(equipment);
         currentActivity = new Activity(3, equipment, ActivityType.SPORT);
@@ -176,8 +181,11 @@ public class Person extends Creature {
         Appliance appliance = CentralSystem.getInstance().getUsableAppliances().getFirst();
         CentralSystem.getInstance().getUsableAppliances().remove(appliance);
 
+        // TODO Vracet do idle stavu nebo do vypnuteho
+        appliance.turnOn();
+
         currentActivity = new Activity(2, appliance, ActivityType.APPLIANCE_USE);
-        System.out.println(firstName + " is using an " + appliance.getName());
+        System.out.println(name + " is using an " + appliance.getName());
     }
 
     @Override
@@ -188,26 +196,26 @@ public class Person extends Creature {
 
                 currentActivity.getEquipment().ifPresent(equipment -> {
                     if (currentActivity.getType() == ActivityType.SPORT) {
-                        System.out.println(firstName + " is doing sport with " + equipment.getName());
+                        System.out.println(name + " is doing sport with " + equipment.getName());
                     }
                     else if (currentActivity.getType() == ActivityType.SHOPPING) {
-                        System.out.println(firstName + " is shopping");
+                        System.out.println(name + " is shopping");
                     }
                     else if (currentActivity.getType() == ActivityType.APPLIANCE_USE) {
-                        System.out.println(firstName + " is using an " + equipment.getName());
+                        System.out.println(name + " is using an " + equipment.getName());
                     }
                 });
 
             } else {
                 if (currentActivity.getType() == ActivityType.SPORT) {
-                    System.out.println(firstName + " finished doing sport with " + currentActivity.getEquipment().getClass());
+                    System.out.println(name + " finished doing sport with " + currentActivity.getEquipment().getClass());
 
                     // Return the equipment
                     CentralSystem.getInstance().getAvailableSportEquipment().add((SportEquipment) currentActivity.getEquipment().orElseThrow());
                 }
                 else if (currentActivity.getType() == ActivityType.SHOPPING) {
                     if (Objects.requireNonNull(currentActivity.getParentEvent().getType()) == Event.EventType.FRIDGE_LOW_FOOD) {
-                        System.out.println(firstName + " finished shopping for food");
+                        System.out.println(name + " finished shopping for food");
                         Fridge fridge = (Fridge) currentActivity.getParentEvent().getSource();
                         fridge.addFood(new FridgeItem("Apple", 5));
                         fridge.addFood(new FridgeItem("Banana", 10));
@@ -226,6 +234,12 @@ public class Person extends Creature {
                 }
                 else if (currentActivity.getType() == ActivityType.APPLIANCE_USE) {
                     CentralSystem.getInstance().getUsableAppliances().add((Appliance) currentActivity.getEquipment().orElseThrow());
+                    System.out.println(name + " finished using an appliance");
+
+                    Appliance appliance = (Appliance) currentActivity.getEquipment().orElse(null);
+                    if (appliance != null) {
+                        appliance.turnOff();
+                    }
                 }
 
                 currentActivity = null;
@@ -237,18 +251,18 @@ public class Person extends Creature {
             hunger += random;
         }
 
-        System.out.println(firstName + " is hungry " + hunger + "%");
-        System.out.println(firstName + " toilet need is " + toilet + "%");
+        System.out.println(name + " is hungry " + hunger + "%");
+        System.out.println(name + " toilet need is " + toilet + "%");
 
         if (hunger >= 50) {
             Event.Priority priority = (hunger > 100) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-            Event event = new Event(Event.EventType.PERSON_HUNGRY, this, this, CentralSystem.getInstance().getCurrentTick(), priority);
+            Event event = new Event(Event.EventType.PERSON_HUNGRY, this, this, TimeManager.getInstance().getCurrentTick(), priority);
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }
 
         if (toilet >= 30) {
             Event.Priority priority = (toilet > 80) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-            Event event = new Event(Event.EventType.PERSON_TOILET, this, this, CentralSystem.getInstance().getCurrentTick(), priority);
+            Event event = new Event(Event.EventType.PERSON_TOILET, this, this, TimeManager.getInstance().getCurrentTick(), priority);
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }
     }

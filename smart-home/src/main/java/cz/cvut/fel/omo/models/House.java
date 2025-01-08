@@ -2,7 +2,6 @@ package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.creatures.Creature;
-import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -123,5 +122,13 @@ public class House {
             }
         }
         return people;
+    }
+
+    public void movePersonToAppliance(Creature creature, Appliance appliance) {
+        Area creatureArea = creature.getArea();
+        Area applianceArea = appliance.getArea();
+        creatureArea.getCreatures().remove(creature);
+        applianceArea.putCreature(creature);
+        creature.setArea(applianceArea);
     }
 }

@@ -6,6 +6,7 @@ import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.Heater;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.managers.TimeManager;
 
 // ten by mohl byt nastaven aby sam generoval eventy, kdyz se zmeni teplota - na to by automaticky mel byt nastaveny
 // aby se zmenila teplota v mistnosti, musi byt nejaky zdroj tepla, ktery se da zapnout a vypnout
@@ -86,7 +87,7 @@ public class TemperatureSensor extends Sensor {
                             eventType,
                             this,
                             appliance,
-                            CentralSystem.getInstance().getCurrentTick(),
+                            TimeManager.getInstance().getCurrentTick(),
                             Event.Priority.LOW
                     );
                     CentralSystem.getInstance().getEventPool().addEvent(event);

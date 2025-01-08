@@ -11,6 +11,12 @@ public class EventCollection implements Iterable<Event> {
     }
 
     public void addEvent(Event event) {
+        // We check if there is alike event in the collection
+        for (Event e : events) {
+            if (e.equals(event)) {
+                return;
+            }
+        }
         events.add(event);
     }
 

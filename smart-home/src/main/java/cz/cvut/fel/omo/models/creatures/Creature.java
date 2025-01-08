@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,12 +14,11 @@ import java.util.List;
 @Getter
 @Setter
 public abstract class Creature implements EventGenerator {
-    private int age = 0;
-    private Area area;
+    protected String name;
+    protected Area area;
 
-    private List<Event> events = new ArrayList<>();
-    public void update(List<Event> events) {
-        this.events.addAll(events);
+    public Creature(String name) {
+        this.name = name;
     }
 
     public abstract void handleEvent(Event event);

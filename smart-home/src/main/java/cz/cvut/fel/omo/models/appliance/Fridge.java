@@ -48,6 +48,10 @@ public class Fridge extends Appliance {
         fridgeContents.add(food);
     }
 
+    public void addFoods(List<FridgeItem> foods) {
+        fridgeContents.addAll(foods);
+    }
+
     public Optional<FridgeItem> takeOutFood() {
         // Take out food
         if (!fridgeContents.isEmpty()) {

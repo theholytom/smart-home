@@ -7,6 +7,5 @@ import lombok.AllArgsConstructor;
 public class GamingStation extends Appliance {
     @Override
     public void handleEvent(Event event) {
-
     }
 }

@@ -36,6 +36,10 @@ public class Room extends Area {
 
     private void tickTemperature() {
 
+        if (getTemperature() == 0) {
+            return;
+        }
+
         // check if all heaters in the room are on
         boolean heaterOn = getAppliances().stream()
                 .filter(a -> a instanceof Heater)
@@ -75,16 +79,5 @@ public class Room extends Area {
             case 2 -> name + ": Strong smell";
             default -> name + ": Unbearable smell";
         };
-    }
-
-    public void addSensor(Sensor sensor) {
-        sensor.setRoom(this);
-        sensors.add(sensor);
-    }
-
-    private void notifySensors() {
-        if (!sensors.isEmpty()) {
-            sensors.forEach(Sensor::notifySensor);
-        }
     }
 }
