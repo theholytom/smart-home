@@ -1,0 +1,5542 @@
+[Tick 0 | 1:00 AM] Blinders in Kitchen automatically closed
+[Tick 0 | 1:00 AM] Blinders in Bathroom automatically closed
+[Tick 0 | 1:00 AM] Blinders in Living Room automatically closed
+[Tick 0 | 1:00 AM] Blinders in Master Bedroom automatically closed
+[Tick 0 | 1:00 AM] Blinders in Child's Room automatically closed
+[Tick 0 | 1:00 AM] Blinders in Guest Room automatically closed
+=================================
+[Tick 0 | 1:00 AM] Tick: 0
+=================================
+
+Room: KITCHEN
+Temperature: 21.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 10
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 21.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 21.0
+Smell Level: Living Room: No smell
+Air Quality Index: 10
+John is in Living Room
+
+Room: MASTER BEDROOM
+Temperature: 21.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 21.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 10
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 21.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 0 | 1:00 AM] EVENT: Mailbox -> New Mail
+[Tick 0 | 1:00 AM] Window in Bathroom closed after Air Quality OK event.
+[Tick 0 | 1:00 AM] Window in Master Bedroom closed after Air Quality OK event.
+[Tick 0 | 1:00 AM] Window in Guest Room closed after Air Quality OK event.
+[Tick 0 | 1:00 AM] Mary is going shopping with CAR
+[Tick 0 | 1:00 AM] EVENT: New Mail handled by John
+[Tick 0 | 1:00 AM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 3.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Fridge:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 3.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Toilet:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 3.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Window:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 3.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 3.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - GamingStation:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 3.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Mailbox:
+Wear Level: 3.0%
+=================================
+[Tick 1 | 2:00 AM] Tick: 1
+=================================
+
+Room: KITCHEN
+Temperature: 22.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 9
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 22.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 22.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+John is in Living Room
+
+Room: MASTER BEDROOM
+Temperature: 22.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 22.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 22.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 1 | 2:00 AM] Mary is shopping for food
+[Tick 1 | 2:00 AM] John found out that fridge in Kitchen is empty
+[Tick 1 | 2:00 AM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 6.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Fridge:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 6.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Toilet:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 6.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Window:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 6.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 6.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - GamingStation:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 6.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Mailbox:
+Wear Level: 6.0%
+=================================
+[Tick 2 | 3:00 AM] Tick: 2
+=================================
+
+Room: KITCHEN
+Temperature: 23.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 8
+Mary is in Kitchen
+John is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 23.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 23.0
+Smell Level: Living Room: No smell
+Air Quality Index: 8
+
+Room: MASTER BEDROOM
+Temperature: 23.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 23.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 23.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 2 | 3:00 AM] EVENT: Mailbox -> New Mail
+[Tick 2 | 3:00 AM] Mary is shopping for food
+[Tick 2 | 3:00 AM] EVENT: New Mail handled by John
+[Tick 2 | 3:00 AM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 9.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Fridge:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 9.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Toilet:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 9.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Window:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 9.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 9.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - GamingStation:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 9.0%
+
+Appliance State - Light:
+Wear Level: 0.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Mailbox:
+Wear Level: 9.0%
+[Tick 2 | 4:00 AM] Light in Kitchen automatically turned ON
+[Tick 2 | 4:00 AM] Light in Bathroom automatically turned ON
+[Tick 2 | 4:00 AM] Light in Living Room automatically turned ON
+[Tick 2 | 4:00 AM] Light in Master Bedroom automatically turned ON
+[Tick 2 | 4:00 AM] Light in Child's Room automatically turned ON
+[Tick 2 | 4:00 AM] Light in Guest Room automatically turned ON
+=================================
+[Tick 3 | 4:00 AM] Tick: 3
+=================================
+
+Room: KITCHEN
+Temperature: 24.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 6
+Mary is in Kitchen
+John is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 24.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 24.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 24.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 24.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 24.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 3 | 4:00 AM] Mary is shopping for food
+[Tick 3 | 4:00 AM] John found out that fridge in Kitchen is empty
+[Tick 3 | 4:00 AM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 12.0%
+
+Appliance State - Light:
+Wear Level: 3.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Fridge:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 12.0%
+
+Appliance State - Light:
+Wear Level: 3.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Toilet:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 12.0%
+
+Appliance State - Light:
+Wear Level: 3.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Window:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 12.0%
+
+Appliance State - Light:
+Wear Level: 3.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 12.0%
+
+Appliance State - Light:
+Wear Level: 3.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - GamingStation:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 12.0%
+
+Appliance State - Light:
+Wear Level: 3.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Mailbox:
+Wear Level: 12.0%
+=================================
+[Tick 4 | 5:00 AM] Tick: 4
+=================================
+
+Room: KITCHEN
+Temperature: 25.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 4
+Mary is in Kitchen
+John is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 25.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 25.0
+Smell Level: Living Room: No smell
+Air Quality Index: 6
+
+Room: MASTER BEDROOM
+Temperature: 25.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 25.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 25.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 4 | 5:00 AM] Mary finished shopping for food
+[Tick 4 | 5:00 AM] Window in Kitchen opened after Low Air Quality event.
+[Tick 4 | 5:00 AM] John ate Apple in Kitchen
+[Tick 4 | 5:00 AM] Tom ate Banana in Kitchen
+
+Appliance State - Heater:
+Wear Level: 15.0%
+
+Appliance State - Light:
+Wear Level: 6.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Fridge:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 15.0%
+
+Appliance State - Light:
+Wear Level: 6.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Toilet:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 15.0%
+
+Appliance State - Light:
+Wear Level: 6.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Window:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 15.0%
+
+Appliance State - Light:
+Wear Level: 6.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 15.0%
+
+Appliance State - Light:
+Wear Level: 6.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - GamingStation:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 15.0%
+
+Appliance State - Light:
+Wear Level: 6.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Mailbox:
+Wear Level: 15.0%
+[Tick 4 | 6:00 AM] Blinders in Kitchen automatically opened
+[Tick 4 | 6:00 AM] Blinders in Bathroom automatically opened
+[Tick 4 | 6:00 AM] Blinders in Living Room automatically opened
+[Tick 4 | 6:00 AM] Blinders in Master Bedroom automatically opened
+[Tick 4 | 6:00 AM] Blinders in Child's Room automatically opened
+[Tick 4 | 6:00 AM] Blinders in Guest Room automatically opened
+=================================
+[Tick 5 | 6:00 AM] Tick: 5
+=================================
+
+Room: KITCHEN
+Temperature: 26.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 2
+Mary is in Kitchen
+John is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 26.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 26.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 26.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 26.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 26.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 5 | 6:00 AM] Mary ate Orange in Kitchen
+[Tick 5 | 6:00 AM] John is going shopping with CAR
+[Tick 5 | 6:00 AM] Tom is using an GamingStation
+
+Appliance State - Heater:
+Wear Level: 18.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Fridge:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 18.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Toilet:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 18.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Window:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 18.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 18.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - GamingStation:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 18.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Mailbox:
+Wear Level: 18.0%
+[Tick 5 | 7:00 AM] Light in Kitchen automatically turned OFF
+[Tick 5 | 7:00 AM] Light in Bathroom automatically turned OFF
+[Tick 5 | 7:00 AM] Light in Living Room automatically turned OFF
+[Tick 5 | 7:00 AM] Light in Master Bedroom automatically turned OFF
+[Tick 5 | 7:00 AM] Light in Child's Room automatically turned OFF
+[Tick 5 | 7:00 AM] Light in Guest Room automatically turned OFF
+=================================
+[Tick 6 | 7:00 AM] Tick: 6
+=================================
+
+Room: KITCHEN
+Temperature: 27.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 3
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 27.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 27.0
+Smell Level: Living Room: No smell
+Air Quality Index: 4
+
+Room: MASTER BEDROOM
+Temperature: 27.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 27.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 27.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 6 | 7:00 AM] John is shopping for food
+[Tick 6 | 7:00 AM] Tom is using GamingStation
+[Tick 6 | 7:00 AM] Window in Living Room opened after Low Air Quality event.
+[Tick 6 | 7:00 AM] Mary is doing sport with SKATES
+
+Appliance State - Heater:
+Wear Level: 21.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Fridge:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 21.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Toilet:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 21.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Window:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 21.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 21.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - GamingStation:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 21.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Mailbox:
+Wear Level: 21.0%
+=================================
+[Tick 7 | 8:00 AM] Tick: 7
+=================================
+
+Room: KITCHEN
+Temperature: 28.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 5
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 28.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 28.0
+Smell Level: Living Room: No smell
+Air Quality Index: 3
+
+Room: MASTER BEDROOM
+Temperature: 28.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 28.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 8
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 28.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 7 | 8:00 AM] John is shopping for food
+[Tick 7 | 8:00 AM] Mary is doing sport with SKATES
+[Tick 7 | 8:00 AM] Tom is using GamingStation
+
+Appliance State - Heater:
+Wear Level: 24.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Fridge:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 24.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Toilet:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 24.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Window:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 24.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 24.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - GamingStation:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 24.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Mailbox:
+Wear Level: 24.0%
+=================================
+[Tick 8 | 9:00 AM] Tick: 8
+=================================
+
+Room: KITCHEN
+Temperature: 29.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 7
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 29.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 29.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 29.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 29.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 7
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 29.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 8 | 9:00 AM] John is shopping for food
+[Tick 8 | 9:00 AM] Mary is doing sport with SKATES
+[Tick 8 | 9:00 AM] Tom finished using GamingStation
+
+Appliance State - Heater:
+Wear Level: 27.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Fridge:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 27.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Toilet:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 27.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Window:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 27.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 27.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - GamingStation:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 27.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Mailbox:
+Wear Level: 27.0%
+=================================
+[Tick 9 | 10:00 AM] Tick: 9
+=================================
+
+Room: KITCHEN
+Temperature: 30.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 9
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 30.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 30.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 30.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 30.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 6
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 30.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 9 | 10:00 AM] EVENT: Mailbox -> New Mail
+[Tick 9 | 10:00 AM] John finished shopping for food
+[Tick 9 | 10:00 AM] Mary is doing sport with SKATES
+[Tick 9 | 10:00 AM] Heater in Kitchen automatically turned OFF
+[Tick 9 | 10:00 AM] Window in Kitchen closed after Air Quality OK event.
+[Tick 9 | 10:00 AM] Heater in Bathroom automatically turned OFF
+[Tick 9 | 10:00 AM] Heater in Living Room automatically turned OFF
+[Tick 9 | 10:00 AM] Heater in Master Bedroom automatically turned OFF
+[Tick 9 | 10:00 AM] Heater in Child's Room automatically turned OFF
+[Tick 9 | 10:00 AM] Heater in Guest Room automatically turned OFF
+[Tick 9 | 10:00 AM] EVENT: New Mail handled by Tom
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - Fridge:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - Toilet:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - Window:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - GamingStation:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - Mailbox:
+Wear Level: 30.0%
+=================================
+[Tick 10 | 11:00 AM] Tick: 10
+=================================
+
+Room: KITCHEN
+Temperature: 31.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 10
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 31.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 31.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 31.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 31.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 31.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 10 | 11:00 AM] Mary finished doing sport with class java.util.Optional
+[Tick 10 | 11:00 AM] Window in Living Room closed after Air Quality OK event.
+[Tick 10 | 11:00 AM] John is doing sport with SKATES
+[Tick 10 | 11:00 AM] Tom is using an GamingStation
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - Fridge:
+Wear Level: 33.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - Toilet:
+Wear Level: 33.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - Window:
+Wear Level: 33.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - GamingStation:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - Mailbox:
+Wear Level: 33.0%
+=================================
+[Tick 11 | 12:00 PM] Tick: 11
+=================================
+
+Room: KITCHEN
+Temperature: 30.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 9
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 30.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 30.0
+Smell Level: Living Room: No smell
+Air Quality Index: 10
+
+Room: MASTER BEDROOM
+Temperature: 30.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 30.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 4
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 30.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 11 | 12:00 PM] John is doing sport with SKATES
+[Tick 11 | 12:00 PM] Tom is using GamingStation
+[Tick 11 | 12:00 PM] Window in Child's Room opened after Low Air Quality event.
+[Tick 11 | 12:00 PM] Mary is doing sport with SKIES
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - Fridge:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - Toilet:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - Window:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - GamingStation:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - Mailbox:
+Wear Level: 36.0%
+=================================
+[Tick 12 | 1:00 PM] Tick: 12
+=================================
+
+Room: KITCHEN
+Temperature: 29.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 8
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 29.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 29.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 29.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 29.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 3
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 29.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 12 | 1:00 PM] John is doing sport with SKATES
+[Tick 12 | 1:00 PM] Mary is doing sport with SKIES
+[Tick 12 | 1:00 PM] Tom is using GamingStation
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 39.0%
+
+Appliance State - Fridge:
+Wear Level: 39.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 39.0%
+
+Appliance State - Toilet:
+Wear Level: 39.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 39.0%
+
+Appliance State - Window:
+Wear Level: 39.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 39.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 39.0%
+
+Appliance State - GamingStation:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 39.0%
+
+Appliance State - Mailbox:
+Wear Level: 39.0%
+=================================
+[Tick 13 | 2:00 PM] Tick: 13
+=================================
+
+Room: KITCHEN
+Temperature: 28.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 7
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 28.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 28.0
+Smell Level: Living Room: No smell
+Air Quality Index: 8
+
+Room: MASTER BEDROOM
+Temperature: 28.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 28.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 28.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 13 | 2:00 PM] John is doing sport with SKATES
+[Tick 13 | 2:00 PM] Mary is doing sport with SKIES
+[Tick 13 | 2:00 PM] Tom finished using GamingStation
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 42.0%
+
+Appliance State - Fridge:
+Wear Level: 42.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 42.0%
+
+Appliance State - Toilet:
+Wear Level: 42.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 42.0%
+
+Appliance State - Window:
+Wear Level: 42.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 42.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 42.0%
+
+Appliance State - GamingStation:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 42.0%
+
+Appliance State - Mailbox:
+Wear Level: 42.0%
+=================================
+[Tick 14 | 3:00 PM] Tick: 14
+=================================
+
+Room: KITCHEN
+Temperature: 27.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 6
+John is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 27.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 27.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 27.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 27.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 7
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 27.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 14 | 3:00 PM] John finished doing sport with class java.util.Optional
+[Tick 14 | 3:00 PM] Mary is doing sport with SKIES
+[Tick 14 | 3:00 PM] Tom ate Milk in Kitchen
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 45.0%
+
+Appliance State - Fridge:
+Wear Level: 45.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 45.0%
+
+Appliance State - Toilet:
+Wear Level: 45.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 45.0%
+
+Appliance State - Window:
+Wear Level: 45.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 45.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 45.0%
+
+Appliance State - GamingStation:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 45.0%
+
+Appliance State - Mailbox:
+Wear Level: 45.0%
+=================================
+[Tick 15 | 4:00 PM] Tick: 15
+=================================
+
+Room: KITCHEN
+Temperature: 26.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 5
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 26.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 26.0
+Smell Level: Living Room: No smell
+Air Quality Index: 6
+
+Room: MASTER BEDROOM
+Temperature: 26.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 26.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 26.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 15 | 4:00 PM] Mary finished doing sport with class java.util.Optional
+[Tick 15 | 4:00 PM] Window in Kitchen opened after Low Air Quality event.
+[Tick 15 | 4:00 PM] John ate Cheese in Kitchen
+[Tick 15 | 4:00 PM] Tom is using an GamingStation
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 48.0%
+
+Appliance State - Fridge:
+Wear Level: 48.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 48.0%
+
+Appliance State - Toilet:
+Wear Level: 48.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 48.0%
+
+Appliance State - Window:
+Wear Level: 48.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 48.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 48.0%
+
+Appliance State - GamingStation:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 48.0%
+
+Appliance State - Mailbox:
+Wear Level: 48.0%
+=================================
+[Tick 16 | 5:00 PM] Tick: 16
+=================================
+
+Room: KITCHEN
+Temperature: 25.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 3
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 25.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+
+Room: LIVING ROOM
+Temperature: 25.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 25.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 25.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 25.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 16 | 5:00 PM] Tom is using GamingStation
+[Tick 16 | 5:00 PM] Window in Child's Room closed after Air Quality OK event.
+[Tick 16 | 5:00 PM] Mary ate Apple in Kitchen
+[Tick 16 | 5:00 PM] EVENT: Person Toilet handled by John
+[Tick 16 | 5:00 PM] John flushed the toilet
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 51.0%
+
+Appliance State - Fridge:
+Wear Level: 51.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 51.0%
+
+Appliance State - Toilet:
+Wear Level: 51.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 51.0%
+
+Appliance State - Window:
+Wear Level: 51.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 51.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 51.0%
+
+Appliance State - GamingStation:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 51.0%
+
+Appliance State - Mailbox:
+Wear Level: 51.0%
+=================================
+[Tick 17 | 6:00 PM] Tick: 17
+=================================
+
+Room: KITCHEN
+Temperature: 24.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 5
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 24.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 10
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 24.0
+Smell Level: Living Room: No smell
+Air Quality Index: 4
+
+Room: MASTER BEDROOM
+Temperature: 24.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 24.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 10
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 24.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 17 | 6:00 PM] Tom is using GamingStation
+[Tick 17 | 6:00 PM] Window in Living Room opened after Low Air Quality event.
+[Tick 17 | 6:00 PM] Mary is going shopping with CAR
+[Tick 17 | 6:00 PM] John is doing sport with SKIES
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 54.0%
+
+Appliance State - Fridge:
+Wear Level: 54.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 54.0%
+
+Appliance State - Toilet:
+Wear Level: 54.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 54.0%
+
+Appliance State - Window:
+Wear Level: 54.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 54.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 54.0%
+
+Appliance State - GamingStation:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 9.0%
+
+Appliance State - Blinders:
+Wear Level: 54.0%
+
+Appliance State - Mailbox:
+Wear Level: 54.0%
+[Tick 17 | 7:00 PM] Light in Kitchen automatically turned ON
+[Tick 17 | 7:00 PM] Light in Bathroom automatically turned ON
+[Tick 17 | 7:00 PM] Light in Living Room automatically turned ON
+[Tick 17 | 7:00 PM] Light in Master Bedroom automatically turned ON
+[Tick 17 | 7:00 PM] Light in Child's Room automatically turned ON
+[Tick 17 | 7:00 PM] Light in Guest Room automatically turned ON
+=================================
+[Tick 18 | 7:00 PM] Tick: 18
+=================================
+
+Room: KITCHEN
+Temperature: 23.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 7
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 23.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 23.0
+Smell Level: Living Room: No smell
+Air Quality Index: 3
+
+Room: MASTER BEDROOM
+Temperature: 23.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 23.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 23.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 18 | 7:00 PM] Mary is shopping for food
+[Tick 18 | 7:00 PM] John is doing sport with SKIES
+[Tick 18 | 7:00 PM] Tom finished using GamingStation
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 12.0%
+
+Appliance State - Blinders:
+Wear Level: 57.0%
+
+Appliance State - Fridge:
+Wear Level: 57.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 12.0%
+
+Appliance State - Blinders:
+Wear Level: 57.0%
+
+Appliance State - Toilet:
+Wear Level: 57.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 12.0%
+
+Appliance State - Blinders:
+Wear Level: 57.0%
+
+Appliance State - Window:
+Wear Level: 57.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 12.0%
+
+Appliance State - Blinders:
+Wear Level: 57.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 12.0%
+
+Appliance State - Blinders:
+Wear Level: 57.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 12.0%
+
+Appliance State - Blinders:
+Wear Level: 57.0%
+
+Appliance State - Mailbox:
+Wear Level: 57.0%
+[Tick 18 | 8:00 PM] Blinders in Kitchen automatically closed
+[Tick 18 | 8:00 PM] Blinders in Bathroom automatically closed
+[Tick 18 | 8:00 PM] Blinders in Living Room automatically closed
+[Tick 18 | 8:00 PM] Blinders in Master Bedroom automatically closed
+[Tick 18 | 8:00 PM] Blinders in Child's Room automatically closed
+[Tick 18 | 8:00 PM] Blinders in Guest Room automatically closed
+=================================
+[Tick 19 | 8:00 PM] Tick: 19
+=================================
+
+Room: KITCHEN
+Temperature: 22.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 9
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 22.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 8
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 22.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 22.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 22.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 8
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 22.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 19 | 8:00 PM] Mary is shopping for food
+[Tick 19 | 8:00 PM] John is doing sport with SKIES
+[Tick 19 | 8:00 PM] Window in Kitchen closed after Air Quality OK event.
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 15.0%
+
+Appliance State - Blinders:
+Wear Level: 60.0%
+
+Appliance State - Fridge:
+Wear Level: 60.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 15.0%
+
+Appliance State - Blinders:
+Wear Level: 60.0%
+
+Appliance State - Toilet:
+Wear Level: 60.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 15.0%
+
+Appliance State - Blinders:
+Wear Level: 60.0%
+
+Appliance State - Window:
+Wear Level: 60.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 15.0%
+
+Appliance State - Blinders:
+Wear Level: 60.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 15.0%
+
+Appliance State - Blinders:
+Wear Level: 60.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 15.0%
+
+Appliance State - Blinders:
+Wear Level: 60.0%
+
+Appliance State - Mailbox:
+Wear Level: 60.0%
+=================================
+[Tick 20 | 9:00 PM] Tick: 20
+=================================
+
+Room: KITCHEN
+Temperature: 21.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 10
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 21.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 7
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 21.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 21.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 21.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 7
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 21.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 20 | 9:00 PM] EVENT: Mailbox -> New Mail
+[Tick 20 | 9:00 PM] Mary is shopping for food
+[Tick 20 | 9:00 PM] John is doing sport with SKIES
+[Tick 20 | 9:00 PM] EVENT: New Mail handled by Tom
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 18.0%
+
+Appliance State - Blinders:
+Wear Level: 63.0%
+
+Appliance State - Fridge:
+Wear Level: 63.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 18.0%
+
+Appliance State - Blinders:
+Wear Level: 63.0%
+
+Appliance State - Toilet:
+Wear Level: 63.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 18.0%
+
+Appliance State - Blinders:
+Wear Level: 63.0%
+
+Appliance State - Window:
+Wear Level: 63.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 18.0%
+
+Appliance State - Blinders:
+Wear Level: 63.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 18.0%
+
+Appliance State - Blinders:
+Wear Level: 63.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 18.0%
+
+Appliance State - Blinders:
+Wear Level: 63.0%
+
+Appliance State - Mailbox:
+Wear Level: 63.0%
+=================================
+[Tick 21 | 10:00 PM] Tick: 21
+=================================
+
+Room: KITCHEN
+Temperature: 20.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 9
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 20.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 6
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 20.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 20.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 20.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 6
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 20.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 21 | 10:00 PM] Mary finished shopping for food
+[Tick 21 | 10:00 PM] John finished doing sport with class java.util.Optional
+[Tick 21 | 10:00 PM] Window in Living Room closed after Air Quality OK event.
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 66.0%
+
+Appliance State - Fridge:
+Wear Level: 66.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 66.0%
+
+Appliance State - Toilet:
+Wear Level: 66.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 66.0%
+
+Appliance State - Window:
+Wear Level: 66.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 66.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 66.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 66.0%
+
+Appliance State - Mailbox:
+Wear Level: 66.0%
+[Tick 21 | 11:00 PM] Light in Kitchen automatically turned OFF
+[Tick 21 | 11:00 PM] Light in Bathroom automatically turned OFF
+[Tick 21 | 11:00 PM] Light in Living Room automatically turned OFF
+[Tick 21 | 11:00 PM] Light in Master Bedroom automatically turned OFF
+[Tick 21 | 11:00 PM] Light in Child's Room automatically turned OFF
+[Tick 21 | 11:00 PM] Light in Guest Room automatically turned OFF
+=================================
+[Tick 22 | 11:00 PM] Tick: 22
+=================================
+
+Room: KITCHEN
+Temperature: 19.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 8
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 19.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 5
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 19.0
+Smell Level: Living Room: No smell
+Air Quality Index: 10
+
+Room: MASTER BEDROOM
+Temperature: 19.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 19.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 19.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 69.0%
+
+Appliance State - Fridge:
+Wear Level: 69.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 69.0%
+
+Appliance State - Toilet:
+Wear Level: 69.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 69.0%
+
+Appliance State - Window:
+Wear Level: 69.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 69.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 69.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 69.0%
+
+Appliance State - Mailbox:
+Wear Level: 69.0%
+=================================
+[Tick 23 | 12:00 AM] Tick: 23
+=================================
+
+Room: KITCHEN
+Temperature: 18.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 7
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 18.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 4
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 18.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 18.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 18.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 4
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 18.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 23 | 12:00 AM] EVENT: Mailbox -> New Mail
+[Tick 23 | 12:00 AM] Window in Bathroom opened after Low Air Quality event.
+[Tick 23 | 12:00 AM] Window in Child's Room opened after Low Air Quality event.
+[Tick 23 | 12:00 AM] EVENT: New Mail handled by Mary
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 72.0%
+
+Appliance State - Fridge:
+Wear Level: 72.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 72.0%
+
+Appliance State - Toilet:
+Wear Level: 72.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 72.0%
+
+Appliance State - Window:
+Wear Level: 72.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 72.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 72.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 72.0%
+
+Appliance State - Mailbox:
+Wear Level: 72.0%
+=================================
+[Tick 24 | 1:00 AM] Tick: 24
+=================================
+
+Room: KITCHEN
+Temperature: 17.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 6
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 17.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 3
+John is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 17.0
+Smell Level: Living Room: No smell
+Air Quality Index: 8
+
+Room: MASTER BEDROOM
+Temperature: 17.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 17.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 3
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 17.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 24 | 1:00 AM] Mary ate Banana in Kitchen
+[Tick 24 | 1:00 AM] John ate Orange in Kitchen
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 75.0%
+
+Appliance State - Fridge:
+Wear Level: 75.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 75.0%
+
+Appliance State - Toilet:
+Wear Level: 75.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 75.0%
+
+Appliance State - Window:
+Wear Level: 75.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 75.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 75.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 75.0%
+
+Appliance State - Mailbox:
+Wear Level: 75.0%
+=================================
+[Tick 25 | 2:00 AM] Tick: 25
+=================================
+
+Room: KITCHEN
+Temperature: 16.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 5
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 16.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 5
+
+Room: LIVING ROOM
+Temperature: 16.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 16.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 16.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 16.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 78.0%
+
+Appliance State - Fridge:
+Wear Level: 78.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 78.0%
+
+Appliance State - Toilet:
+Wear Level: 78.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 78.0%
+
+Appliance State - Window:
+Wear Level: 78.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 78.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 78.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 78.0%
+
+Appliance State - Mailbox:
+Wear Level: 78.0%
+=================================
+[Tick 26 | 3:00 AM] Tick: 26
+=================================
+
+Room: KITCHEN
+Temperature: 15.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 4
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 15.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 5
+
+Room: LIVING ROOM
+Temperature: 15.0
+Smell Level: Living Room: No smell
+Air Quality Index: 6
+
+Room: MASTER BEDROOM
+Temperature: 15.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 15.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 7
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 15.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 26 | 3:00 AM] Window in Kitchen opened after Low Air Quality event.
+[Tick 26 | 3:00 AM] Tom ate Milk in Kitchen
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 81.0%
+
+Appliance State - Fridge:
+Wear Level: 81.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 81.0%
+
+Appliance State - Toilet:
+Wear Level: 81.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 81.0%
+
+Appliance State - Window:
+Wear Level: 81.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 81.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 81.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 21.0%
+
+Appliance State - Blinders:
+Wear Level: 81.0%
+
+Appliance State - Mailbox:
+Wear Level: 81.0%
+[Tick 26 | 4:00 AM] Light in Kitchen automatically turned ON
+[Tick 26 | 4:00 AM] Light in Bathroom automatically turned ON
+[Tick 26 | 4:00 AM] Light in Living Room automatically turned ON
+[Tick 26 | 4:00 AM] Light in Master Bedroom automatically turned ON
+[Tick 26 | 4:00 AM] Light in Child's Room automatically turned ON
+[Tick 26 | 4:00 AM] Light in Guest Room automatically turned ON
+=================================
+[Tick 27 | 4:00 AM] Tick: 27
+=================================
+
+Room: KITCHEN
+Temperature: 14.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 3
+Mary is in Kitchen
+John is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 14.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 5
+
+Room: LIVING ROOM
+Temperature: 14.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 14.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 14.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 14.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 27 | 4:00 AM] EVENT: Person Toilet handled by Tom
+[Tick 27 | 4:00 AM] Tom did not flush the toilet
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 24.0%
+
+Appliance State - Blinders:
+Wear Level: 84.0%
+
+Appliance State - Fridge:
+Wear Level: 84.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 24.0%
+
+Appliance State - Blinders:
+Wear Level: 84.0%
+
+Appliance State - Toilet:
+Wear Level: 84.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 24.0%
+
+Appliance State - Blinders:
+Wear Level: 84.0%
+
+Appliance State - Window:
+Wear Level: 84.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 24.0%
+
+Appliance State - Blinders:
+Wear Level: 84.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 24.0%
+
+Appliance State - Blinders:
+Wear Level: 84.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 24.0%
+
+Appliance State - Blinders:
+Wear Level: 84.0%
+
+Appliance State - Mailbox:
+Wear Level: 84.0%
+=================================
+[Tick 28 | 5:00 AM] Tick: 28
+=================================
+
+Room: KITCHEN
+Temperature: 13.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 4
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 13.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 5
+Tom is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 13.0
+Smell Level: Living Room: No smell
+Air Quality Index: 4
+
+Room: MASTER BEDROOM
+Temperature: 13.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 13.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 13.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 28 | 5:00 AM] Window in Living Room opened after Low Air Quality event.
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 27.0%
+
+Appliance State - Blinders:
+Wear Level: 87.0%
+
+Appliance State - Fridge:
+Wear Level: 87.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 27.0%
+
+Appliance State - Blinders:
+Wear Level: 87.0%
+
+Appliance State - Toilet:
+Wear Level: 87.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 27.0%
+
+Appliance State - Blinders:
+Wear Level: 87.0%
+
+Appliance State - Window:
+Wear Level: 87.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 27.0%
+
+Appliance State - Blinders:
+Wear Level: 87.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 27.0%
+
+Appliance State - Blinders:
+Wear Level: 87.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 27.0%
+
+Appliance State - Blinders:
+Wear Level: 87.0%
+
+Appliance State - Mailbox:
+Wear Level: 87.0%
+[Tick 28 | 6:00 AM] Blinders in Kitchen automatically opened
+[Tick 28 | 6:00 AM] Blinders in Bathroom automatically opened
+[Tick 28 | 6:00 AM] Blinders in Living Room automatically opened
+[Tick 28 | 6:00 AM] Blinders in Master Bedroom automatically opened
+[Tick 28 | 6:00 AM] Blinders in Child's Room automatically opened
+[Tick 28 | 6:00 AM] Blinders in Guest Room automatically opened
+=================================
+[Tick 29 | 6:00 AM] Tick: 29
+=================================
+
+Room: KITCHEN
+Temperature: 12.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 6
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 12.0
+Smell Level: Bathroom: Mild smell
+Air Quality Index: 7
+Tom is in Bathroom
+
+Room: LIVING ROOM
+Temperature: 12.0
+Smell Level: Living Room: No smell
+Air Quality Index: 3
+
+Room: MASTER BEDROOM
+Temperature: 12.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 12.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+
+Room: GUEST ROOM
+Temperature: 12.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 29 | 6:00 AM] EVENT: Mailbox -> New Mail
+[Tick 29 | 6:00 AM] Toilet automatically flushed due to smell detection
+[Tick 29 | 6:00 AM] EVENT: New Mail handled by Mary
+[Tick 29 | 6:00 AM] John is doing sport with SKATES
+[Tick 29 | 6:00 AM] Tom is using an GamingStation
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 90.0%
+
+Appliance State - Fridge:
+Wear Level: 90.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 90.0%
+
+Appliance State - Toilet:
+Wear Level: 90.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 90.0%
+
+Appliance State - Window:
+Wear Level: 90.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 90.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 90.0%
+
+Appliance State - GamingStation:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 90.0%
+
+Appliance State - Mailbox:
+Wear Level: 90.0%
+[Tick 29 | 7:00 AM] Light in Kitchen automatically turned OFF
+[Tick 29 | 7:00 AM] Light in Bathroom automatically turned OFF
+[Tick 29 | 7:00 AM] Light in Living Room automatically turned OFF
+[Tick 29 | 7:00 AM] Light in Master Bedroom automatically turned OFF
+[Tick 29 | 7:00 AM] Light in Child's Room automatically turned OFF
+[Tick 29 | 7:00 AM] Light in Guest Room automatically turned OFF
+=================================
+[Tick 30 | 7:00 AM] Tick: 30
+=================================
+
+Room: KITCHEN
+Temperature: 11.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 8
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 11.0
+Smell Level: Bathroom: Strong smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 11.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 11.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 11.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 11.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 30 | 7:00 AM] John is doing sport with SKATES
+[Tick 30 | 7:00 AM] Tom is using GamingStation
+[Tick 30 | 7:00 AM] Window in Kitchen closed after Air Quality OK event.
+[Tick 30 | 7:00 AM] Window in Child's Room closed after Air Quality OK event.
+[Tick 30 | 7:00 AM] Mary is doing sport with SKIES
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 93.0%
+
+Appliance State - Fridge:
+Wear Level: 93.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 93.0%
+
+Appliance State - Toilet:
+Wear Level: 93.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 93.0%
+
+Appliance State - Window:
+Wear Level: 93.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 93.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 93.0%
+
+Appliance State - GamingStation:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 93.0%
+
+Appliance State - Mailbox:
+Wear Level: 93.0%
+=================================
+[Tick 31 | 8:00 AM] Tick: 31
+=================================
+
+Room: KITCHEN
+Temperature: 10.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 10
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 10.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 10.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 10.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 10.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 10
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 10.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 31 | 8:00 AM] Mary is doing sport with SKIES
+[Tick 31 | 8:00 AM] John is doing sport with SKATES
+[Tick 31 | 8:00 AM] Tom is using GamingStation
+[Tick 31 | 8:00 AM] Heater in Kitchen automatically turned ON
+[Tick 31 | 8:00 AM] Heater in Bathroom automatically turned ON
+[Tick 31 | 8:00 AM] Heater in Living Room automatically turned ON
+[Tick 31 | 8:00 AM] Heater in Master Bedroom automatically turned ON
+[Tick 31 | 8:00 AM] Heater in Child's Room automatically turned ON
+[Tick 31 | 8:00 AM] Heater in Guest Room automatically turned ON
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 96.0%
+
+Appliance State - Fridge:
+Wear Level: 96.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 96.0%
+
+Appliance State - Toilet:
+Wear Level: 96.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 96.0%
+
+Appliance State - Window:
+Wear Level: 96.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 96.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 96.0%
+
+Appliance State - GamingStation:
+Wear Level: 33.0%
+
+Appliance State - Heater:
+Wear Level: 30.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 96.0%
+
+Appliance State - Mailbox:
+Wear Level: 96.0%
+=================================
+[Tick 32 | 9:00 AM] Tick: 32
+=================================
+
+Room: KITCHEN
+Temperature: 9.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 9
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 9.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 9.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 9.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 9.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 9
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 9.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 32 | 9:00 AM] Mary is doing sport with SKIES
+[Tick 32 | 9:00 AM] John is doing sport with SKATES
+[Tick 32 | 9:00 AM] Tom finished using GamingStation
+[Tick 32 | 9:00 AM] Window in Living Room closed after Air Quality OK event.
+
+Appliance State - Heater:
+Wear Level: 33.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 99.0%
+
+Appliance State - Fridge:
+Wear Level: 99.0%
+
+Appliance State - Heater:
+Wear Level: 33.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 99.0%
+
+Appliance State - Toilet:
+Wear Level: 99.0%
+
+Appliance State - Heater:
+Wear Level: 33.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 99.0%
+
+Appliance State - Window:
+Wear Level: 99.0%
+
+Appliance State - Heater:
+Wear Level: 33.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 99.0%
+
+Appliance State - Heater:
+Wear Level: 33.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 99.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 33.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 99.0%
+
+Appliance State - Mailbox:
+Wear Level: 99.0%
+=================================
+[Tick 33 | 10:00 AM] Tick: 33
+=================================
+
+Room: KITCHEN
+Temperature: 10.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 8
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 10.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 10.0
+Smell Level: Living Room: No smell
+Air Quality Index: 10
+
+Room: MASTER BEDROOM
+Temperature: 10.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 10.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 8
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 10.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 33 | 10:00 AM] EVENT: Mailbox -> New Mail
+[Tick 33 | 10:00 AM] Mary is doing sport with SKIES
+[Tick 33 | 10:00 AM] John finished doing sport with class java.util.Optional
+[Tick 33 | 10:00 AM] EVENT: New Mail handled by Tom
+
+Appliance State - Heater:
+Wear Level: 36.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 102.0%
+
+Appliance State - Fridge:
+Wear Level: 102.0%
+
+Appliance State - Heater:
+Wear Level: 36.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 102.0%
+
+Appliance State - Toilet:
+Wear Level: 102.0%
+
+Appliance State - Heater:
+Wear Level: 36.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 102.0%
+
+Appliance State - Window:
+Wear Level: 102.0%
+
+Appliance State - Heater:
+Wear Level: 36.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 102.0%
+
+Appliance State - Heater:
+Wear Level: 36.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 102.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 36.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 102.0%
+
+Appliance State - Mailbox:
+Wear Level: 102.0%
+=================================
+[Tick 34 | 11:00 AM] Tick: 34
+=================================
+
+Room: KITCHEN
+Temperature: 11.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 7
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 11.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 11.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 11.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 11.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 7
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 11.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 34 | 11:00 AM] Mary finished doing sport with class java.util.Optional
+[Tick 34 | 11:00 AM] John is fixing the appliance: Blinders
+[Tick 34 | 11:00 AM] Appliance repair successful
+[Tick 34 | 11:00 AM] Tom is fixing the appliance: Fridge
+[Tick 34 | 11:00 AM] Appliance repair failed
+[Tick 34 | 11:00 AM] EVENT: Fridge -> Buy New Appliance
+
+Appliance State - Heater:
+Wear Level: 39.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 0.0%
+
+Appliance State - Fridge:
+Wear Level: 103.0%
+
+Appliance State - Heater:
+Wear Level: 39.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 103.0%
+
+Appliance State - Toilet:
+Wear Level: 103.0%
+
+Appliance State - Heater:
+Wear Level: 39.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 103.0%
+
+Appliance State - Window:
+Wear Level: 103.0%
+
+Appliance State - Heater:
+Wear Level: 39.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 103.0%
+
+Appliance State - Heater:
+Wear Level: 39.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 103.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 39.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 103.0%
+
+Appliance State - Mailbox:
+Wear Level: 103.0%
+=================================
+[Tick 35 | 12:00 PM] Tick: 35
+=================================
+
+Room: KITCHEN
+Temperature: 12.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 6
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 12.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 12.0
+Smell Level: Living Room: No smell
+Air Quality Index: 8
+
+Room: MASTER BEDROOM
+Temperature: 12.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 12.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 6
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 12.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 35 | 12:00 PM] Mary is fixing the appliance: Blinders
+[Tick 35 | 12:00 PM] Appliance repair failed
+[Tick 35 | 12:00 PM] EVENT: Blinders -> Buy New Appliance
+[Tick 35 | 12:00 PM] John is fixing the appliance: Toilet
+[Tick 35 | 12:00 PM] Appliance repair failed
+[Tick 35 | 12:00 PM] EVENT: Toilet -> Buy New Appliance
+[Tick 35 | 12:00 PM] Tom is fixing the appliance: Blinders
+[Tick 35 | 12:00 PM] Appliance repair failed
+[Tick 35 | 12:00 PM] EVENT: Blinders -> Buy New Appliance
+
+Appliance State - Heater:
+Wear Level: 42.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Fridge:
+Wear Level: 104.0%
+
+Appliance State - Heater:
+Wear Level: 42.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 104.0%
+
+Appliance State - Toilet:
+Wear Level: 104.0%
+
+Appliance State - Heater:
+Wear Level: 42.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 104.0%
+
+Appliance State - Window:
+Wear Level: 104.0%
+
+Appliance State - Heater:
+Wear Level: 42.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 104.0%
+
+Appliance State - Heater:
+Wear Level: 42.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 104.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 42.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 104.0%
+
+Appliance State - Mailbox:
+Wear Level: 104.0%
+=================================
+[Tick 36 | 1:00 PM] Tick: 36
+=================================
+
+Room: KITCHEN
+Temperature: 13.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 5
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 13.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 13.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 13.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 13.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 13.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 36 | 1:00 PM] EVENT: Mailbox -> New Mail
+[Tick 36 | 1:00 PM] Mary is fixing the appliance: Window
+[Tick 36 | 1:00 PM] Appliance repair successful
+[Tick 36 | 1:00 PM] John is fixing the appliance: Blinders
+[Tick 36 | 1:00 PM] Appliance repair failed
+[Tick 36 | 1:00 PM] EVENT: Blinders -> Buy New Appliance
+[Tick 36 | 1:00 PM] Tom is fixing the appliance: Blinders
+[Tick 36 | 1:00 PM] Appliance repair failed
+[Tick 36 | 1:00 PM] EVENT: Blinders -> Buy New Appliance
+
+Appliance State - Heater:
+Wear Level: 45.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Fridge:
+Wear Level: 105.0%
+
+Appliance State - Heater:
+Wear Level: 45.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 105.0%
+
+Appliance State - Toilet:
+Wear Level: 105.0%
+
+Appliance State - Heater:
+Wear Level: 45.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 105.0%
+
+Appliance State - Window:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 45.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 105.0%
+
+Appliance State - Heater:
+Wear Level: 45.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 105.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 45.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 105.0%
+
+Appliance State - Mailbox:
+Wear Level: 105.0%
+=================================
+[Tick 37 | 2:00 PM] Tick: 37
+=================================
+
+Room: KITCHEN
+Temperature: 14.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 4
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 14.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 14.0
+Smell Level: Living Room: No smell
+Air Quality Index: 6
+
+Room: MASTER BEDROOM
+Temperature: 14.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 14.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 4
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 14.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 37 | 2:00 PM] Window in Kitchen opened after Low Air Quality event.
+[Tick 37 | 2:00 PM] Window in Child's Room opened after Low Air Quality event.
+[Tick 37 | 2:00 PM] Mary is fixing the appliance: Blinders
+[Tick 37 | 2:00 PM] Appliance repair successful
+[Tick 37 | 2:00 PM] John is fixing the appliance: Mailbox
+[Tick 37 | 2:00 PM] Appliance repair successful
+[Tick 37 | 2:00 PM] Tom is buying a new appliance: Fridge
+[Tick 37 | 2:00 PM] Tom bought a new appliance: Fridge
+
+Appliance State - Heater:
+Wear Level: 48.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Fridge:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 48.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 106.0%
+
+Appliance State - Toilet:
+Wear Level: 106.0%
+
+Appliance State - Heater:
+Wear Level: 48.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 106.0%
+
+Appliance State - Window:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 48.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 106.0%
+
+Appliance State - Heater:
+Wear Level: 48.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 106.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 48.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 0.0%
+
+Appliance State - Mailbox:
+Wear Level: 0.0%
+=================================
+[Tick 38 | 3:00 PM] Tick: 38
+=================================
+
+Room: KITCHEN
+Temperature: 15.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 3
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 15.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 15.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 15.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 15.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 3
+Tom is in Child's Room
+
+Room: GUEST ROOM
+Temperature: 15.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 38 | 3:00 PM] Mary found out that fridge in Kitchen is empty
+[Tick 38 | 3:00 PM] John is fixing the appliance: Fridge
+[Tick 38 | 3:00 PM] Appliance repair successful
+[Tick 38 | 3:00 PM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 51.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Fridge:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 51.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 107.0%
+
+Appliance State - Toilet:
+Wear Level: 107.0%
+
+Appliance State - Heater:
+Wear Level: 51.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 107.0%
+
+Appliance State - Window:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 51.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 107.0%
+
+Appliance State - Heater:
+Wear Level: 51.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 107.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 51.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Mailbox:
+Wear Level: 3.0%
+=================================
+[Tick 39 | 4:00 PM] Tick: 39
+=================================
+
+Room: KITCHEN
+Temperature: 16.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 5
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 16.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 16.0
+Smell Level: Living Room: No smell
+Air Quality Index: 4
+
+Room: MASTER BEDROOM
+Temperature: 16.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 16.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 16.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 39 | 4:00 PM] Window in Living Room opened after Low Air Quality event.
+[Tick 39 | 4:00 PM] Mary is buying a new appliance: Toilet
+[Tick 39 | 4:00 PM] Mary bought a new appliance: Toilet
+
+Appliance State - Heater:
+Wear Level: 54.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Fridge:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 54.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 108.0%
+
+Appliance State - Toilet:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 54.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 108.0%
+
+Appliance State - Window:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 54.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 108.0%
+
+Appliance State - Heater:
+Wear Level: 54.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 108.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 54.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Mailbox:
+Wear Level: 6.0%
+=================================
+[Tick 40 | 5:00 PM] Tick: 40
+=================================
+
+Room: KITCHEN
+Temperature: 17.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 6
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 17.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 17.0
+Smell Level: Living Room: No smell
+Air Quality Index: 3
+
+Room: MASTER BEDROOM
+Temperature: 17.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 17.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 17.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 40 | 5:00 PM] EVENT: Mary -> Person Depressed
+[Tick 40 | 5:00 PM] EVENT: New Mail handled by John
+[Tick 40 | 5:00 PM] Mary is fixing the appliance: Blinders
+[Tick 40 | 5:00 PM] Appliance repair successful
+[Tick 40 | 5:00 PM] Tom is fixing the appliance: Toilet
+[Tick 40 | 5:00 PM] Appliance repair successful
+
+Appliance State - Heater:
+Wear Level: 57.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Fridge:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 57.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 0.0%
+
+Appliance State - Toilet:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 57.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 109.0%
+
+Appliance State - Window:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 57.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 109.0%
+
+Appliance State - Heater:
+Wear Level: 57.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 109.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 57.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Mailbox:
+Wear Level: 9.0%
+=================================
+[Tick 41 | 6:00 PM] Tick: 41
+=================================
+
+Room: KITCHEN
+Temperature: 18.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 7
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 18.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 18.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 18.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 18.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 18.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 41 | 6:00 PM] John is fixing the appliance: Blinders
+[Tick 41 | 6:00 PM] Appliance repair failed
+[Tick 41 | 6:00 PM] EVENT: Blinders -> Buy New Appliance
+[Tick 41 | 6:00 PM] Mary is fixing the appliance: Blinders
+[Tick 41 | 6:00 PM] Appliance repair successful
+[Tick 41 | 6:00 PM] Tom is fixing the appliance: Blinders
+[Tick 41 | 6:00 PM] Appliance repair successful
+
+Appliance State - Heater:
+Wear Level: 60.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Fridge:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 60.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Toilet:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 60.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 110.0%
+
+Appliance State - Window:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 60.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 0.0%
+
+Appliance State - Heater:
+Wear Level: 60.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 0.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 60.0%
+
+Appliance State - Light:
+Wear Level: 30.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Mailbox:
+Wear Level: 12.0%
+[Tick 41 | 7:00 PM] Light in Kitchen automatically turned ON
+[Tick 41 | 7:00 PM] Light in Bathroom automatically turned ON
+[Tick 41 | 7:00 PM] Light in Living Room automatically turned ON
+[Tick 41 | 7:00 PM] Light in Master Bedroom automatically turned ON
+[Tick 41 | 7:00 PM] Light in Child's Room automatically turned ON
+[Tick 41 | 7:00 PM] Light in Guest Room automatically turned ON
+=================================
+[Tick 42 | 7:00 PM] Tick: 42
+=================================
+
+Room: KITCHEN
+Temperature: 19.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 8
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 19.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 19.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 19.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 19.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 19.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 42 | 7:00 PM] John is going shopping with CAR
+[Tick 42 | 7:00 PM] Mary found out that fridge in Kitchen is empty
+[Tick 42 | 7:00 PM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 63.0%
+
+Appliance State - Light:
+Wear Level: 33.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Fridge:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 63.0%
+
+Appliance State - Light:
+Wear Level: 33.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Toilet:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 63.0%
+
+Appliance State - Light:
+Wear Level: 33.0%
+
+Appliance State - Blinders:
+Wear Level: 111.0%
+
+Appliance State - Window:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 63.0%
+
+Appliance State - Light:
+Wear Level: 33.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - Heater:
+Wear Level: 63.0%
+
+Appliance State - Light:
+Wear Level: 33.0%
+
+Appliance State - Blinders:
+Wear Level: 3.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 63.0%
+
+Appliance State - Light:
+Wear Level: 33.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Mailbox:
+Wear Level: 15.0%
+[Tick 42 | 8:00 PM] Blinders in Kitchen automatically closed
+[Tick 42 | 8:00 PM] Blinders in Bathroom automatically closed
+[Tick 42 | 8:00 PM] Blinders in Living Room automatically closed
+[Tick 42 | 8:00 PM] Blinders in Master Bedroom automatically closed
+[Tick 42 | 8:00 PM] Blinders in Child's Room automatically closed
+[Tick 42 | 8:00 PM] Blinders in Guest Room automatically closed
+=================================
+[Tick 43 | 8:00 PM] Tick: 43
+=================================
+
+Room: KITCHEN
+Temperature: 20.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 9
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 20.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 20.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 20.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 20.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 20.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 43 | 8:00 PM] John is shopping for food
+[Tick 43 | 8:00 PM] Window in Kitchen closed after Air Quality OK event.
+[Tick 43 | 8:00 PM] Window in Living Room closed after Air Quality OK event.
+[Tick 43 | 8:00 PM] Tom is fixing the appliance: Blinders
+[Tick 43 | 8:00 PM] Appliance repair failed
+[Tick 43 | 8:00 PM] EVENT: Blinders -> Buy New Appliance
+
+Appliance State - Heater:
+Wear Level: 66.0%
+
+Appliance State - Light:
+Wear Level: 36.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Fridge:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 66.0%
+
+Appliance State - Light:
+Wear Level: 36.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Toilet:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 66.0%
+
+Appliance State - Light:
+Wear Level: 36.0%
+
+Appliance State - Blinders:
+Wear Level: 112.0%
+
+Appliance State - Window:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 66.0%
+
+Appliance State - Light:
+Wear Level: 36.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - Heater:
+Wear Level: 66.0%
+
+Appliance State - Light:
+Wear Level: 36.0%
+
+Appliance State - Blinders:
+Wear Level: 6.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 66.0%
+
+Appliance State - Light:
+Wear Level: 36.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Mailbox:
+Wear Level: 18.0%
+=================================
+[Tick 44 | 9:00 PM] Tick: 44
+=================================
+
+Room: KITCHEN
+Temperature: 21.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 10
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 21.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 21.0
+Smell Level: Living Room: No smell
+Air Quality Index: 10
+
+Room: MASTER BEDROOM
+Temperature: 21.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 21.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 21.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 44 | 9:00 PM] John is shopping for food
+[Tick 44 | 9:00 PM] Mary found out that fridge in Kitchen is empty
+[Tick 44 | 9:00 PM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 69.0%
+
+Appliance State - Light:
+Wear Level: 39.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - Fridge:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 69.0%
+
+Appliance State - Light:
+Wear Level: 39.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Toilet:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 69.0%
+
+Appliance State - Light:
+Wear Level: 39.0%
+
+Appliance State - Blinders:
+Wear Level: 113.0%
+
+Appliance State - Window:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 69.0%
+
+Appliance State - Light:
+Wear Level: 39.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - Heater:
+Wear Level: 69.0%
+
+Appliance State - Light:
+Wear Level: 39.0%
+
+Appliance State - Blinders:
+Wear Level: 9.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 69.0%
+
+Appliance State - Light:
+Wear Level: 39.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Mailbox:
+Wear Level: 21.0%
+=================================
+[Tick 45 | 10:00 PM] Tick: 45
+=================================
+
+Room: KITCHEN
+Temperature: 22.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 8
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 22.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 22.0
+Smell Level: Living Room: No smell
+Air Quality Index: 9
+
+Room: MASTER BEDROOM
+Temperature: 22.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 22.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 22.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 45 | 10:00 PM] John is shopping for food
+[Tick 45 | 10:00 PM] Mary is fixing the appliance: Blinders
+[Tick 45 | 10:00 PM] Appliance repair failed
+[Tick 45 | 10:00 PM] EVENT: Blinders -> Buy New Appliance
+[Tick 45 | 10:00 PM] Tom found out that fridge in Kitchen is empty
+
+Appliance State - Heater:
+Wear Level: 72.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - Fridge:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 72.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Toilet:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 72.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 114.0%
+
+Appliance State - Window:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 72.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - Heater:
+Wear Level: 72.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 12.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 72.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Mailbox:
+Wear Level: 24.0%
+[Tick 45 | 11:00 PM] Light in Kitchen automatically turned OFF
+[Tick 45 | 11:00 PM] Light in Bathroom automatically turned OFF
+[Tick 45 | 11:00 PM] Light in Living Room automatically turned OFF
+[Tick 45 | 11:00 PM] Light in Master Bedroom automatically turned OFF
+[Tick 45 | 11:00 PM] Light in Child's Room automatically turned OFF
+[Tick 45 | 11:00 PM] Light in Guest Room automatically turned OFF
+=================================
+[Tick 46 | 11:00 PM] Tick: 46
+=================================
+
+Room: KITCHEN
+Temperature: 23.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 6
+John is in Kitchen
+Mary is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 23.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 23.0
+Smell Level: Living Room: No smell
+Air Quality Index: 8
+
+Room: MASTER BEDROOM
+Temperature: 23.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 23.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 23.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 46 | 11:00 PM] EVENT: Mailbox -> New Mail
+[Tick 46 | 11:00 PM] John finished shopping for food
+[Tick 46 | 11:00 PM] Mary ate Apple in Kitchen
+
+Appliance State - Heater:
+Wear Level: 75.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - Fridge:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 75.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Toilet:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 75.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 115.0%
+
+Appliance State - Window:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 75.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - Heater:
+Wear Level: 75.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 15.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 75.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Mailbox:
+Wear Level: 27.0%
+=================================
+[Tick 47 | 12:00 AM] Tick: 47
+=================================
+
+Room: KITCHEN
+Temperature: 24.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 4
+John is in Kitchen
+Tom is in Kitchen
+Mary is in Kitchen
+
+Room: BATHROOM
+Temperature: 24.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 24.0
+Smell Level: Living Room: No smell
+Air Quality Index: 7
+
+Room: MASTER BEDROOM
+Temperature: 24.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 24.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 24.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 47 | 12:00 AM] EVENT: John -> Person Depressed
+[Tick 47 | 12:00 AM] Window in Kitchen opened after Low Air Quality event.
+[Tick 47 | 12:00 AM] John ate Banana in Kitchen
+[Tick 47 | 12:00 AM] EVENT: New Mail handled by Tom
+[Tick 47 | 12:00 AM] Mary is fixing the appliance: Blinders
+[Tick 47 | 12:00 AM] Appliance repair failed
+[Tick 47 | 12:00 AM] EVENT: Blinders -> Buy New Appliance
+
+Appliance State - Heater:
+Wear Level: 78.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 39.0%
+
+Appliance State - Fridge:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 78.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Toilet:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 78.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 116.0%
+
+Appliance State - Window:
+Wear Level: 33.0%
+
+Appliance State - Heater:
+Wear Level: 78.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - Heater:
+Wear Level: 78.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 18.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 78.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 30.0%
+
+Appliance State - Mailbox:
+Wear Level: 30.0%
+=================================
+[Tick 48 | 1:00 AM] Tick: 48
+=================================
+
+Room: KITCHEN
+Temperature: 25.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 2
+Tom is in Kitchen
+Mary is in Kitchen
+John is in Kitchen
+
+Room: BATHROOM
+Temperature: 25.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 25.0
+Smell Level: Living Room: No smell
+Air Quality Index: 6
+
+Room: MASTER BEDROOM
+Temperature: 25.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 25.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 25.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 48 | 1:00 AM] EVENT: Tom -> Person Depressed
+[Tick 48 | 1:00 AM] Tom ate Orange in Kitchen
+[Tick 48 | 1:00 AM] Mary is going shopping with CAR
+
+Appliance State - Heater:
+Wear Level: 81.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 42.0%
+
+Appliance State - Fridge:
+Wear Level: 33.0%
+
+Appliance State - Heater:
+Wear Level: 81.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Toilet:
+Wear Level: 27.0%
+
+Appliance State - Heater:
+Wear Level: 81.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 117.0%
+
+Appliance State - Window:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 81.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - Heater:
+Wear Level: 81.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 21.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 81.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 33.0%
+
+Appliance State - Mailbox:
+Wear Level: 33.0%
+=================================
+[Tick 49 | 2:00 AM] Tick: 49
+=================================
+
+Room: KITCHEN
+Temperature: 26.0
+Smell Level: Kitchen: No smell
+Air Quality Index: 3
+Mary is in Kitchen
+John is in Kitchen
+Tom is in Kitchen
+
+Room: BATHROOM
+Temperature: 26.0
+Smell Level: Bathroom: No smell
+Air Quality Index: 9
+
+Room: LIVING ROOM
+Temperature: 26.0
+Smell Level: Living Room: No smell
+Air Quality Index: 5
+
+Room: MASTER BEDROOM
+Temperature: 26.0
+Smell Level: Master Bedroom: No smell
+Air Quality Index: 10
+
+Room: CHILD'S ROOM
+Temperature: 26.0
+Smell Level: Child's Room: No smell
+Air Quality Index: 5
+
+Room: GUEST ROOM
+Temperature: 26.0
+Smell Level: Guest Room: No smell
+Air Quality Index: 10
+[Tick 49 | 2:00 AM] EVENT: Mailbox -> New Mail
+[Tick 49 | 2:00 AM] Mary is shopping for food
+[Tick 49 | 2:00 AM] John is fixing the appliance: Blinders
+[Tick 49 | 2:00 AM] Appliance repair failed
+[Tick 49 | 2:00 AM] EVENT: Blinders -> Buy New Appliance
+[Tick 49 | 2:00 AM] EVENT: New Mail handled by Tom
+
+Appliance State - Heater:
+Wear Level: 84.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 45.0%
+
+Appliance State - Fridge:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 84.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 27.0%
+
+Appliance State - Toilet:
+Wear Level: 30.0%
+
+Appliance State - Heater:
+Wear Level: 84.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 118.0%
+
+Appliance State - Window:
+Wear Level: 39.0%
+
+Appliance State - Heater:
+Wear Level: 84.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - Heater:
+Wear Level: 84.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 24.0%
+
+Appliance State - GamingStation:
+Wear Level: 36.0%
+
+Appliance State - Heater:
+Wear Level: 84.0%
+
+Appliance State - Light:
+Wear Level: 42.0%
+
+Appliance State - Blinders:
+Wear Level: 36.0%
+
+Appliance State - Mailbox:
+Wear Level: 36.0%
