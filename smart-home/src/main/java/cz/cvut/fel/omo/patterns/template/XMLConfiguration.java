@@ -79,7 +79,7 @@ public class XMLConfiguration extends ConfigurationTemplate {
             for (int j = 0; j < roomNodes.getLength(); j++) {
                 Element roomElement = (Element) roomNodes.item(j);
                 String name = roomElement.getAttribute("name");
-                Room room = new Room(name, new ArrayList<>());
+                Room room = createRoom(name);
                 rooms.add(room);
                 floor.addRoom(room);
             }
