@@ -35,9 +35,7 @@ public class Main {
             ],
             "sensors": [
                 {"type": "smell", "room": "Bathroom"},
-                {"type": "smell", "room": "Kitchen"},
-                {"type": "temperature", "room": "Living Room"},
-                {"type": "temperature", "room": "Master Bedroom"}
+                {"type": "smell", "room": "Kitchen"}
             ],
             "creatures": [
                 {"type": "adult", "name": "John", "room": "Living Room"},

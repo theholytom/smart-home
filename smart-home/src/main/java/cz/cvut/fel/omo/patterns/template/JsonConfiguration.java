@@ -75,7 +75,7 @@ public class JsonConfiguration extends ConfigurationTemplate {
                 if (roomsNode != null && roomsNode.isArray()) {
                     for (JsonNode roomNode : roomsNode) {
                         String name = roomNode.get("name").asText();
-                        Room room = new Room(name, new ArrayList<>());
+                        Room room = createRoom(name);
                         rooms.add(room);
                         floor.addRoom(room);
                     }
@@ -114,6 +114,7 @@ public class JsonConfiguration extends ConfigurationTemplate {
                     case "toilet" -> ApplianceFactory.createToilet();
                     case "window" -> ApplianceFactory.createWindow();
                     case "gamingstation" -> ApplianceFactory.createGamingStation();
+                    case "heater" -> ApplianceFactory.createHeater();
                     case "mailbox" -> {
                         Mailbox mailbox = ApplianceFactory.createMailbox();
                         Outside.getInstance().putAppliance(mailbox);
