@@ -9,8 +9,8 @@ public class AirQualitySensor extends Sensor {
 
     public AirQualitySensor() {
         super();
-        setMaxLevel(7);
-        setMinLevel(0);
+        setMaxLevel(10);
+        setMinLevel(3);
     }
 
     @Override
@@ -53,17 +53,17 @@ public class AirQualitySensor extends Sensor {
                                 .getEventPool()
                                 .addEvent(
                                         EventFactory.getInstance()
-                                                .createLowAirQualityEvent(this, window)
+                                                .createAirQualityOkEvent(this, window)
                                 ));
 
                 setViolationReported(true);
-            } else if (currentQualityIndex == getMinLevel()) {
+            } else if (currentQualityIndex <= getMinLevel()) {
                 room.getWindows().forEach(
                         window -> CentralSystem.getInstance()
                                 .getEventPool()
                                 .addEvent(
                                         EventFactory.getInstance()
-                                                .createAirQualityOkEvent(this, window)
+                                                .createLowAirQualityEvent(this, window)
                                 ));
                 setViolationReported(true);
             }

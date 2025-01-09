@@ -5,12 +5,9 @@ import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.activity.Activity;
-import cz.cvut.fel.omo.models.appliance.Appliance;
-import cz.cvut.fel.omo.models.appliance.Mailbox;
-import cz.cvut.fel.omo.models.appliance.Toilet;
+import cz.cvut.fel.omo.models.appliance.*;
 import cz.cvut.fel.omo.models.enums.ActivityType;
 import cz.cvut.fel.omo.models.enums.PersonType;
-import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.managers.TimeManager;
@@ -169,6 +166,10 @@ public class Person extends Creature {
                 break;
             case BUY_NEW_APPLIANCE:
                 Appliance appliance1 = (Appliance) event.getSource();
+
+                // do not buy new blinders
+                if (appliance1 instanceof Blinders) return;
+
                 SimulationLogger.getInstance().log(name + " is buying a new appliance: " + appliance1.getName());
 
                 // Mark if it was usable appliance
