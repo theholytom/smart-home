@@ -14,6 +14,7 @@ public class Blinders extends Appliance implements TimeSubscriber {
     private BlinderState blinderState;
 
     public Blinders() {
+        super();
         this.blinderState = BlinderState.OPENED;
         turnIdle();
         TimeManager.getInstance().subscribeToStrategyChange(this);
@@ -37,8 +38,10 @@ public class Blinders extends Appliance implements TimeSubscriber {
     public void update(int tick) {
         if (tick == TimeManager.getNIGHT_START()) {
             this.blinderState = BlinderState.CLOSED;
+            System.out.println("Blinders automatically closed");
         } else if (tick == TimeManager.getDAY_START()) {
             this.blinderState = BlinderState.OPENED;
+            System.out.println("Blinders automatically opened");
         }
     }
 }

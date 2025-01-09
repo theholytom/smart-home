@@ -1,8 +1,21 @@
 package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.models.interfaces.TimeSubscriber;
+import cz.cvut.fel.omo.models.managers.TimeManager;
 
-public class Light extends Appliance {
+import java.util.Arrays;
+
+public class Light extends Appliance implements TimeSubscriber {
+
+    private final int[] updateTimes;
+
+    public Light(int[] updateTimes) {
+        super();
+        this.updateTimes = TimeManager.getLIGHT_UPDATE_TIME();
+        Arrays.sort(updateTimes);
+        TimeManager.getInstance().lightSubscribe(this);
+    }
 
     @Override
     public void handleEvent(Event event) {
@@ -15,6 +28,17 @@ public class Light extends Appliance {
                 this.turnOn();
                 System.out.println("Light automatically turned ON");
             }
+        }
+    }
+
+    @Override
+    public void update(int tick) {
+        if (tick == updateTimes[0] || tick == updateTimes[2]) {
+            this.turnOn();
+            System.out.println("Light automatically turned ON");
+        } else if (tick == updateTimes[1] || tick == updateTimes[3]) {
+            this.turnOff();
+            System.out.println("Light automatically turned OFF");
         }
     }
 }

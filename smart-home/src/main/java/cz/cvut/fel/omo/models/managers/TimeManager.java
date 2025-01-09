@@ -2,11 +2,13 @@ package cz.cvut.fel.omo.models.managers;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.appliance.Blinders;
+import cz.cvut.fel.omo.models.appliance.Light;
 import cz.cvut.fel.omo.patterns.strategy.DayStrategy;
 import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
 import cz.cvut.fel.omo.patterns.strategy.TimeStrategy;
 import lombok.Getter;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class TimeManager {
@@ -18,8 +20,10 @@ public class TimeManager {
     private static final int NIGHT_START = 20; // Night starts at tick 20
     @Getter
     private static final int DAY_START = 6;// Day starts at tick 6
+    @Getter
+    private static final int[] LIGHT_UPDATE_TIME = {4, 7, 19, 23};
     private List<Blinders> strategyChangeSubscribers;
-//    private List<Appliance> strategyChangeSubscribers;
+    private List<Light> lightSubscribers;
 
     private TimeManager() {
         currentStrategy = new DayStrategy();
@@ -35,6 +39,7 @@ public class TimeManager {
     public void updateTime() {
         currentTick = (currentTick + 1) % DAY_LENGTH;
         updateStrategy();
+        updateLights();
     }
 
     private void updateStrategy() {
@@ -50,6 +55,12 @@ public class TimeManager {
                 strategyChangeSubscribers.forEach(blinders -> blinders.update(DAY_START));
                 System.out.println("Switching to day time");
             }
+        }
+    }
+
+    private void updateLights() {
+        if (Arrays.stream(LIGHT_UPDATE_TIME).anyMatch(time -> time == currentTick)) {
+            lightSubscribers.forEach(light -> light.update(currentTick));
         }
     }
 
@@ -74,5 +85,9 @@ public class TimeManager {
 
     public void subscribeToStrategyChange(Blinders blinders) {
         strategyChangeSubscribers.add(blinders);
+    }
+
+    public void lightSubscribe(Light light) {
+        lightSubscribers.add(light);
     }
 }
