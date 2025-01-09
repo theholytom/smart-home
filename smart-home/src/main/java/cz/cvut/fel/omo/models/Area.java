@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.appliance.sensor.Sensor;
+import cz.cvut.fel.omo.models.creatures.Animal;
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
@@ -34,9 +35,17 @@ public abstract class Area {
         this.smokeLevel = 0;
     }
 
-    public List<Creature> getPeople() {
+    public List<Person> getPeople() {
         return creatures.stream()
                 .filter(c -> c instanceof Person)
+                .map(c -> (Person) c)
+                .collect(Collectors.toList());
+    }
+
+    public List<Animal> getAnimals() {
+        return creatures.stream()
+                .filter(c -> c instanceof Animal)
+                .map(c -> (Animal) c)
                 .collect(Collectors.toList());
     }
 
@@ -72,6 +81,7 @@ public abstract class Area {
 
     public void putCreature(Creature creature) {
         creatures.add(creature);
+        System.out.println(creature.getName() + " is in " + name);
         creature.setArea(this);
     }
 }

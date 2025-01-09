@@ -15,6 +15,7 @@ import cz.cvut.fel.omo.models.others.Equipment;
 import cz.cvut.fel.omo.models.others.FridgeItem;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
+import cz.cvut.fel.omo.patterns.factory.EventFactory;
 import cz.cvut.fel.omo.patterns.strategy.BikeTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.CarTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.FootTransportStrategy;
@@ -30,6 +31,7 @@ public class Person extends Creature {
     private PersonType type;
     private int hunger;
     private int toilet;
+    private int mood;
     private Activity currentActivity;
     Random rand = new Random();
 
@@ -111,22 +113,37 @@ public class Person extends Creature {
                 toilet = 0;
 
                 house = House.getInstance();
-                house.getAllAppliancesOfTypeCloseToPersonSortedByDistance(Toilet.class, this).forEach(appliance -> {
-                    Toilet toilet1 = (Toilet) appliance;
-                    toilet1.use();
 
-                    // 50/50 chance to flush the toilet
-                    double random = rand.nextDouble();
+                for (Appliance appliance : house.getAllAppliancesOfTypeCloseToPersonSortedByDistance(Toilet.class, this)) {
+                    Toilet toilet = (Toilet) appliance;
 
-                    if (random < 0.5) {
-                        toilet1.flush();
-                        System.out.println(name + " flushed the toilet");
+                    // Assign the person to the toilet
+                    house.movePersonToAppliance(this, toilet);
+
+                    if (toilet.isHasContent()) {
+                        System.out.println("Toilet is occupied");
+                        continue;
+                    }
+
+                    toilet.use();
+
+                    // 50% chance to flush the toilet
+                    if (rand.nextDouble() < 0.5) {
+                        toilet.flush();
+                        System.out.println("Person flushed the toilet");
                     }
                     else {
-                        System.out.println(name + " did not flush the toilet. OH NO");
+                        System.out.println("Person did not flush the toilet");
                     }
-                });
+                    break;
+                }
 
+                break;
+
+            case APPLIANCE_BROKEN:
+                Appliance appliance = (Appliance) event.getSource();
+                System.out.println(name + " is fixing the appliance: " + appliance.getName());
+                appliance.repair();
                 break;
 
             default:
@@ -256,14 +273,27 @@ public class Person extends Creature {
 
         if (hunger >= 50) {
             Event.Priority priority = (hunger > 100) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-            Event event = new Event(Event.EventType.PERSON_HUNGRY, this, this, TimeManager.getInstance().getCurrentTick(), priority);
+            Event event = EventFactory.getInstance().createPersonHungryEvent(this, priority);
+
+            if (CentralSystem.getInstance().getEventPool().contains(event)) {
+                if (mood > 0) {
+                    mood -= 10;
+                }
+            }
+
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }
 
         if (toilet >= 30) {
             Event.Priority priority = (toilet > 80) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-            Event event = new Event(Event.EventType.PERSON_TOILET, this, this, TimeManager.getInstance().getCurrentTick(), priority);
+            Event event = EventFactory.getInstance().createPersonToiletEvent(this, priority);
             CentralSystem.getInstance().getEventPool().addEvent(event);
+        }
+
+        if (mood <= 0) {
+            Event event = EventFactory.getInstance().createPersonDepressedEvent(this);
+            CentralSystem.getInstance().getEventPool().addEvent(event);
+            System.out.println(name + " is depressed");
         }
     }
 

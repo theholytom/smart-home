@@ -20,6 +20,15 @@ public class EventCollection implements Iterable<Event> {
         events.add(event);
     }
 
+    public boolean contains(Event event) {
+        for (Event e : events) {
+            if (e.equals(event)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void addEvents(Collection<Event> events) {
         this.events.addAll(events);
     }

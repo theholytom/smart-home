@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models.events;
 
+import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,13 +15,15 @@ public class Event {
     private int startTick;
     private int endTick;
     private Priority priority;
+    private EventTargetType targetType;
 
-    public Event(EventType type, Object source, Object target, int startTick, Priority priority) {
+    public Event(EventType type, Object source, Object target, int startTick, Priority priority, EventTargetType targetType) {
         this.type = type;
         this.source = source;
         this.target = target;
         this.startTick = startTick;
         this.priority = priority;
+        this.targetType = targetType;
     }
 
     public enum EventType {
@@ -37,7 +40,9 @@ public class Event {
         RAIN_STARTED("Rain Started"),
         RAIN_ENDED("Rain Ended"),
         LOW_AIR_QUALITY("Low Air Quality"),
-        AIR_QUALITY_OK("Air Quality OK");
+        AIR_QUALITY_OK("Air Quality OK"),
+        PERSON_DEPRESSED("Person Depressed"),
+        APPLIANCE_BROKEN("Appliance Broken");
 
         private final String displayName;
 
@@ -49,6 +54,12 @@ public class Event {
         public String toString() {
             return this.displayName;
         }
+    }
+
+    public enum EventTargetType {
+        PERSON,
+        ANIMAL,
+        APPLIANCE
     }
 
     public enum Priority {

@@ -88,7 +88,8 @@ public class TemperatureSensor extends Sensor {
                             this,
                             appliance,
                             TimeManager.getInstance().getCurrentTick(),
-                            Event.Priority.LOW
+                            Event.Priority.LOW,
+                            Event.EventTargetType.APPLIANCE
                     );
                     CentralSystem.getInstance().getEventPool().addEvent(event);
                 });

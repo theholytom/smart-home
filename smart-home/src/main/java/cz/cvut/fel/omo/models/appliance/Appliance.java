@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models.appliance;
 
+import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.state.*;
@@ -9,6 +10,7 @@ import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import cz.cvut.fel.omo.models.others.Documentation;
 import cz.cvut.fel.omo.models.others.Equipment;
+import cz.cvut.fel.omo.patterns.factory.EventFactory;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -63,6 +65,10 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
 
         if (this.maxWearing <= 0) {
             this.state = new BrokenState();
+
+            // Make a fix event
+            Event event = EventFactory.getInstance().createBrokenApplianceEvent(this);
+            CentralSystem.getInstance().getEventPool().addEvent(event);
         }
     }
 

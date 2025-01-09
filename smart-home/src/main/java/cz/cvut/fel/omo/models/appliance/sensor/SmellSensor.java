@@ -48,7 +48,8 @@ public class SmellSensor extends Sensor {
                             this,
                             appliance,
                             TimeManager.getInstance().getCurrentTick(),
-                            Event.Priority.LOW
+                            Event.Priority.LOW,
+                            Event.EventTargetType.APPLIANCE
                     );
                     CentralSystem.getInstance().getEventPool().addEvent(event);
                     System.out.println("Generating event for toilet in " + area.getName() + " with smell level: " + currentSmellLevel);
