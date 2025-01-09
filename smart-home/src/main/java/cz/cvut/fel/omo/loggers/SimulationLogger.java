@@ -53,10 +53,11 @@ public class SimulationLogger {
         log("\nTime Period: " + timePeriod);
     }
 
-    public void logRoomState(String roomName, double temperature, String smellLevel) {
+    public void logRoomState(String roomName, double temperature, String smellLevel, int airQuality) {
         logClean("\nRoom: " + roomName.toUpperCase());
         logClean("Temperature: " + temperature);
         logClean("Smell Level: " + smellLevel);
+        logClean("Air Quality Index: " + airQuality);
     }
 
     public void logCreatureLocation(String creatureName, String roomName) {
@@ -135,7 +136,7 @@ public class SimulationLogger {
         System.out.println("\nCurrent house status:");
 
         house.getRooms().forEach(room -> {
-            logRoomState(room.getName(), room.getTemperature(), room.getSmellLevelString());
+            logRoomState(room.getName(), room.getTemperature(), room.getSmellLevelString(), room.getAirQualityIndex());
             room.getPeople().forEach(person -> {
                 logCreatureLocation(person.getName(), room.getName());
             });

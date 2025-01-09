@@ -106,4 +106,9 @@ public class Room extends Area {
             default -> name + ": Unbearable smell";
         };
     }
+
+    public void putWindow(Window window) {
+        this.windows.add(window);
+        window.setArea(this);
+    }
 }
