@@ -5,6 +5,8 @@ import cz.cvut.fel.omo.models.Floor;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.Heater;
+import cz.cvut.fel.omo.models.appliance.Window;
+import cz.cvut.fel.omo.models.appliance.sensor.AirQualitySensor;
 import cz.cvut.fel.omo.models.appliance.sensor.TemperatureSensor;
 import cz.cvut.fel.omo.patterns.factory.ApplianceFactory;
 
@@ -37,6 +39,10 @@ public abstract class ConfigurationTemplate {
         room.addSensor(new TemperatureSensor(10, 30));
         room.putAppliance(ApplianceFactory.createHeater());
         room.putAppliance(ApplianceFactory.createLight());
+        Window window = ApplianceFactory.createWindow();
+        room.putWindow(window);
+        room.putAppliance(ApplianceFactory.createBlinders(window));
+        room.addSensor(new AirQualitySensor());
         return room;
     }
 }
