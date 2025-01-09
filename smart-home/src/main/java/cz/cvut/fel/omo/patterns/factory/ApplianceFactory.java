@@ -57,6 +57,10 @@ public class ApplianceFactory {
                 return createWindow();
             case "GamingStation":
                 return createGamingStation();
+            case "Heater":
+                return createHeater();
+            case "Light":
+                createLight();
             default:
                 return null;
         }
@@ -66,6 +70,7 @@ public class ApplianceFactory {
         Heater heater = new Heater();
         heater.setElectricityConsumption(3);
         heater.turnOn();
+        heater.setName("Heater");
         return heater;
     }
 
@@ -73,6 +78,16 @@ public class ApplianceFactory {
         Light light = new Light();
         light.setElectricityConsumption(2);
         light.turnOff();
+        light.setName("Light");
         return light;
+    }
+
+    public static Blinders createBlinders(Window window) {
+        Blinders blinders = new Blinders();
+        window.setBlinders(blinders);
+        blinders.setElectricityConsumption(0.5);
+        blinders.turnOn();
+        blinders.setName("Blinders");
+        return blinders;
     }
 }
