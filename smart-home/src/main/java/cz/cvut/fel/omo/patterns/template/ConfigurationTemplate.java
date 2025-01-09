@@ -36,6 +36,7 @@ public abstract class ConfigurationTemplate {
         Room room = new Room(name, new ArrayList<>());
         room.addSensor(new TemperatureSensor(10, 30));
         room.putAppliance(ApplianceFactory.createHeater());
+        room.putAppliance(ApplianceFactory.createLight());
         return room;
     }
 }
