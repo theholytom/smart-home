@@ -8,6 +8,7 @@ import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
 import cz.cvut.fel.omo.patterns.strategy.TimeStrategy;
 import lombok.Getter;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -22,8 +23,8 @@ public class TimeManager {
     private static final int DAY_START = 6;// Day starts at tick 6
     @Getter
     private static final int[] LIGHT_UPDATE_TIME = {4, 7, 19, 23};
-    private List<Blinders> strategyChangeSubscribers;
-    private List<Light> lightSubscribers;
+    private List<Blinders> strategyChangeSubscribers = new ArrayList<>();
+    private List<Light> lightSubscribers = new ArrayList<>();
 
     private TimeManager() {
         currentStrategy = new DayStrategy();
