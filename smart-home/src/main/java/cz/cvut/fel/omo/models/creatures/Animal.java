@@ -1,15 +1,14 @@
 package cz.cvut.fel.omo.models.creatures;
 
+import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.enums.AnimalType;
+import cz.cvut.fel.omo.models.events.Event;
 import lombok.Getter;
 import lombok.Setter;
 
 @Setter
 @Getter
 public class Animal extends Creature {
-
-    private String name;
-
     private AnimalType type;
 
     public Animal(String name, AnimalType type) {
@@ -17,7 +16,17 @@ public class Animal extends Creature {
         this.type = type;
     }
 
-    public void handleEvent(cz.cvut.fel.omo.models.events.Event event) {
+    public void handleEvent(Event event) {
+        System.out.println(name + " is handling event: " + event.getType());
+
+        House house = House.getInstance();
+        switch (event.getType()) {
+            case PERSON_DEPRESSED -> {
+                System.out.println(name + " is trying to cheer up the person");
+                Person person = (Person) event.getSource();
+                person.setMood(100);
+            }
+        }
     }
 
     public void findAnActivity() {
@@ -25,7 +34,7 @@ public class Animal extends Creature {
 
     @Override
     public boolean isAvailable() {
-        return false;
+        return true;
     }
 
     @Override
