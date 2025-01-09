@@ -65,6 +65,9 @@ public class Room extends Area {
             this.airQualityIndex -= 3;
         }
 
+        if (this.getWindows() == null) {
+            return;
+        }
         // take a look if some window is open, if so, increase the index
         if (getWindows().stream().anyMatch(Window::isOpen)) {
             this.airQualityIndex += 3;
