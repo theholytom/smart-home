@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.patterns.strategy;
 
-import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.util.CentralSystem;
 import cz.cvut.fel.omo.models.others.Equipment;
 
 // Concrete strategies

@@ -6,7 +6,7 @@ import java.io.InputStream;
 
 public class Main {
     public static void main(String[] args) {
-        try (InputStream inputStream = Main.class.getClassLoader().getResourceAsStream("configuration.json")) {
+        try (InputStream inputStream = Main.class.getClassLoader().getResourceAsStream("configuration2.json")) {
             if (inputStream == null) {
                 throw new IllegalArgumentException("file.json not found in resources");
             }

@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.models.appliance;
 
-import cz.cvut.fel.omo.CentralSystem;
-import cz.cvut.fel.omo.Statistics;
+import cz.cvut.fel.omo.util.CentralSystem;
+import cz.cvut.fel.omo.models.others.Statistics;
 import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.appliance.state.*;
@@ -66,6 +66,8 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
         if (chance < 0.5) {
             this.state = new OnState();
             this.wear = 0;
+            this.documentation = new Documentation("Repair the freaking thing!");
+            SimulationLogger.getInstance().log("Reading the documentation: " + documentation.getManual());
             SimulationLogger.getInstance().log("Appliance repair successful");
             return true;
         }

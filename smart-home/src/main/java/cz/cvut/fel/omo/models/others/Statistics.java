@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo;
+package cz.cvut.fel.omo.models.others;
 
 import lombok.Getter;
 import lombok.Setter;

@@ -10,5 +10,4 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class Documentation {
     private String manual;
-    private LocalDateTime warranty;
 }

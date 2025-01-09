@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
-import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.util.CentralSystem;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.patterns.factory.EventFactory;
@@ -11,6 +11,7 @@ public class AirQualitySensor extends Sensor {
         super();
         setMaxLevel(10);
         setMinLevel(3);
+        setName("AirQualitySensor");
     }
 
     @Override

@@ -1,7 +1,5 @@
 package cz.cvut.fel.omo.util;
 
-import cz.cvut.fel.omo.CentralSystem;
-import cz.cvut.fel.omo.generators.FileSaver;
 import cz.cvut.fel.omo.generators.HouseConfigurationGenerator;
 import cz.cvut.fel.omo.generators.StatisticsGenerator;
 import cz.cvut.fel.omo.loggers.SimulationLogger;
@@ -14,6 +12,7 @@ import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import cz.cvut.fel.omo.models.managers.TimeManager;
 import cz.cvut.fel.omo.models.events.Event;
+import cz.cvut.fel.omo.patterns.facade.FinalDataGenerator;
 import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
 import cz.cvut.fel.omo.patterns.template.ConfigurationTemplate;
 import lombok.NoArgsConstructor;
@@ -48,15 +47,16 @@ public class Simulation {
             SimulationLogger.getInstance().logHouseStatus();
 
             tick();
-            SimulationLogger.getInstance().logCurrentApplianceStatus();
+
+            //SimulationLogger.getInstance().logCurrentApplianceStatus();
         }
 
         StatisticsGenerator sg = new StatisticsGenerator();
         HouseConfigurationGenerator hcg = new HouseConfigurationGenerator();
 
-        FileSaver fileSaver = new FileSaver();
-        fileSaver.saveToFile(sg.generateStatistics(house), "statistics.txt");
-        fileSaver.saveToFile(hcg.generateHouseConfig(), "house.txt");
+        // Facade for data generation
+        FinalDataGenerator fdg = new FinalDataGenerator();
+        fdg.generateData();
 
     }
 
@@ -116,11 +116,7 @@ public class Simulation {
             }
         });
 
-        List<Animal> availableAnimals = new ArrayList<>(house.getAllAvailableAnimals());
-
-        System.out.println("----------------------------");
-        System.out.println("Available animals:");
-        availableAnimals.forEach(animal -> System.out.println(animal.getName()));
+        List<Animal> availableAnimals = new ArrayList<>(house.getAllAnimals());
 
         // Process events for animals
         eventPool.forEach(event -> {

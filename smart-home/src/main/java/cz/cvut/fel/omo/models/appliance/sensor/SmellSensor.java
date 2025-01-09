@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
-import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.util.CentralSystem;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.events.Event;
