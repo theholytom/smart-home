@@ -40,10 +40,11 @@ public class Person extends Creature {
         super(name);
         this.type = type;
         this.hunger = 50;
+        this.mood = 100;
     }
 
     public void handleEvent(Event event) {
-        System.out.println(name + " is handling event: " + event.getType());
+        System.out.println(name + " is handling event: " + event.getType() + " event target: " + event.getTarget());
 
         House house = House.getInstance();
         switch (event.getType()) {
@@ -100,6 +101,7 @@ public class Person extends Creature {
                         System.out.println(name + " is eating " + fridgeItem.getName());
                         toilet += fridgeItem.getToiletValue();
                         hunger = 0;
+                        event.setEndTick(TimeManager.getInstance().getCurrentTick());
                         break; // Ukončí cyklus po nalezení jídla
                     }
 
@@ -136,6 +138,9 @@ public class Person extends Creature {
                     else {
                         System.out.println("Person did not flush the toilet");
                     }
+
+                    event.setEndTick(TimeManager.getInstance().getCurrentTick());
+
                     break;
                 }
 
@@ -150,10 +155,15 @@ public class Person extends Creature {
                 mailbox.takeOverMail();
 
                 System.out.println("The mail was taken over by " + name);
+
+                event.setEndTick(TimeManager.getInstance().getCurrentTick());
+
             case APPLIANCE_BROKEN:
                 Appliance appliance = (Appliance) event.getSource();
                 System.out.println(name + " is fixing the appliance: " + appliance.getName());
                 appliance.repair();
+
+                event.setEndTick(TimeManager.getInstance().getCurrentTick());
                 break;
 
             default:

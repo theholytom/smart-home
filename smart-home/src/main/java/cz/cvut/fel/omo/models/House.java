@@ -16,7 +16,6 @@ import java.util.stream.Collectors;
 public class House {
     private static House INSTANCE;
     private List<Floor> floors;
-    private Outside outside;
 
     private House() {
         floors = new ArrayList<>();
@@ -30,10 +29,15 @@ public class House {
     }
 
     public List<Appliance> getEveryAppliance() {
-        return floors.stream()
+        List <Appliance> appliances = floors.stream()
                 .flatMap(floor -> floor.getRooms().stream())
                 .flatMap(room -> room.getAppliances().stream())
                 .collect(Collectors.toList());
+
+        // Now we get outside appliances
+        appliances.addAll(Outside.getInstance().getAppliances());
+
+        return appliances;
     }
 
     public List<Person> getEveryPerson() {

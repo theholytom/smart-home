@@ -10,9 +10,12 @@ import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import cz.cvut.fel.omo.models.others.Documentation;
 import cz.cvut.fel.omo.models.others.Equipment;
+import cz.cvut.fel.omo.patterns.factory.ApplianceFactory;
 import cz.cvut.fel.omo.patterns.factory.EventFactory;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.Random;
 
 @Getter
 @Setter
@@ -51,12 +54,21 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
 
     @Override
     public boolean repair() {
-        if (this.maxWearing > 0) {
-            this.state = new OffState();
+        Random rand = new Random();
+        double chance = rand.nextDouble();
+
+        if (chance < 0.5) {
+            this.state = new OnState();
+            this.maxWearing = 100;
+            System.out.println("Appliance repaired");
             return true;
         }
+        else {
+            System.out.println("Appliance repair failed");
 
-        System.out.println(getName() + " is done");
+            // Make a buy a new one event
+        }
+
         return false;
     }
 
