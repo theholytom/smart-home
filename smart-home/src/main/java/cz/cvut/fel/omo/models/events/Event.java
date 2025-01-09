@@ -41,9 +41,9 @@ public class Event {
         RAIN_ENDED("Rain Ended"),
         LOW_AIR_QUALITY("Low Air Quality"),
         AIR_QUALITY_OK("Air Quality OK"),
+        NEW_MAIL("New Mail");
         PERSON_DEPRESSED("Person Depressed"),
         APPLIANCE_BROKEN("Appliance Broken");
-
         private final String displayName;
 
         EventType(String displayName) {
