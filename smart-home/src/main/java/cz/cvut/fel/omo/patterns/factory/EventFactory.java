@@ -63,6 +63,7 @@ public class EventFactory {
     }
 
     public Event createPersonToiletEvent(Person person, Event.Priority priority) {
+        System.out.println("Creating toilet event for " + person);
         return new Event(
                 Event.EventType.PERSON_TOILET,
                 person,
@@ -90,7 +91,8 @@ public class EventFactory {
                 airQualitySensor,
                 window,
                 TimeManager.getInstance().getCurrentTick(),
-                Event.Priority.LOW
+                Event.Priority.LOW,
+                Event.EventTargetType.APPLIANCE
         );
     }
 
@@ -100,7 +102,8 @@ public class EventFactory {
                 airQualitySensor,
                 window,
                 TimeManager.getInstance().getCurrentTick(),
-                Event.Priority.LOW
+                Event.Priority.LOW,
+                Event.EventTargetType.APPLIANCE
         );
     }
 
@@ -110,7 +113,8 @@ public class EventFactory {
                 mailbox,
                 null,
                 TimeManager.getInstance().getCurrentTick(),
-                Event.Priority.LOW
+                Event.Priority.LOW,
+                Event.EventTargetType.PERSON
         );
     }
 }

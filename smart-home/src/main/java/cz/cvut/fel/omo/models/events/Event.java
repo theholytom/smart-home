@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.models.events;
 
 import cz.cvut.fel.omo.models.creatures.Person;
+import cz.cvut.fel.omo.models.managers.TimeManager;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -41,7 +42,7 @@ public class Event {
         RAIN_ENDED("Rain Ended"),
         LOW_AIR_QUALITY("Low Air Quality"),
         AIR_QUALITY_OK("Air Quality OK"),
-        NEW_MAIL("New Mail");
+        NEW_MAIL("New Mail"),
         PERSON_DEPRESSED("Person Depressed"),
         APPLIANCE_BROKEN("Appliance Broken");
         private final String displayName;
@@ -81,5 +82,9 @@ public class Event {
             return false;
         }
         return this.type == event.type && this.source == event.source && this.target == event.target;
+    }
+
+    public boolean isActive() {
+        return endTick <= TimeManager.getInstance().getCurrentTick();
     }
 }

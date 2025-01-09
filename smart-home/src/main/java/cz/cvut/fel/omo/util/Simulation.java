@@ -4,17 +4,15 @@ import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.generators.StatisticsGenerator;
 import cz.cvut.fel.omo.models.Floor;
 import cz.cvut.fel.omo.models.House;
+import cz.cvut.fel.omo.models.Outside;
 import cz.cvut.fel.omo.models.Room;
-import cz.cvut.fel.omo.models.appliance.Appliance;
-import cz.cvut.fel.omo.models.appliance.GamingStation;
-import cz.cvut.fel.omo.models.appliance.Toilet;
+import cz.cvut.fel.omo.models.appliance.*;
 import cz.cvut.fel.omo.models.appliance.sensor.SmellSensor;
 import cz.cvut.fel.omo.models.creatures.Animal;
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.enums.AnimalType;
 import cz.cvut.fel.omo.models.enums.PersonType;
-import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.enums.SportEquipmentType;
 import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
@@ -22,9 +20,12 @@ import cz.cvut.fel.omo.models.managers.TimeManager;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
+import cz.cvut.fel.omo.patterns.factory.ApplianceFactory;
 import cz.cvut.fel.omo.patterns.iterator.EventCollection;
 import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
+import cz.cvut.fel.omo.patterns.template.ConfigurationTemplate;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,57 +36,15 @@ public class Simulation {
     private CentralSystem centralSystem;
     private final TimeManager timeManager = TimeManager.getInstance();
 
+    @Setter
+    private ConfigurationTemplate configurationTemplate;
+
     public void run() {
         StatisticsGenerator statisticsGenerator = new StatisticsGenerator();
 
-        Floor floor = new Floor(0);
-        Room kitchen1 = new Room("Kitchen", null);
-        Room bathroom = new Room("Bathroom", null);
+        configurationTemplate.configure();
+        // Configure the house
 
-        Fridge fridge = new Fridge();
-        fridge.setElectricityConsumption(1);
-        fridge.turnOn();
-
-        Toilet toilet = new Toilet();
-        toilet.setElectricityConsumption(2);
-        toilet.turnOn();
-
-        GamingStation gamingStation = new GamingStation();
-        gamingStation.setElectricityConsumption(3);
-        gamingStation.turnIdle();
-
-        CentralSystem.getInstance().getUsableAppliances().add(gamingStation);
-
-        SmellSensor smellSensor = new SmellSensor();
-
-        CentralSystem.getInstance().getAvailableSportEquipment().add(
-                new SportEquipment(SportEquipmentType.SKATES));
-        CentralSystem.getInstance().getAvailableSportEquipment().add(
-                new SportEquipment(SportEquipmentType.SKIES));
-
-        CentralSystem.getInstance().getAvailableTransportEquipment().add(new TransportEquipment(TransportEquipmentType.BIKE));
-        CentralSystem.getInstance().getAvailableTransportEquipment().add(new TransportEquipment(TransportEquipmentType.CAR));
-
-        house.getFloors().add(floor);
-        floor.addRoom(kitchen1);
-        floor.addRoom(bathroom);
-
-        // Add appliances to rooms
-        bathroom.putAppliance(toilet);
-        kitchen1.putAppliance(fridge);
-        bathroom.addSensor(smellSensor);
-        kitchen1.getAppliances().add(gamingStation);
-
-        Person daddy = new Person("John", PersonType.ADULT);
-        Person mommy = new Person("Casey", PersonType.ADULT);
-        Person son = new Person("Tom", PersonType.CHILD);
-
-        Animal dog = new Animal("Bella", AnimalType.DOG);
-
-        kitchen1.putCreature(daddy);
-        kitchen1.putCreature(mommy);
-        kitchen1.putCreature(son);
-        kitchen1.putCreature(dog);
 
         int ticks = 50;
         for (int i = 0; i < ticks; i++) {
@@ -141,7 +100,7 @@ public class Simulation {
         // Process events only if the current strategy allows it
         List<Event> handledEvents = new ArrayList<>();
 
-        EventCollection eventPool = CentralSystem.getInstance().getEventPool();
+        List<Event> eventPool = CentralSystem.getInstance().getEventPool().getActiveEvents();
 
         // Process events that are targeted for appliances
         eventPool.forEach(event -> {
@@ -149,7 +108,6 @@ public class Simulation {
                 return;
             }
 
-            // Skip non-critical events during night
             if (event.getTarget() != null && event.getTarget() instanceof Appliance appliance) {
                 appliance.handleEvent(event);
                 System.out.println("Event " + event.getType() + " handled by " + appliance.getClass().getSimpleName());

@@ -72,4 +72,10 @@ public class EventCollection implements Iterable<Event> {
             return sortedEvents.get(currentIndex++);
         }
     }
+
+    public List<Event> getActiveEvents() {
+        return events.stream()
+                .filter(Event::isActive)
+                .toList();
+    }
 }
