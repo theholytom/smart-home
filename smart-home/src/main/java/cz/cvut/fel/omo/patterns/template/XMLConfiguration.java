@@ -171,7 +171,6 @@ public class XMLConfiguration extends ConfigurationTemplate {
             switch (type.toLowerCase()) {
                 case "smell" -> targetRoom.addSensor(new SmellSensor());
                 case "temperature" -> targetRoom.addSensor(new TemperatureSensor(10, 30));
-                // Add other sensor types here
                 default -> throw new IllegalArgumentException("Unknown sensor type: " + type);
             }
         }

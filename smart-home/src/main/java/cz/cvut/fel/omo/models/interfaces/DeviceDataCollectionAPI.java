@@ -4,5 +4,4 @@ public interface DeviceDataCollectionAPI {
     double getElectricityConsumption();
     double getGasConsumption();
     double getWaterConsumption();
-    double getFunctionality();
 }

@@ -11,25 +11,42 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 public class CentralSystem {
-    @Getter
-    private EventCollection eventPool;
 
+    /**
+     * Event pool
+     */
+    private final EventCollection eventPool;
+
+    /**
+     * Singleton instance
+     */
     private static CentralSystem instance;
 
-    @Getter
-    private ObjectPool<SportEquipment> availableSportEquipment = new ObjectPool<>(SportEquipment.class, 0);
+    /**
+     * Object pool for sport equipment
+     */
+    private final ObjectPool<SportEquipment> availableSportEquipment = new ObjectPool<>(SportEquipment.class, 0);
 
-    @Getter
-    private List<TransportEquipment> availableTransportEquipment = new ArrayList<>();
+    /**
+     * List for transport equipment
+     */
+    private final List<TransportEquipment> availableTransportEquipment = new ArrayList<>();
 
-    @Getter
-    private List<Appliance> usableAppliances = new ArrayList<>();
+    /**
+     * List for usable appliances
+     */
+    private final List<Appliance> usableAppliances = new ArrayList<>();
 
     public CentralSystem() {
         this.eventPool = new EventCollection();
     }
 
+    /**
+     * Singleton pattern
+     * @return instance of CentralSystem
+     */
     public static CentralSystem getInstance() {
        if (instance == null) {
            instance = new CentralSystem();

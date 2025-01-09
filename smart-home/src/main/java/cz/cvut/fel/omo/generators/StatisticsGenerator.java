@@ -7,6 +7,7 @@ import java.util.List;
 
 public class StatisticsGenerator {
 
+    private final int pricePerWatt = 10; // CZK
     double electricityConsumption = 0;
 
     public void statisticPerTick(House house) {
@@ -16,13 +17,24 @@ public class StatisticsGenerator {
             electricityConsumption += a.getElectricityConsumption();
         }
     }
-    public void generateStatistics(House house) {
-        System.out.println("Generating statistics for house");
+    public String generateStatistics(House house) {
+        StringBuilder statistics = new StringBuilder();
+        statistics.append("Generating statistics for house\n");
 
-        for (int i = 0; i < house.getRooms().size(); i++) {
-            System.out.println("Room " + i + " has " + house.getRooms().get(i).getAppliances().size() + " appliances");
-        }
+        House.getInstance().getEveryAppliance().forEach(appliance -> {
+            statistics.append("Appliance use count: " + appliance.getAllTimeStatistics().getUseCount() + "\n");
+            statistics.append("Appliance: " + appliance.getName() + " wear: " + appliance.getWear() + "%\n");
+            statistics.append("Appliance: " + appliance.getName() + " electricity consumption: " + appliance.getAllTimeStatistics().getElectricityConsumption() + "W\n");
+            statistics.append("Appliance: " + appliance.getName() + " gas consumption: " + appliance.getGasConsumption() + "L\n");
+            statistics.append("Appliance: " + appliance.getName() + " water consumption: " + appliance.getWaterConsumption() + "L\n");
+            statistics.append("===================\n");
+        });
 
-        System.out.println("Total electricity consumption: " + electricityConsumption + "W");
+        statistics.append("Total electricity consumption: " + electricityConsumption + "W\n");
+        statistics.append("Price: " + electricityConsumption * pricePerWatt + " Kč\n");
+        ;
+
+        return statistics.toString();
     }
+
 }

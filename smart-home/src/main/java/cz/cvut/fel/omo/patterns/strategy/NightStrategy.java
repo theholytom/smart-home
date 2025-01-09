@@ -10,14 +10,4 @@ public class NightStrategy implements TimeStrategy {
     public int getToiletIncrement() {
         return 10; // Higher toilet need increase during night
     }
-
-    @Override
-    public boolean shouldProcessEvents() {
-        return false; // Do not process events during night
-    }
-
-    @Override
-    public String getTimePeriod() {
-        return "Night";
-    }
 }

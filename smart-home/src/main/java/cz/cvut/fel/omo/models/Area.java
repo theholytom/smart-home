@@ -76,13 +76,11 @@ public abstract class Area {
 
     public void putAppliance(Appliance appliance) {
         appliances.add(appliance);
-        System.out.println(appliance.getName() + " nastaveno " + name);
         appliance.setArea(this);
     }
 
     public void putCreature(Creature creature) {
         creatures.add(creature);
-        System.out.println(creature.getName() + " is in " + name);
         creature.setArea(this);
     }
 }

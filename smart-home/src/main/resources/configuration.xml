@@ -1,0 +1,49 @@
+<configuration>
+    <floors>
+        <floor number="0">
+            <rooms>
+                <room name="Kitchen" />
+                <room name="Bathroom" />
+                <room name="Living Room" />
+            </rooms>
+        </floor>
+        <floor number="1">
+            <rooms>
+                <room name="Master Bedroom" />
+                <room name="Child's Room" />
+                <room name="Guest Room" />
+            </rooms>
+        </floor>
+    </floors>
+    <appliances>
+        <appliance type="fridge" room="Kitchen" />
+        <appliance type="toilet" room="Bathroom" />
+        <appliance type="window" room="Living Room" />
+        <appliance type="gamingstation" room="Child's Room" />
+        <appliance type="mailbox" room="Outside" />
+        <appliance type="treadmill" room="Living Room" />
+        <appliance type="tv" room="Living Room" />
+    </appliances>
+    <sensors>
+        <sensor type="smell" room="Bathroom" />
+        <sensor type="smell" room="Kitchen" />
+        <sensor type="temperature" room="Living Room" />
+        <sensor type="temperature" room="Master Bedroom" />
+    </sensors>
+    <creatures>
+        <creature type="adult" name="John" room="Living Room" />
+        <creature type="adult" name="Mary" room="Kitchen" />
+        <creature type="child" name="Tom" room="Child's Room" />
+        <creature type="dog" name="Rex" room="Living Room" />
+    </creatures>
+    <equipment>
+        <sport>
+            <item type="SKATES" />
+            <item type="SKIES" />
+        </sport>
+        <transport>
+            <item type="BIKE" />
+            <item type="CAR" />
+        </transport>
+    </equipment>
+</configuration>

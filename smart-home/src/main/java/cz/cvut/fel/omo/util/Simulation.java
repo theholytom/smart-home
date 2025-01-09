@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.util;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.generators.FileSaver;
+import cz.cvut.fel.omo.generators.HouseConfigurationGenerator;
 import cz.cvut.fel.omo.generators.StatisticsGenerator;
 import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.House;
@@ -30,11 +32,8 @@ public class Simulation {
     private ConfigurationTemplate configurationTemplate;
 
     public void run() {
-        StatisticsGenerator statisticsGenerator = new StatisticsGenerator();
-
+        // Initialize the house
         configurationTemplate.configure();
-        // Configure the house
-
 
         int ticks = 50;
         for (int i = 0; i < ticks; i++) {
@@ -49,12 +48,16 @@ public class Simulation {
             SimulationLogger.getInstance().logHouseStatus();
 
             tick();
-            statisticsGenerator.statisticPerTick(house);
             SimulationLogger.getInstance().logCurrentApplianceStatus();
         }
 
-        statisticsGenerator.generateStatistics(house);
-        SimulationLogger.getInstance().close();
+        StatisticsGenerator sg = new StatisticsGenerator();
+        HouseConfigurationGenerator hcg = new HouseConfigurationGenerator();
+
+        FileSaver fileSaver = new FileSaver();
+        fileSaver.saveToFile(sg.generateStatistics(house), "statistics.txt");
+        fileSaver.saveToFile(hcg.generateHouseConfig(), "house.txt");
+
     }
 
     private void tick() {
@@ -62,6 +65,7 @@ public class Simulation {
         System.out.println("Generating by devices:");
         house.getEveryAppliance().forEach(Appliance::generateEvents);
         house.getEveryAppliance().forEach(Appliance::wearDown);
+        house.getEveryAppliance().forEach(Appliance::markStatistics);
 
         System.out.println("----------------------------");
 
