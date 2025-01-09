@@ -1,36 +1,32 @@
 package cz.cvut.fel.omo.models;
 
-import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.appliance.Heater;
 import cz.cvut.fel.omo.models.appliance.Toilet;
-import cz.cvut.fel.omo.models.appliance.sensor.Sensor;
-import cz.cvut.fel.omo.models.appliance.sensor.SmellSensor;
+import cz.cvut.fel.omo.models.appliance.Window;
 import cz.cvut.fel.omo.models.appliance.state.OnState;
-import cz.cvut.fel.omo.models.creatures.Creature;
-import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Getter
 @Setter
 public class Room extends Area {
 
     private final List<Window> windows;
+    private int airQualityIndex; // from 0 - worst to 10 - best
 
     public Room(String name, List<Window> windows) {
         super(name);
         this.windows = windows;
+        this.airQualityIndex = 10;
     }
 
     @Override
     public void tick() {
         tickSmellLevel();
         tickTemperature();
+        tickAirQuality();
         notifySensors();
     }
 
@@ -53,6 +49,36 @@ public class Room extends Area {
         }
 
         System.out.println("Temperature in " + getName() + " is " + getTemperature());
+    }
+
+    private void tickAirQuality() {
+        int creatureCount = this.getCreatures().size();
+
+        // decrease index according to the number of creatures in the room
+        if (creatureCount == 0) {
+            return;
+        } else if (creatureCount <= 2) {
+            this.airQualityIndex--;
+        } else if (creatureCount <= 5) {
+            this.airQualityIndex -= 2;
+        } else {
+            this.airQualityIndex -= 3;
+        }
+
+        if (this.getWindows() == null) {
+            return;
+        }
+        // take a look if some window is open, if so, increase the index
+        if (getWindows().stream().anyMatch(Window::isOpen)) {
+            this.airQualityIndex += 3;
+        }
+
+        // keep the index in the boundaries
+        if (airQualityIndex < 0) {
+            this.airQualityIndex = 0;
+        } else if (airQualityIndex > 10) {
+            airQualityIndex = 10;
+        }
     }
 
     private void tickSmellLevel() {
