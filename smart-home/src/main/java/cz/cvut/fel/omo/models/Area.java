@@ -76,6 +76,7 @@ public abstract class Area {
 
     public void putAppliance(Appliance appliance) {
         appliances.add(appliance);
+        System.out.println(appliance.getName() + " nastaveno " + name);
         appliance.setArea(this);
     }
 

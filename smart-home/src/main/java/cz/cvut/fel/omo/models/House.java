@@ -145,7 +145,6 @@ public class House {
         for (Floor floor : floors) {
             for (Room room : floor.getRooms()) {
                 for (Animal animal : room.getAnimals()) {
-                    System.out.println(animal.getName());
                     if (animal.isAvailable()) {
                         animals.add(animal);
                     }
@@ -158,6 +157,8 @@ public class House {
     public void movePersonToAppliance(Creature creature, Appliance appliance) {
         Area creatureArea = creature.getArea();
         Area applianceArea = appliance.getArea();
+        System.out.println(creature.getName() + " is moving to " + appliance.getName());
+        System.out.println(applianceArea.getName());
         creatureArea.getCreatures().remove(creature);
         applianceArea.putCreature(creature);
     }

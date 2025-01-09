@@ -110,12 +110,7 @@ public class JsonConfiguration extends ConfigurationTemplate {
                         .orElseThrow();
 
                 Appliance appliance = switch (type.toLowerCase()) {
-                    case "fridge" -> {
-                        Fridge fridge = new Fridge();
-                        fridge.setElectricityConsumption(1);
-                        fridge.turnOn();
-                        yield fridge;
-                    }
+                    case "fridge" -> ApplianceFactory.createFridge();
                     case "toilet" -> ApplianceFactory.createToilet();
                     case "window" -> ApplianceFactory.createWindow();
                     case "gamingstation" -> ApplianceFactory.createGamingStation();

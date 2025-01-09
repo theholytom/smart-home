@@ -55,7 +55,7 @@ public class EventFactory {
         return new Event(
                 Event.EventType.PERSON_HUNGRY,
                 person,
-                null,
+                person,
                 TimeManager.getInstance().getCurrentTick(),
                 priority,
                 Event.EventTargetType.PERSON
@@ -63,11 +63,10 @@ public class EventFactory {
     }
 
     public Event createPersonToiletEvent(Person person, Event.Priority priority) {
-        System.out.println("Creating toilet event for " + person);
         return new Event(
                 Event.EventType.PERSON_TOILET,
                 person,
-                null,
+                person,
                 TimeManager.getInstance().getCurrentTick(),
                 priority,
                 Event.EventTargetType.PERSON
@@ -114,6 +113,17 @@ public class EventFactory {
                 null,
                 TimeManager.getInstance().getCurrentTick(),
                 Event.Priority.LOW,
+                Event.EventTargetType.PERSON
+        );
+    }
+
+    public Event createBuyNewApplianceEvent(Appliance appliance) {
+        return new Event(
+                Event.EventType.BUY_NEW_APPLIANCE,
+                appliance,
+                null,
+                TimeManager.getInstance().getCurrentTick(),
+                Event.Priority.HIGH,
                 Event.EventTargetType.PERSON
         );
     }

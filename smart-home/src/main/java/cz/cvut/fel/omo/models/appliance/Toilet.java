@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.models.appliance;
 
+import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.events.Event;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,7 +19,7 @@ public class Toilet extends Appliance {
     public void handleEvent(Event event) {
         if (event.getType() == Event.EventType.SMELL_DETECTED && hasContent) {
             flush();
-            System.out.println("Toilet automatically flushed due to smell detection");
+            SimulationLogger.getInstance().log("Toilet automatically flushed due to smell detection");
         }
     }
 

@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.models.creatures;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.loggers.SimulationLogger;
+import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.activity.Activity;
 import cz.cvut.fel.omo.models.appliance.Appliance;
@@ -16,12 +18,14 @@ import cz.cvut.fel.omo.models.others.Equipment;
 import cz.cvut.fel.omo.models.others.FridgeItem;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
+import cz.cvut.fel.omo.patterns.factory.ApplianceFactory;
 import cz.cvut.fel.omo.patterns.factory.EventFactory;
 import cz.cvut.fel.omo.patterns.strategy.BikeTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.CarTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.FootTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.ShoppingTransportStrategy;
 import lombok.*;
+import lombok.extern.java.Log;
 
 import java.util.*;
 
@@ -44,8 +48,6 @@ public class Person extends Creature {
     }
 
     public void handleEvent(Event event) {
-        System.out.println(name + " is handling event: " + event.getType() + " event target: " + event.getTarget());
-
         House house = House.getInstance();
         switch (event.getType()) {
             case FRIDGE_LOW_FOOD:
@@ -63,21 +65,18 @@ public class Person extends Creature {
                 Equipment vehicle = null;
                 if (carAvailable) {
                     shoppingTransportStrategy = new CarTransportStrategy();
-                    System.out.println("Car is available");
                     vehicle = shoppingTransportStrategy.getVehicle();
                 }
                 else if (bikeAvailable) {
                     shoppingTransportStrategy = new BikeTransportStrategy();
-                    System.out.println("Bike is available");
                     vehicle = shoppingTransportStrategy.getVehicle();
                 }
                 else {
                     shoppingTransportStrategy = new FootTransportStrategy();
-                    System.out.println("No transport equipment available");
                 }
 
                 if (vehicle != null) {
-                    System.out.println(name + " is going shopping with " + vehicle.getName());
+                    SimulationLogger.getInstance().log(name + " is going shopping with " + vehicle.getName());
                     CentralSystem.getInstance().getAvailableTransportEquipment().remove(vehicle);
                 }
 
@@ -98,7 +97,7 @@ public class Person extends Creature {
 
                     if (foodOptional.isPresent()) {
                         FridgeItem fridgeItem = foodOptional.get();
-                        System.out.println(name + " is eating " + fridgeItem.getName());
+                        SimulationLogger.getInstance().log(name + " ate " + fridgeItem.getName() + " in " + this.area.getName());
                         toilet += fridgeItem.getToiletValue();
                         hunger = 0;
                         event.setEndTick(TimeManager.getInstance().getCurrentTick());
@@ -106,7 +105,7 @@ public class Person extends Creature {
                     }
 
                     if (fridge1.getFridgeContents().isEmpty()) {
-                        System.out.println("Fridge is empty");
+                        SimulationLogger.getInstance().log(name + " found out that fridge in " + this.area.getName() + " is empty");
                     }
                 }
 
@@ -124,19 +123,21 @@ public class Person extends Creature {
                     house.movePersonToAppliance(this, toilet);
 
                     if (toilet.isHasContent()) {
-                        System.out.println("Toilet is occupied");
+                        SimulationLogger.getInstance().log(name + " is not usable");
                         continue;
                     }
 
                     toilet.use();
 
+                    SimulationLogger.getInstance().logEventHandle(event);
+
                     // 50% chance to flush the toilet
                     if (rand.nextDouble() < 0.5) {
                         toilet.flush();
-                        System.out.println("Person flushed the toilet");
+                        SimulationLogger.getInstance().log(name + " flushed the toilet");
                     }
                     else {
-                        System.out.println("Person did not flush the toilet");
+                        SimulationLogger.getInstance().log(name + " did not flush the toilet");
                     }
 
                     event.setEndTick(TimeManager.getInstance().getCurrentTick());
@@ -149,21 +150,52 @@ public class Person extends Creature {
             case NEW_MAIL:
 
                 Mailbox mailbox = (Mailbox) event.getSource();
-
-                System.out.println(name + " went to get new mail");
-
                 mailbox.takeOverMail();
-
-                System.out.println("The mail was taken over by " + name);
-
                 event.setEndTick(TimeManager.getInstance().getCurrentTick());
+                event.setTarget(this);
+
+                SimulationLogger.getInstance().logEventHandle(event);
+                break;
 
             case APPLIANCE_BROKEN:
                 Appliance appliance = (Appliance) event.getSource();
-                System.out.println(name + " is fixing the appliance: " + appliance.getName());
+                SimulationLogger.getInstance().log(name + " is fixing the appliance: " + appliance.getName());
                 appliance.repair();
 
                 event.setEndTick(TimeManager.getInstance().getCurrentTick());
+                event.setTarget(this);
+
+                break;
+            case BUY_NEW_APPLIANCE:
+                Appliance appliance1 = (Appliance) event.getSource();
+                SimulationLogger.getInstance().log(name + " is buying a new appliance: " + appliance1.getName());
+
+                // Mark if it was usable appliance
+                boolean wasUsable = CentralSystem.getInstance().getUsableAppliances().contains(appliance1);
+
+                if (wasUsable) {
+                    CentralSystem.getInstance().getUsableAppliances().remove(appliance1);
+                }
+
+                // Get the appliance room
+                Area area = appliance1.getArea();
+                System.out.println(appliance1.toString());
+                area.getAppliances().remove(appliance1);
+
+                Appliance newAppliance = ApplianceFactory.createAppliance(appliance1.getName());
+
+                area.putAppliance(newAppliance);
+
+                if (wasUsable) {
+                    CentralSystem.getInstance().getUsableAppliances().add(newAppliance);
+                }
+
+                assert newAppliance != null;
+                SimulationLogger.getInstance().log(name + " bought a new appliance: " + newAppliance.getName());
+
+                event.setEndTick(TimeManager.getInstance().getCurrentTick());
+                event.setTarget(this);
+
                 break;
 
             default:
@@ -201,15 +233,16 @@ public class Person extends Creature {
         List<SportEquipment> sportEquipment = CentralSystem.getInstance().getAvailableSportEquipment();
 
         if (sportEquipment.isEmpty()) {
-            System.out.println("No sport equipment available");
+            SimulationLogger.getInstance().log(name + "wanted to do sport, but no equipment available!");
             return;
         }
 
         int randomIndex = rand.nextInt(sportEquipment.size());
         SportEquipment equipment = sportEquipment.get(randomIndex);
-        System.out.println(name + " is doing sport with " + equipment.getName());
+        SimulationLogger.getInstance().log(name + " is doing sport with " + equipment.getName());
 
         CentralSystem.getInstance().getAvailableSportEquipment().remove(equipment);
+
         currentActivity = new Activity(3, equipment, ActivityType.SPORT);
     }
 
@@ -222,7 +255,8 @@ public class Person extends Creature {
         appliance.turnOn();
 
         currentActivity = new Activity(2, appliance, ActivityType.APPLIANCE_USE);
-        System.out.println(name + " is using an " + appliance.getName());
+        SimulationLogger.getInstance().log(name + " is using an " + appliance.getName());
+        House.getInstance().movePersonToAppliance(this, appliance);
     }
 
     @Override
@@ -233,26 +267,26 @@ public class Person extends Creature {
 
                 currentActivity.getEquipment().ifPresent(equipment -> {
                     if (currentActivity.getType() == ActivityType.SPORT) {
-                        System.out.println(name + " is doing sport with " + equipment.getName());
+                        SimulationLogger.getInstance().log(name + " is doing sport with " + equipment.getName());
                     }
                     else if (currentActivity.getType() == ActivityType.SHOPPING) {
-                        System.out.println(name + " is shopping");
+                        SimulationLogger.getInstance().log(name + " is shopping for food");
                     }
                     else if (currentActivity.getType() == ActivityType.APPLIANCE_USE) {
-                        System.out.println(name + " is using an " + equipment.getName());
+                        SimulationLogger.getInstance().log(name + " is using " + equipment.getName());
                     }
                 });
 
             } else {
                 if (currentActivity.getType() == ActivityType.SPORT) {
-                    System.out.println(name + " finished doing sport with " + currentActivity.getEquipment().getClass());
+                    SimulationLogger.getInstance().log(name + " finished doing sport with " + currentActivity.getEquipment().getClass());
 
                     // Return the equipment
                     CentralSystem.getInstance().getAvailableSportEquipment().add((SportEquipment) currentActivity.getEquipment().orElseThrow());
                 }
                 else if (currentActivity.getType() == ActivityType.SHOPPING) {
                     if (Objects.requireNonNull(currentActivity.getParentEvent().getType()) == Event.EventType.FRIDGE_LOW_FOOD) {
-                        System.out.println(name + " finished shopping for food");
+                        SimulationLogger.getInstance().log(name + " finished shopping for food");
                         Fridge fridge = (Fridge) currentActivity.getParentEvent().getSource();
                         fridge.addFood(new FridgeItem("Apple", 5));
                         fridge.addFood(new FridgeItem("Banana", 10));
@@ -266,14 +300,15 @@ public class Person extends Creature {
                         }
 
                     } else {
-                        System.out.println("Person finished shopping");
+                        SimulationLogger.getInstance().log("Person finished shopping");
                     }
                 }
                 else if (currentActivity.getType() == ActivityType.APPLIANCE_USE) {
                     CentralSystem.getInstance().getUsableAppliances().add((Appliance) currentActivity.getEquipment().orElseThrow());
-                    System.out.println(name + " finished using an appliance");
+                    SimulationLogger.getInstance().log(name + " finished using " + currentActivity.getEquipment().orElse(null).getName());
 
                     Appliance appliance = (Appliance) currentActivity.getEquipment().orElse(null);
+
                     if (appliance != null) {
                         appliance.turnOff();
                     }
@@ -313,7 +348,7 @@ public class Person extends Creature {
         if (mood <= 0) {
             Event event = EventFactory.getInstance().createPersonDepressedEvent(this);
             CentralSystem.getInstance().getEventPool().addEvent(event);
-            System.out.println(name + " is depressed");
+            SimulationLogger.getInstance().logEvent(event);
         }
     }
 
