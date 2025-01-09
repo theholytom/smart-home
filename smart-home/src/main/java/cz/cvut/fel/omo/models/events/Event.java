@@ -37,7 +37,8 @@ public class Event {
         RAIN_STARTED("Rain Started"),
         RAIN_ENDED("Rain Ended"),
         LOW_AIR_QUALITY("Low Air Quality"),
-        AIR_QUALITY_OK("Air Quality OK");
+        AIR_QUALITY_OK("Air Quality OK"),
+        NEW_MAIL("New Mail");
 
         private final String displayName;
 

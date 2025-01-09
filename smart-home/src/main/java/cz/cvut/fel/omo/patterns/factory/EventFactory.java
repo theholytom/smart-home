@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.patterns.factory;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.appliance.Mailbox;
 import cz.cvut.fel.omo.models.appliance.Window;
 import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.appliance.sensor.AirQualitySensor;
@@ -74,6 +75,16 @@ public class EventFactory {
                 Event.EventType.AIR_QUALITY_OK,
                 airQualitySensor,
                 window,
+                TimeManager.getInstance().getCurrentTick(),
+                Event.Priority.LOW
+        );
+    }
+
+    public Event createNewMailEvent(Mailbox mailbox) {
+        return new Event(
+                Event.EventType.NEW_MAIL,
+                mailbox,
+                null,
                 TimeManager.getInstance().getCurrentTick(),
                 Event.Priority.LOW
         );
