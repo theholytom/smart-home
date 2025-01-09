@@ -22,7 +22,6 @@ public class Mailbox extends Appliance {
         if (receiveMail()) {
             Event event = EventFactory.getInstance().createNewMailEvent(this);
             CentralSystem.getInstance().getEventPool().addEvent(event);
-            SimulationLogger.getInstance().logEvent(event);
         }
     }
 

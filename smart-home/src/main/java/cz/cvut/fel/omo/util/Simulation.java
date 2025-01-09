@@ -3,26 +3,15 @@ package cz.cvut.fel.omo.util;
 import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.generators.StatisticsGenerator;
 import cz.cvut.fel.omo.loggers.SimulationLogger;
-import cz.cvut.fel.omo.models.Floor;
 import cz.cvut.fel.omo.models.House;
-import cz.cvut.fel.omo.models.Outside;
 import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.*;
-import cz.cvut.fel.omo.models.appliance.sensor.SmellSensor;
 import cz.cvut.fel.omo.models.creatures.Animal;
 import cz.cvut.fel.omo.models.creatures.Creature;
 import cz.cvut.fel.omo.models.creatures.Person;
-import cz.cvut.fel.omo.models.enums.AnimalType;
-import cz.cvut.fel.omo.models.enums.PersonType;
-import cz.cvut.fel.omo.models.enums.SportEquipmentType;
-import cz.cvut.fel.omo.models.enums.TransportEquipmentType;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import cz.cvut.fel.omo.models.managers.TimeManager;
-import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.events.Event;
-import cz.cvut.fel.omo.models.others.TransportEquipment;
-import cz.cvut.fel.omo.patterns.factory.ApplianceFactory;
-import cz.cvut.fel.omo.patterns.iterator.EventCollection;
 import cz.cvut.fel.omo.patterns.strategy.NightStrategy;
 import cz.cvut.fel.omo.patterns.template.ConfigurationTemplate;
 import lombok.NoArgsConstructor;
@@ -160,24 +149,5 @@ public class Simulation {
         if (!(timeManager.getCurrentStrategy() instanceof NightStrategy)) {
             availablePeople.forEach(Creature::findAnActivity);
         }
-
-        System.out.println("----------------------------");
-
-        // Rest of the status printing...
-        System.out.println("Available sport equipment:");
-        CentralSystem.getInstance().getAvailableSportEquipment().forEach(equipment ->
-                System.out.println(equipment.getType()));
-
-        System.out.println("----------------------------");
-        System.out.println("Available transport equipment:");
-        CentralSystem.getInstance().getAvailableTransportEquipment().forEach(equipment ->
-                System.out.println(equipment.getType()));
-
-        System.out.println("----------------------------");
-        System.out.println("Available to use appliances:");
-        CentralSystem.getInstance().getUsableAppliances().forEach(appliance ->
-                System.out.println(appliance.getClass().getSimpleName()));
-
-        System.out.println("----------------------------");
     }
 }

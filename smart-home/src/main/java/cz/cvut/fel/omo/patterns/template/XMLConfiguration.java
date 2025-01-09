@@ -114,6 +114,8 @@ public class XMLConfiguration extends ConfigurationTemplate {
                 case "toilet" -> ApplianceFactory.createToilet();
                 case "window" -> ApplianceFactory.createWindow();
                 case "gamingstation" -> ApplianceFactory.createGamingStation();
+                case "treadmill" -> ApplianceFactory.createTreadmill();
+                case "tv" -> ApplianceFactory.createTV();
                 case "mailbox" -> {
                     Mailbox mailbox = ApplianceFactory.createMailbox();
                     Outside.getInstance().putAppliance(mailbox);
@@ -182,7 +184,7 @@ public class XMLConfiguration extends ConfigurationTemplate {
             Element sportElement = (Element) sportNodes.item(i);
             String type = sportElement.getAttribute("type");
             SportEquipmentType equipType = SportEquipmentType.valueOf(type.toUpperCase());
-            centralSystem.getAvailableSportEquipment().add(
+            centralSystem.getAvailableSportEquipment().addToObjectPool(
                     new SportEquipment(equipType)
             );
         }

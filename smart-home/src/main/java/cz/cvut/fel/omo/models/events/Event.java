@@ -27,6 +27,7 @@ public class Event {
         this.startTick = startTick;
         this.priority = priority;
         this.targetType = targetType;
+        this.endTick = -1;
     }
 
     public enum EventType {

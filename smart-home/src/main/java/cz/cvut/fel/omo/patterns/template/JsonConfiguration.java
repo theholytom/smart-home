@@ -107,13 +107,17 @@ public class JsonConfiguration extends ConfigurationTemplate {
                 Room targetRoom = house.getRooms().stream()
                         .filter(room -> room.getName().equals(roomName))
                         .findFirst()
-                        .orElseThrow();
+                        .orElseThrow(
+                                () -> new IllegalArgumentException("Room not found: " + roomName)
+                        );
 
                 Appliance appliance = switch (type.toLowerCase()) {
                     case "fridge" -> ApplianceFactory.createFridge();
                     case "toilet" -> ApplianceFactory.createToilet();
                     case "window" -> ApplianceFactory.createWindow();
                     case "gamingstation" -> ApplianceFactory.createGamingStation();
+                    case "tv" -> ApplianceFactory.createTV();
+                    case "treadmill" -> ApplianceFactory.createTreadmill();
                     case "heater" -> ApplianceFactory.createHeater();
                     case "mailbox" -> {
                         Mailbox mailbox = ApplianceFactory.createMailbox();
@@ -170,7 +174,6 @@ public class JsonConfiguration extends ConfigurationTemplate {
                 switch (type.toLowerCase()) {
                     case "smell" -> targetRoom.addSensor(new SmellSensor());
                     case "temperature" -> targetRoom.addSensor(new TemperatureSensor(10, 30));
-                    // Add other sensor types here
                     default -> throw new IllegalArgumentException("Unknown sensor type: " + type);
                 }
             }
@@ -186,7 +189,7 @@ public class JsonConfiguration extends ConfigurationTemplate {
                 for (JsonNode item : sportNode) {
                     String type = item.asText();
                     SportEquipmentType equipType = SportEquipmentType.valueOf(type.toUpperCase());
-                    centralSystem.getAvailableSportEquipment().add(
+                    centralSystem.getAvailableSportEquipment().addToObjectPool(
                             new SportEquipment(equipType)
                     );
                 }

@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo;
 
+import cz.cvut.fel.omo.generators.HouseConfigurationGenerator;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.patterns.template.JsonConfiguration;
 import cz.cvut.fel.omo.util.Simulation;
@@ -31,7 +32,9 @@ public class Main {
                 {"type": "toilet", "room": "Bathroom"},
                 {"type": "window", "room": "Living Room"},
                 {"type": "gamingstation", "room": "Child's Room"},
-                {"type": "mailbox", "room": "Outside"}
+                {"type": "mailbox", "room": "Outside"},
+                {"type": "treadmill", "room": "Living Room"},
+                {"type": "tv", "room": "Living Room"}
             ],
             "sensors": [
                 {"type": "smell", "room": "Bathroom"},
@@ -53,5 +56,10 @@ public class Main {
         Simulation simulation = new Simulation();
         simulation.setConfigurationTemplate(new JsonConfiguration(jsonConfig));
         simulation.run();
+
+        HouseConfigurationGenerator generator = new HouseConfigurationGenerator();
+        String configuration = generator.generateHouseConfig();
+
+        generator.saveConfigToFile("house_config.txt");
     }
 }
