@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo;
+package cz.cvut.fel.omo.util;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.others.SportEquipment;
@@ -6,7 +6,6 @@ import cz.cvut.fel.omo.models.others.TransportEquipment;
 import cz.cvut.fel.omo.patterns.iterator.EventCollection;
 import cz.cvut.fel.omo.patterns.objectpool.ObjectPool;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;

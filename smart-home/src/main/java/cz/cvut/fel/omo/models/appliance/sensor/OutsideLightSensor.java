@@ -1,16 +1,7 @@
 package cz.cvut.fel.omo.models.appliance.sensor;
 
-import cz.cvut.fel.omo.CentralSystem;
-import cz.cvut.fel.omo.models.appliance.Blinders;
-import cz.cvut.fel.omo.models.House;
-import cz.cvut.fel.omo.models.Outside;
 import cz.cvut.fel.omo.models.Room;
-import cz.cvut.fel.omo.models.appliance.Appliance;
-import cz.cvut.fel.omo.models.appliance.Light;
-import cz.cvut.fel.omo.models.appliance.state.OnState;
 import cz.cvut.fel.omo.models.events.Event;
-
-import java.util.List;
 
 public class OutsideLightSensor extends Sensor {
 

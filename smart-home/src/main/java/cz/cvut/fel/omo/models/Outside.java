@@ -1,7 +1,5 @@
 package cz.cvut.fel.omo.models;
 
-import cz.cvut.fel.omo.CentralSystem;
-import cz.cvut.fel.omo.models.appliance.sensor.Sensor;
 import lombok.Getter;
 
 @Getter

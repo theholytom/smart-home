@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.patterns.factory;
 
-import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.util.CentralSystem;
 import cz.cvut.fel.omo.models.TV;
 import cz.cvut.fel.omo.models.Treadmill;
 import cz.cvut.fel.omo.models.appliance.*;

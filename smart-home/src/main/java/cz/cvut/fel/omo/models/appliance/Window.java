@@ -31,11 +31,13 @@ public class Window extends Appliance {
             case Event.EventType.LOW_AIR_QUALITY -> {
                 open();
                 System.out.println("Window opened after " + event.getType() + " event.");
+                event.setTarget(this);
                 SimulationLogger.getInstance().log("Window in " + this.area.getName() + " opened after " + event.getType() + " event.");
             }
             case Event.EventType.AIR_QUALITY_OK -> {
                 close();
                 System.out.println("Window closed after " + event.getType() + " event.");
+                event.setTarget(this);
                 SimulationLogger.getInstance().log("Window in " + this.area.getName() + " closed after " + event.getType() + " event.");
             }
         }

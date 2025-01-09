@@ -33,3 +33,10 @@ build/
 
 ### Mac OS ###
 .DS_Store
+/src/main/java/cz/cvut/fel/omo/models/managers/CentralPowerManager.java
+/src/main/resources/configuration.json
+/event_log_file.txt
+/house.txt
+/house_config.txt
+/simulation_log.txt
+/statistics.txt

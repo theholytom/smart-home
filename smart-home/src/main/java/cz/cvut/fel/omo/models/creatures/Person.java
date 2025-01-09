@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.models.creatures;
 
-import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.util.CentralSystem;
 import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.House;
@@ -23,7 +23,6 @@ import cz.cvut.fel.omo.patterns.strategy.CarTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.FootTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.ShoppingTransportStrategy;
 import lombok.*;
-import lombok.extern.java.Log;
 
 import java.util.*;
 
@@ -340,6 +339,7 @@ public class Person extends Creature {
             if (CentralSystem.getInstance().getEventPool().contains(event)) {
                 if (mood > 0) {
                     mood -= 10;
+                    System.out.println(name + " is hungry and mood is decreasing");
                 }
             }
 
@@ -354,7 +354,7 @@ public class Person extends Creature {
         }
 
         // DEPRESSED
-        if (mood <= 0) {
+        if (mood <= 30) {
             Event event = EventFactory.getInstance().createPersonDepressedEvent(this);
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }

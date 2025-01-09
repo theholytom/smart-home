@@ -1,8 +1,7 @@
 package cz.cvut.fel.omo.models.appliance;
 
 
-import cz.cvut.fel.omo.CentralSystem;
-import cz.cvut.fel.omo.models.House;
+import cz.cvut.fel.omo.util.CentralSystem;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.others.FridgeItem;
 import cz.cvut.fel.omo.patterns.factory.EventFactory;

@@ -1,10 +1,9 @@
 package cz.cvut.fel.omo.patterns.template;
 
-import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.util.CentralSystem;
 import cz.cvut.fel.omo.models.Floor;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Room;
-import cz.cvut.fel.omo.models.appliance.Heater;
 import cz.cvut.fel.omo.models.appliance.Window;
 import cz.cvut.fel.omo.models.appliance.sensor.AirQualitySensor;
 import cz.cvut.fel.omo.models.appliance.sensor.TemperatureSensor;

@@ -1,0 +1,164 @@
+{
+  "floors": [
+    {
+      "number": 0,
+      "rooms": [
+        {
+          "name": "Kitchen"
+        },
+        {
+          "name": "Bathroom"
+        },
+        {
+          "name": "Living Room"
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "rooms": [
+        {
+          "name": "Master Bedroom"
+        },
+        {
+          "name": "Child's Room"
+        },
+        {
+          "name": "Guest Room"
+        }
+      ]
+    }
+  ],
+  "appliances": [
+    {
+      "type": "fridge",
+      "room": "Kitchen"
+    },
+    {
+      "type": "toilet",
+      "room": "Bathroom"
+    },
+    {
+      "type": "window",
+      "room": "Living Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Child's Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Child's Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Child's Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Living Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Child's Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Child's Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Child's Room"
+    },
+    {
+      "type": "gamingstation",
+      "room": "Child's Room"
+    },
+    {
+      "type": "mailbox",
+      "room": "Outside"
+    },
+    {
+      "type": "treadmill",
+      "room": "Living Room"
+    },
+    {
+      "type": "treadmill",
+      "room": "Kitchen"
+    },
+    {
+      "type": "tv",
+      "room": "Living Room"
+    }
+  ],
+  "sensors": [
+    {
+      "type": "smell",
+      "room": "Bathroom"
+    },
+    {
+      "type": "smell",
+      "room": "Kitchen"
+    }
+  ],
+  "creatures": [
+    {
+      "type": "adult",
+      "name": "John",
+      "room": "Living Room"
+    },
+    {
+      "type": "adult",
+      "name": "John II.",
+      "room": "Living Room"
+    },
+    {
+      "type": "adult",
+      "name": "John III.",
+      "room": "Living Room"
+    },
+    {
+      "type": "adult",
+      "name": "Mary",
+      "room": "Kitchen"
+    },
+    {
+      "type": "child",
+      "name": "Tom",
+      "room": "Child's Room"
+    },
+    {
+      "type": "child",
+      "name": "Berry",
+      "room": "Child's Room"
+    },
+    {
+      "type": "dog",
+      "name": "Rex",
+      "room": "Living Room"
+    },
+    {
+      "type": "dog",
+      "name": "Max",
+      "room": "Living Room"
+    },
+    {
+      "type": "dog",
+      "name": "Aaron",
+      "room": "Living Room"
+    }
+  ],
+  "equipment": {
+    "sport": [
+      "SKATES",
+      "SKIES",
+      "TENNIS",
+      "FOOTBALL",
+      "BASKETBALL"
+    ],
+    "transport": [
+      "BIKE",
+      "CAR"
+    ]
+  }
+}
