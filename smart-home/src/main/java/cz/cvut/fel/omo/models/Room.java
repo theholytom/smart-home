@@ -21,16 +21,19 @@ import java.util.stream.Collectors;
 public class Room extends Area {
 
     private final List<Window> windows;
+    private int airQualityIndex; // from 0 - worst to 10 - best
 
     public Room(String name, List<Window> windows) {
         super(name);
         this.windows = windows;
+        this.airQualityIndex = 10;
     }
 
     @Override
     public void tick() {
         tickSmellLevel();
         tickTemperature();
+        tickAirQuality();
         notifySensors();
     }
 
@@ -53,6 +56,33 @@ public class Room extends Area {
         }
 
         System.out.println("Temperature in " + getName() + " is " + getTemperature());
+    }
+
+    private void tickAirQuality() {
+        int creatureCount = this.getCreatures().size();
+
+        // decrease index according to the number of creatures in the room
+        if (creatureCount == 0) {
+            return;
+        } else if (creatureCount <= 2) {
+            this.airQualityIndex--;
+        } else if (creatureCount <= 5) {
+            this.airQualityIndex -= 2;
+        } else {
+            this.airQualityIndex -= 3;
+        }
+
+        // take a look if some window is open, if so, increase the index
+        if (getWindows().stream().anyMatch(Window::isOpen)) {
+            this.airQualityIndex += 3;
+        }
+
+        // keep the index in the boundaries
+        if (airQualityIndex < 0) {
+            this.airQualityIndex = 0;
+        } else if (airQualityIndex > 10) {
+            airQualityIndex = 10;
+        }
     }
 
     private void tickSmellLevel() {
