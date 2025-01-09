@@ -94,16 +94,4 @@ public class HouseConfigurationGenerator {
         List<Animal> availableAnimals = house.getAllAvailableAnimals();
         configReport.append("Available Animals: ").append(availableAnimals.size()).append("\n");
     }
-
-    // Utility method to save configuration to file
-    public void saveConfigToFile(String filePath) {
-        try {
-            java.nio.file.Files.write(
-                    java.nio.file.Paths.get(filePath),
-                    configReport.toString().getBytes()
-            );
-        } catch (java.io.IOException e) {
-            System.err.println("Error saving configuration to file: " + e.getMessage());
-        }
-    }
 }

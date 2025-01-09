@@ -39,12 +39,14 @@ public class Animal extends Creature {
         }
     }
 
+    @Override
     public void findAnActivity() {
+
     }
 
     @Override
     public boolean isAvailable() {
-        return true;
+        return false;
     }
 
     @Override

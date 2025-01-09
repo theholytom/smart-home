@@ -48,6 +48,10 @@ public class Person extends Creature {
         this.mood = 100;
     }
 
+    /**
+     * Handles events for the person
+     * @param event event to handle
+     */
     public void handleEvent(Event event) {
         House house = House.getInstance();
         switch (event.getType()) {
@@ -204,6 +208,9 @@ public class Person extends Creature {
         }
     }
 
+    /**
+     * Finds an activity for the person
+     */
     public void findAnActivity() {
         ObjectPool<SportEquipment> availableSportEquipment = CentralSystem.getInstance().getAvailableSportEquipment();
         List<Appliance> usableAppliances = CentralSystem.getInstance().getUsableAppliances();
@@ -249,7 +256,7 @@ public class Person extends Creature {
         Appliance appliance = CentralSystem.getInstance().getUsableAppliances().getFirst();
         CentralSystem.getInstance().getUsableAppliances().remove(appliance);
 
-        // TODO Vracet do idle stavu nebo do vypnuteho
+        // Turn on the device
         appliance.turnOn();
 
         currentActivity = new Activity(2, appliance, ActivityType.APPLIANCE_USE);
@@ -257,6 +264,9 @@ public class Person extends Creature {
         House.getInstance().movePersonToAppliance(this, appliance);
     }
 
+    /**
+     * Generates events for the person
+     */
     @Override
     public void generateEvents() {
         if (currentActivity != null) {
@@ -316,16 +326,15 @@ public class Person extends Creature {
             }
         }
 
+        // HUNGER
         if (hunger <= 100) {
-            int random = rand.nextInt(10);
+            int random = rand.nextInt(TimeManager.getInstance().getCurrentStrategy().getHungerIncrement());
             hunger += random;
         }
 
         if (hunger >= 50) {
             Event.Priority priority = (hunger > 100) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
             Event event = EventFactory.getInstance().createPersonHungryEvent(this, priority);
-
-            System.out.println("Person " + name + " is hungry");
 
             if (CentralSystem.getInstance().getEventPool().contains(event)) {
                 if (mood > 0) {
@@ -336,14 +345,15 @@ public class Person extends Creature {
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }
 
+        // TOILET
         if (toilet >= 30) {
             Event.Priority priority = (toilet > 80) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
             Event event = EventFactory.getInstance().createPersonToiletEvent(this, priority);
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }
 
+        // DEPRESSED
         if (mood <= 0) {
-            System.out.println(name + " is depressed");
             Event event = EventFactory.getInstance().createPersonDepressedEvent(this);
             CentralSystem.getInstance().getEventPool().addEvent(event);
         }

@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.Statistics;
 import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.Area;
 import cz.cvut.fel.omo.models.appliance.state.*;
@@ -25,9 +26,14 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
     private int wear;
 
     private double electricityConsumption;
+    private double gasConsumption;
+    private double waterConsumption;
+
+    private Statistics allTimeStatistics;
 
     public Appliance() {
         this.state = new OffState();
+        allTimeStatistics = new Statistics();
         wear = 0;
     }
 
@@ -39,6 +45,7 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
     @Override
     public void turnOn() {
         this.state = new OnState();
+        allTimeStatistics.setUseCount(allTimeStatistics.getUseCount() + 1);
     }
 
     @Override
@@ -73,6 +80,12 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
         return false;
     }
 
+    public void markStatistics() {
+        allTimeStatistics.setElectricityConsumption(allTimeStatistics.getElectricityConsumption() + getElectricityConsumption());
+        allTimeStatistics.setGasConsumption(allTimeStatistics.getGasConsumption() + getGasConsumption());
+        allTimeStatistics.setWaterConsumption(allTimeStatistics.getWaterConsumption() + getWaterConsumption());
+    }
+
     public void wearDown() {
         this.wear += state.getWearing();
 
@@ -92,17 +105,12 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
 
     @Override
     public double getGasConsumption() {
-        return 0;
+        return gasConsumption * state.getConsumptionRatio();
     }
 
     @Override
     public double getWaterConsumption() {
-        return 0;
-    }
-
-    @Override
-    public double getFunctionality() {
-        return 0;
+        return waterConsumption * state.getConsumptionRatio();
     }
 
     @Override

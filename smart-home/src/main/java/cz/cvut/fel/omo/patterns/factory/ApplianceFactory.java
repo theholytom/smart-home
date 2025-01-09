@@ -18,6 +18,7 @@ public class ApplianceFactory {
     public static Toilet createToilet() {
         Toilet toilet = new Toilet();
         toilet.setElectricityConsumption(2);
+        toilet.setWaterConsumption(1);
         toilet.turnOn();
         toilet.setName("Toilet");
         return toilet;
