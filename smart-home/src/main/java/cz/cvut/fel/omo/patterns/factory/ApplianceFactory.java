@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.patterns.factory;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.TV;
+import cz.cvut.fel.omo.models.Treadmill;
 import cz.cvut.fel.omo.models.appliance.*;
 
 public class ApplianceFactory {
@@ -43,6 +45,22 @@ public class ApplianceFactory {
         gamingStation.setName("GamingStation");
         CentralSystem.getInstance().getUsableAppliances().add(gamingStation);
         return gamingStation;
+    }
+
+    public static Treadmill createTreadmill() {
+        Treadmill treadmill = new Treadmill();
+        treadmill.setElectricityConsumption(1);
+        treadmill.setName("Treadmill");
+        CentralSystem.getInstance().getUsableAppliances().add(treadmill);
+        return treadmill;
+    }
+
+    public static TV createTV() {
+        TV tv = new TV();
+        tv.setElectricityConsumption(1);
+        tv.setName("TV");
+        CentralSystem.getInstance().getUsableAppliances().add(tv);
+        return tv;
     }
 
     public static Appliance createAppliance(String type) {

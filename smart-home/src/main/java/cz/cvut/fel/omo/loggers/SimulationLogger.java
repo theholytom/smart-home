@@ -13,12 +13,23 @@ import java.io.PrintWriter;
 public class SimulationLogger {
     private static SimulationLogger instance;
     private static final String LOG_FILE = "simulation_log.txt";
+    private static final String EVENT_LOG_FILE = "event_log_file.txt";
     private PrintWriter writer;
+    private PrintWriter eventWriter;
     private int currentTick = 0;
 
-    private SimulationLogger() {
+    SimulationLogger() {
         try {
             writer = new PrintWriter(new FileWriter(LOG_FILE));
+            eventWriter = new PrintWriter(new FileWriter(EVENT_LOG_FILE));
+        } catch (IOException e) {
+            System.err.println("Failed to create log file: " + e.getMessage());
+        }
+    }
+
+    SimulationLogger(String filename) {
+        try {
+            writer = new PrintWriter(new FileWriter(filename));
         } catch (IOException e) {
             System.err.println("Failed to create log file: " + e.getMessage());
         }
@@ -65,8 +76,10 @@ public class SimulationLogger {
         }
 
         String eventType = event.getType().toString();
+        String message = "EVENT: " + nameOfSource + " -> " + eventType;
 
-        log("EVENT: " + nameOfSource + " -> " + eventType);
+        log(message);
+        logToEvent(message);
     }
 
     public void logEventHandle(Event event) {
@@ -80,7 +93,9 @@ public class SimulationLogger {
             target = event.getTarget().toString();
         }
 
-        log("EVENT: " + eventType + " handled by " + target);
+        String m = "EVENT HANDLE: " + eventType + " handled by " + target;
+        log(m);
+        logToEvent(m);
     }
 
     public void logCreatureState(String creatureName, double hunger, double toiletNeed) {
@@ -109,6 +124,12 @@ public class SimulationLogger {
         writer.flush();
     }
 
+    public void logToEvent(String message) {
+        String timestamp = TimeManager.getInstance().getCurrentTime();
+        eventWriter.println("[Tick " + currentTick + " | " + timestamp + "] " + message);
+        eventWriter.flush();
+    }
+
     public void logHouseStatus() {
         House house = House.getInstance();
         System.out.println("\nCurrent house status:");
@@ -133,6 +154,9 @@ public class SimulationLogger {
     public void close() {
         if (writer != null) {
             writer.close();
+        }
+        if (eventWriter != null) {
+            eventWriter.close();
         }
     }
 }

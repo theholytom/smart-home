@@ -20,6 +20,7 @@ import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
 import cz.cvut.fel.omo.patterns.factory.ApplianceFactory;
 import cz.cvut.fel.omo.patterns.factory.EventFactory;
+import cz.cvut.fel.omo.patterns.objectpool.ObjectPool;
 import cz.cvut.fel.omo.patterns.strategy.BikeTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.CarTransportStrategy;
 import cz.cvut.fel.omo.patterns.strategy.FootTransportStrategy;
@@ -204,7 +205,7 @@ public class Person extends Creature {
     }
 
     public void findAnActivity() {
-        List<SportEquipment> availableSportEquipment = CentralSystem.getInstance().getAvailableSportEquipment();
+        ObjectPool<SportEquipment> availableSportEquipment = CentralSystem.getInstance().getAvailableSportEquipment();
         List<Appliance> usableAppliances = CentralSystem.getInstance().getUsableAppliances();
 
         // If both are available, 50/50 chance
@@ -230,18 +231,15 @@ public class Person extends Creature {
     }
 
     private void doSport() {
-        List<SportEquipment> sportEquipment = CentralSystem.getInstance().getAvailableSportEquipment();
+        ObjectPool<SportEquipment> sportEquipment = CentralSystem.getInstance().getAvailableSportEquipment();
 
         if (sportEquipment.isEmpty()) {
             SimulationLogger.getInstance().log(name + "wanted to do sport, but no equipment available!");
             return;
         }
 
-        int randomIndex = rand.nextInt(sportEquipment.size());
-        SportEquipment equipment = sportEquipment.get(randomIndex);
+        SportEquipment equipment = sportEquipment.borrowObject();
         SimulationLogger.getInstance().log(name + " is doing sport with " + equipment.getName());
-
-        CentralSystem.getInstance().getAvailableSportEquipment().remove(equipment);
 
         currentActivity = new Activity(3, equipment, ActivityType.SPORT);
     }
@@ -279,10 +277,10 @@ public class Person extends Creature {
 
             } else {
                 if (currentActivity.getType() == ActivityType.SPORT) {
-                    SimulationLogger.getInstance().log(name + " finished doing sport with " + currentActivity.getEquipment().getClass());
+                    SimulationLogger.getInstance().log(name + " finished doing sport with " + currentActivity.getEquipment().get().getName());
 
                     // Return the equipment
-                    CentralSystem.getInstance().getAvailableSportEquipment().add((SportEquipment) currentActivity.getEquipment().orElseThrow());
+                    CentralSystem.getInstance().getAvailableSportEquipment().returnObject((SportEquipment) currentActivity.getEquipment().orElseThrow());
                 }
                 else if (currentActivity.getType() == ActivityType.SHOPPING) {
                     if (Objects.requireNonNull(currentActivity.getParentEvent().getType()) == Event.EventType.FRIDGE_LOW_FOOD) {
@@ -323,12 +321,11 @@ public class Person extends Creature {
             hunger += random;
         }
 
-        System.out.println(name + " is hungry " + hunger + "%");
-        System.out.println(name + " toilet need is " + toilet + "%");
-
         if (hunger >= 50) {
             Event.Priority priority = (hunger > 100) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
             Event event = EventFactory.getInstance().createPersonHungryEvent(this, priority);
+
+            System.out.println("Person " + name + " is hungry");
 
             if (CentralSystem.getInstance().getEventPool().contains(event)) {
                 if (mood > 0) {
@@ -346,9 +343,9 @@ public class Person extends Creature {
         }
 
         if (mood <= 0) {
+            System.out.println(name + " is depressed");
             Event event = EventFactory.getInstance().createPersonDepressedEvent(this);
             CentralSystem.getInstance().getEventPool().addEvent(event);
-            SimulationLogger.getInstance().logEvent(event);
         }
     }
 

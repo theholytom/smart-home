@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.others.SportEquipment;
 import cz.cvut.fel.omo.models.others.TransportEquipment;
 import cz.cvut.fel.omo.patterns.iterator.EventCollection;
+import cz.cvut.fel.omo.patterns.objectpool.ObjectPool;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,7 +18,7 @@ public class CentralSystem {
     private static CentralSystem instance;
 
     @Getter
-    private List<SportEquipment> availableSportEquipment = new ArrayList<>();
+    private ObjectPool<SportEquipment> availableSportEquipment = new ObjectPool<>(SportEquipment.class, 0);
 
     @Getter
     private List<TransportEquipment> availableTransportEquipment = new ArrayList<>();

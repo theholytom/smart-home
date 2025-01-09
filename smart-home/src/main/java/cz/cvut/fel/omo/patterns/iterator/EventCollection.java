@@ -29,6 +29,10 @@ public class EventCollection implements Iterable<Event> {
         return false;
     }
 
+    public List<Event> getAllEvents() {
+        return events;
+    }
+
     public void addEvents(Collection<Event> events) {
         this.events.addAll(events);
     }

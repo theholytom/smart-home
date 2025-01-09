@@ -68,7 +68,6 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
             Event event = EventFactory.getInstance().createBuyNewApplianceEvent(this);
             CentralSystem.getInstance().getEventPool().addEvent(event);
             SimulationLogger.getInstance().log("Appliance repair failed");
-            SimulationLogger.getInstance().logEvent(event);
         }
 
         return false;
