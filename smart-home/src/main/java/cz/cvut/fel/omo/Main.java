@@ -31,23 +31,11 @@ public class Main {
                 {"type": "toilet", "room": "Bathroom"},
                 {"type": "window", "room": "Living Room"},
                 {"type": "gamingstation", "room": "Child's Room"},
-                {"type": "mailbox", "room": "Outside"},
-                {"type": "heater", "room": "Living Room"},
-                {"type": "heater", "room": "Master Bedroom"},
-                {"type": "heater", "room": "Kitchen"},
-                {"type": "heater", "room": "Bathroom"},
-                {"type": "heater", "room": "Child's Room"},
-                {"type": "heater", "room": "Guest Room"}
+                {"type": "mailbox", "room": "Outside"}
             ],
             "sensors": [
                 {"type": "smell", "room": "Bathroom"},
-                {"type": "smell", "room": "Kitchen"},
-                {"type": "temperature", "room": "Living Room"},
-                {"type": "temperature", "room": "Master Bedroom"},
-                {"type": "temperature", "room": "Kitchen"},
-                {"type": "temperature", "room": "Bathroom"},
-                {"type": "temperature", "room": "Child's Room"},
-                {"type": "temperature", "room": "Guest Room"}
+                {"type": "smell", "room": "Kitchen"}
             ],
             "creatures": [
                 {"type": "adult", "name": "John", "room": "Living Room"},
