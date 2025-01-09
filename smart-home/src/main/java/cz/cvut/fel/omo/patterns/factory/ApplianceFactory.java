@@ -8,6 +8,8 @@ public class ApplianceFactory {
         Fridge fridge = new Fridge();
         fridge.setElectricityConsumption(1);
         fridge.turnOn();
+        fridge.setName("Fridge");
+        System.out.println(fridge.getName() + " has been created");
         return fridge;
     }
 
@@ -15,6 +17,7 @@ public class ApplianceFactory {
         Toilet toilet = new Toilet();
         toilet.setElectricityConsumption(2);
         toilet.turnOn();
+        toilet.setName("Toilet");
         return toilet;
     }
 
@@ -22,6 +25,7 @@ public class ApplianceFactory {
         Mailbox mailbox = new Mailbox();
         mailbox.setElectricityConsumption(1);
         mailbox.turnOn();
+        mailbox.setName("Mailbox");
         return mailbox;
     }
 
@@ -29,18 +33,33 @@ public class ApplianceFactory {
         Window window = new Window();
         window.setElectricityConsumption(1);
         window.turnOn();
+        window.setName("Window");
         return window;
     }
 
     public static GamingStation createGamingStation() {
         GamingStation gamingStation = new GamingStation();
         gamingStation.setElectricityConsumption(3);
-        gamingStation.turnIdle();
-        gamingStation.turnOn();
+        gamingStation.setName("GamingStation");
         CentralSystem.getInstance().getUsableAppliances().add(gamingStation);
         return gamingStation;
     }
 
+    public static Appliance createAppliance(String type) {
+        switch (type) {
+            case "Fridge":
+                return createFridge();
+            case "Toilet":
+                return createToilet();
+            case "Mailbox":
+                return createMailbox();
+            case "Window":
+                return createWindow();
+            case "GamingStation":
+                return createGamingStation();
+            default:
+                return null;
+        }
     public static Heater createHeater() {
         Heater heater = new Heater();
         heater.setElectricityConsumption(3);

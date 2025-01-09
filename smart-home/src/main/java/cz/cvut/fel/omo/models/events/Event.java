@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+import javax.swing.*;
+
 @AllArgsConstructor
 @Getter
 @Setter
@@ -44,7 +46,9 @@ public class Event {
         AIR_QUALITY_OK("Air Quality OK"),
         NEW_MAIL("New Mail"),
         PERSON_DEPRESSED("Person Depressed"),
-        APPLIANCE_BROKEN("Appliance Broken");
+        APPLIANCE_BROKEN("Appliance Broken"),
+        BUY_NEW_APPLIANCE("Buy New Appliance");
+
         private final String displayName;
 
         EventType(String displayName) {

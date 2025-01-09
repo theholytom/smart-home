@@ -28,8 +28,6 @@ public class Fridge extends Appliance {
         this.expiredFood = new ArrayList<>();
     }
 
-
-    // TEORETICKY BY SLO TOHLE DAT DO takeOutFood()
     @Override
     public void generateEvents() {
         if (fridgeContents.size() < 5 && !beingFilled) {

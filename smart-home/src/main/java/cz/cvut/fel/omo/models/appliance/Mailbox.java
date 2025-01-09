@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.patterns.factory.EventFactory;
 
@@ -21,6 +22,7 @@ public class Mailbox extends Appliance {
         if (receiveMail()) {
             Event event = EventFactory.getInstance().createNewMailEvent(this);
             CentralSystem.getInstance().getEventPool().addEvent(event);
+            SimulationLogger.getInstance().logEvent(event);
         }
     }
 

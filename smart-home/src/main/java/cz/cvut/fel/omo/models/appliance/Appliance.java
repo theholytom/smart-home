@@ -1,8 +1,8 @@
 package cz.cvut.fel.omo.models.appliance;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.Area;
-import cz.cvut.fel.omo.models.Room;
 import cz.cvut.fel.omo.models.appliance.state.*;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.interfaces.DeviceControlAPI;
@@ -10,7 +10,6 @@ import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import cz.cvut.fel.omo.models.interfaces.EventGenerator;
 import cz.cvut.fel.omo.models.others.Documentation;
 import cz.cvut.fel.omo.models.others.Equipment;
-import cz.cvut.fel.omo.patterns.factory.ApplianceFactory;
 import cz.cvut.fel.omo.patterns.factory.EventFactory;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,13 +22,13 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
     protected Area area;
     private Documentation documentation;
     private ApplianceState state;
-    private int maxWearing;
+    private int wear;
 
     private double electricityConsumption;
 
     public Appliance() {
         this.state = new OffState();
-        maxWearing = 100;
+        wear = 0;
     }
 
     @Override
@@ -59,23 +58,26 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
 
         if (chance < 0.5) {
             this.state = new OnState();
-            this.maxWearing = 100;
-            System.out.println("Appliance repaired");
+            this.wear = 0;
+            SimulationLogger.getInstance().log("Appliance repair successful");
             return true;
         }
         else {
-            System.out.println("Appliance repair failed");
 
             // Make a buy a new one event
+            Event event = EventFactory.getInstance().createBuyNewApplianceEvent(this);
+            CentralSystem.getInstance().getEventPool().addEvent(event);
+            SimulationLogger.getInstance().log("Appliance repair failed");
+            SimulationLogger.getInstance().logEvent(event);
         }
 
         return false;
     }
 
     public void wearDown() {
-        this.maxWearing -= state.getWearing();
+        this.wear += state.getWearing();
 
-        if (this.maxWearing <= 0) {
+        if (this.wear >= 100) {
             this.state = new BrokenState();
 
             // Make a fix event
@@ -110,9 +112,12 @@ public abstract class Appliance extends Equipment implements DeviceControlAPI, D
 
     public abstract void handleEvent(Event event);
 
-    @Override
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public String getName() {
-        return "some appliance";
+        return name;
     }
 
 }

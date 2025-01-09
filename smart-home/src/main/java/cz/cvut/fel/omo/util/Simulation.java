@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.util;
 
 import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.generators.StatisticsGenerator;
+import cz.cvut.fel.omo.loggers.SimulationLogger;
 import cz.cvut.fel.omo.models.Floor;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.Outside;
@@ -50,19 +51,21 @@ public class Simulation {
         for (int i = 0; i < ticks; i++) {
             System.out.println("Tick: " + i);
 
-            // Output status information
-            System.out.println("----------------------------");
-            System.out.println("Time period: " + timeManager.getCurrentTime());
-            System.out.println("----------------------------");
-
             // Update time first
             timeManager.updateTime();
 
+            // Output status information
+            SimulationLogger.getInstance().startNewTick(i);
+
+            SimulationLogger.getInstance().logHouseStatus();
+
             tick();
             statisticsGenerator.statisticPerTick(house);
+            SimulationLogger.getInstance().logCurrentApplianceStatus();
         }
 
         statisticsGenerator.generateStatistics(house);
+        SimulationLogger.getInstance().close();
     }
 
     private void tick() {
@@ -74,23 +77,6 @@ public class Simulation {
         System.out.println("----------------------------");
 
         house.getRooms().forEach(Room::tick);
-
-        System.out.println("Room states");
-        System.out.println("----------------------------");
-
-        house.getRooms().forEach(room -> {
-            System.out.println(room.getName().toUpperCase());
-            System.out.println("---------");
-            System.out.println(room.getName() + " temperature: " + room.getTemperature());
-            System.out.println(room.getSmellLevelString());
-            System.out.println("---------");
-            System.out.println("Creatures:");
-            room.getPeople().forEach(person -> {
-                System.out.println(person.getName());
-            });
-        });
-
-        System.out.println("----------------------------");
 
         List<Creature> availablePeople = new ArrayList<>(house.getAllAvailablePeople());
         List<Creature> allPeople = new ArrayList<>(house.getEveryPerson());
