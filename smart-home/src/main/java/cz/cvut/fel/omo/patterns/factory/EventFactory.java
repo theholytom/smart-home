@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.patterns.factory;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.appliance.Appliance;
 import cz.cvut.fel.omo.models.appliance.Fridge;
 import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.events.Event;
@@ -25,35 +26,58 @@ public class EventFactory {
         return instance;
     }
 
-    public Event createHungerEvent(Person person, int hungerLevel) {
-        Event.Priority priority = (hungerLevel > 100) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-        return new Event(
-                Event.EventType.PERSON_HUNGRY,
-                person,
-                person,
-                TimeManager.getInstance().getCurrentTick(),
-                priority
-        );
-    }
-
-    public Event createToiletEvent(Person person, int toiletNeed) {
-        Event.Priority priority = (toiletNeed > 80) ? Event.Priority.CRITICAL : Event.Priority.HIGH;
-        return new Event(
-                Event.EventType.PERSON_TOILET,
-                person,
-                person,
-                TimeManager.getInstance().getCurrentTick(),
-                priority
-        );
-    }
-
     public Event createFridgeLowFoodEvent(Fridge fridge) {
         return new Event(
                 Event.EventType.FRIDGE_LOW_FOOD,
                 fridge,
                 null,
                 TimeManager.getInstance().getCurrentTick(),
-                Event.Priority.HIGH
+                Event.Priority.HIGH,
+                Event.EventTargetType.PERSON
+        );
+    }
+
+    public Event createPersonDepressedEvent(Person person) {
+        return new Event(
+                Event.EventType.PERSON_DEPRESSED,
+                person,
+                null,
+                TimeManager.getInstance().getCurrentTick(),
+                Event.Priority.HIGH,
+                Event.EventTargetType.ANIMAL
+        );
+    }
+
+    public Event createPersonHungryEvent(Person person, Event.Priority priority) {
+        return new Event(
+                Event.EventType.PERSON_HUNGRY,
+                person,
+                null,
+                TimeManager.getInstance().getCurrentTick(),
+                priority,
+                Event.EventTargetType.PERSON
+        );
+    }
+
+    public Event createPersonToiletEvent(Person person, Event.Priority priority) {
+        return new Event(
+                Event.EventType.PERSON_TOILET,
+                person,
+                null,
+                TimeManager.getInstance().getCurrentTick(),
+                priority,
+                Event.EventTargetType.PERSON
+        );
+    }
+
+    public Event createBrokenApplianceEvent(Appliance appliance) {
+        return new Event(
+                Event.EventType.APPLIANCE_BROKEN,
+                appliance,
+                null,
+                TimeManager.getInstance().getCurrentTick(),
+                Event.Priority.HIGH,
+                Event.EventTargetType.PERSON
         );
     }
 }

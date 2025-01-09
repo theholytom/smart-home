@@ -1,7 +1,9 @@
 package cz.cvut.fel.omo.models;
 
 import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.creatures.Animal;
 import cz.cvut.fel.omo.models.creatures.Creature;
+import cz.cvut.fel.omo.models.creatures.Person;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -34,7 +36,7 @@ public class House {
                 .collect(Collectors.toList());
     }
 
-    public List<Creature> getEveryPerson() {
+    public List<Person> getEveryPerson() {
         return floors.stream()
                 .flatMap(floor -> floor.getRooms().stream())
                 .flatMap(room -> room.getPeople().stream())
@@ -110,13 +112,13 @@ public class House {
         return rooms;
     }
 
-    public List<Creature> getAllAvailablePeople() {
-        List<Creature> people = new ArrayList<>();
+    public List<Person> getAllAvailablePeople() {
+        List<Person> people = new ArrayList<>();
         for (Floor floor : floors) {
             for (Room room : floor.getRooms()) {
-                for (Creature creature : room.getPeople()) {
-                    if (creature.isAvailable()) {
-                        people.add(creature);
+                for (Person person : room.getPeople()) {
+                    if (person.isAvailable()) {
+                        people.add(person);
                     }
                 }
             }
@@ -124,11 +126,35 @@ public class House {
         return people;
     }
 
+    public List<Animal> getAllAnimals() {
+        List<Animal> animals = new ArrayList<>();
+        for (Floor floor : floors) {
+            for (Room room : floor.getRooms()) {
+                animals.addAll(room.getAnimals());
+            }
+        }
+        return animals;
+    }
+
+    public List<Animal> getAllAvailableAnimals() {
+        List<Animal> animals = new ArrayList<>();
+        for (Floor floor : floors) {
+            for (Room room : floor.getRooms()) {
+                for (Animal animal : room.getAnimals()) {
+                    System.out.println(animal.getName());
+                    if (animal.isAvailable()) {
+                        animals.add(animal);
+                    }
+                }
+            }
+        }
+        return animals;
+    }
+
     public void movePersonToAppliance(Creature creature, Appliance appliance) {
         Area creatureArea = creature.getArea();
         Area applianceArea = appliance.getArea();
         creatureArea.getCreatures().remove(creature);
         applianceArea.putCreature(creature);
-        creature.setArea(applianceArea);
     }
 }

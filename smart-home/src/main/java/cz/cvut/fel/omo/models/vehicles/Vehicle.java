@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.models.vehicles;
 
 import cz.cvut.fel.omo.models.enums.VehicleType;
+import cz.cvut.fel.omo.models.interfaces.DeviceDataCollectionAPI;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
