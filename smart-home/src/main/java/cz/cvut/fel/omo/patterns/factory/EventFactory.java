@@ -1,7 +1,9 @@
 package cz.cvut.fel.omo.patterns.factory;
 
 import cz.cvut.fel.omo.CentralSystem;
+import cz.cvut.fel.omo.models.appliance.Window;
 import cz.cvut.fel.omo.models.appliance.Fridge;
+import cz.cvut.fel.omo.models.appliance.sensor.AirQualitySensor;
 import cz.cvut.fel.omo.models.creatures.Person;
 import cz.cvut.fel.omo.models.events.Event;
 import cz.cvut.fel.omo.models.managers.TimeManager;
@@ -54,6 +56,26 @@ public class EventFactory {
                 null,
                 TimeManager.getInstance().getCurrentTick(),
                 Event.Priority.HIGH
+        );
+    }
+
+    public Event createLowAirQualityEvent(AirQualitySensor airQualitySensor, Window window) {
+        return new Event(
+                Event.EventType.LOW_AIR_QUALITY,
+                airQualitySensor,
+                window,
+                TimeManager.getInstance().getCurrentTick(),
+                Event.Priority.LOW
+        );
+    }
+
+    public Event createAirQualityOkEvent(AirQualitySensor airQualitySensor, Window window) {
+        return new Event(
+                Event.EventType.AIR_QUALITY_OK,
+                airQualitySensor,
+                window,
+                TimeManager.getInstance().getCurrentTick(),
+                Event.Priority.LOW
         );
     }
 }
