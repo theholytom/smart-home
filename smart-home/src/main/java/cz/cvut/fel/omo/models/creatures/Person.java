@@ -4,6 +4,7 @@ import cz.cvut.fel.omo.CentralSystem;
 import cz.cvut.fel.omo.models.House;
 import cz.cvut.fel.omo.models.activity.Activity;
 import cz.cvut.fel.omo.models.appliance.Appliance;
+import cz.cvut.fel.omo.models.appliance.Mailbox;
 import cz.cvut.fel.omo.models.appliance.Toilet;
 import cz.cvut.fel.omo.models.enums.ActivityType;
 import cz.cvut.fel.omo.models.enums.PersonType;
@@ -128,6 +129,16 @@ public class Person extends Creature {
                 });
 
                 break;
+
+            case NEW_MAIL:
+
+                Mailbox mailbox = (Mailbox) event.getSource();
+
+                System.out.println(name + " went to get new mail");
+
+                mailbox.takeOverMail();
+
+                System.out.println("The mail was taken over by " + name);
 
             default:
                 System.out.println("Person is handling unknown event");
