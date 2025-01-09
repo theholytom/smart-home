@@ -78,5 +78,10 @@ public class ApplianceFactory {
             default:
                 return null;
         }
+    public static Heater createHeater() {
+        Heater heater = new Heater();
+        heater.setElectricityConsumption(3);
+        heater.turnOn();
+        return heater;
     }
 }
