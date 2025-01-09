@@ -40,4 +40,11 @@ public class ApplianceFactory {
         CentralSystem.getInstance().getUsableAppliances().add(gamingStation);
         return gamingStation;
     }
+
+    public static Heater createHeater() {
+        Heater heater = new Heater();
+        heater.setElectricityConsumption(3);
+        heater.turnOn();
+        return heater;
+    }
 }

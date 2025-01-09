@@ -119,6 +119,7 @@ public class JsonConfiguration extends ConfigurationTemplate {
                     case "toilet" -> ApplianceFactory.createToilet();
                     case "window" -> ApplianceFactory.createWindow();
                     case "gamingstation" -> ApplianceFactory.createGamingStation();
+                    case "heater" -> ApplianceFactory.createHeater();
                     case "mailbox" -> {
                         Mailbox mailbox = ApplianceFactory.createMailbox();
                         Outside.getInstance().putAppliance(mailbox);
