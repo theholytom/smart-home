@@ -17,7 +17,7 @@ public class SmokeSensor extends Sensor {
 
         // if the room smoke level exceeds the maximum level of the sensor and no smoke violation was reported before -> generate new event
         if (this.getArea().getSmokeLevel() > this.getMaxLevel() && !this.isViolationReported()) {
-            CentralSystem.getInstance().getEventPool().addEvent(new Event(Event.EventType.SMOKE_DETECTED, this.getArea(), null, TimeManager.getInstance().getCurrentTick(), Event.Priority.CRITICAL));
+            CentralSystem.getInstance().getEventPool().addEvent(new Event(Event.EventType.SMOKE_DETECTED, this.getArea(), null, TimeManager.getInstance().getCurrentTick(), Event.Priority.CRITICAL, Event.EventTargetType.APPLIANCE));
             this.setViolationReported(true);
         }
 
