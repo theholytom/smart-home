@@ -38,7 +38,7 @@ public class CentralSystem {
      */
     private final List<Appliance> usableAppliances = new ArrayList<>();
 
-    public CentralSystem() {
+    private CentralSystem() {
         this.eventPool = new EventCollection();
     }
 
